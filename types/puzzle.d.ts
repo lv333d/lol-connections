@@ -48,11 +48,14 @@ export type Trophy = 'worlds' | 'msi' | 'first-stand';
 export type Condition =
   | { kind: 'league'; id: string }
   | { kind: 'team'; id: string; /** display name, e.g. "G2 Esports" */ label: string; short: string;
-      /** former / sister names that count as the same organization, e.g. ["Gamers2"] */ aliases?: string[] }
+      /** former / sister names that count as the same organization, e.g. ["Gamers2"] */ aliases?: string[];
+      /** teams absorbed in the Grid (team-overrides.json gridAlso): their players are answers, never counted for the minimum */
+      also?: string[] }
   | { kind: 'coach' }
   | { kind: 'retired' }
   | { kind: 'trophy'; id: Trophy }
   | { kind: 'nationality'; /** ISO 3166-1 alpha-2, lower-case, e.g. "kr" */ id: string }
+  | { kind: 'role'; id: 'top' | 'jungle' | 'mid' | 'bot' | 'support' }
   | { kind: 'teammate'; playerId: string; /** the anchor's nickname */ label: string };
 
 export interface GridBoard {
@@ -92,6 +95,10 @@ export interface Player {
   nationality: string;
   /** All nationalities, `nationality` first — only present when there is more than one (e.g. ["be", "br"]). */
   nationalities?: string[];
+  /** Main position (most tournaments as a player) — counted for the Grid's role condition minimum. */
+  role?: 'top' | 'jungle' | 'mid' | 'bot' | 'support';
+  /** Every position played in 2+ tournaments (and the main one) — accepted as answers. */
+  roles?: string[];
   /** Team (franchise) ids played for or coached. */
   teams: string[];
   /** Team ids reached only through its academy in a region's top tier-2 league (KC in LFL, T1 Esports Academy).

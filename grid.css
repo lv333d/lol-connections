@@ -159,18 +159,18 @@ button.cell:active { background: rgba(200, 170, 110, 0.14); border-color: var(--
 .cond-league .cond-icon > img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); }
 /* As in Guess the Pro: team logos, trophies and the coach/retired icons without a light plate, with a soft halo — dark
    by default, light for logos that are dark themselves (grid.js fitLogo marks them and evens out their size). */
-:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired) .cond-icon > img {
+:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired, .cond-role) .cond-icon > img {
   width: 78%; height: 78%; object-fit: contain;
   filter: drop-shadow(0 0 3.5px rgba(5, 8, 17, 0.45)) drop-shadow(0 0 1px rgba(5, 8, 17, 0.25));
 }
-:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired) .cond-icon > img.logo-dark {
+:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired, .cond-role) .cond-icon > img.logo-dark {
   filter: drop-shadow(0 0 1px rgba(240, 230, 210, 0.75)) drop-shadow(0 0 3.5px rgba(240, 230, 210, 0.4));
 }
 /* Logos only partly near-black (100 Thieves' "100", the ELEMENTS lettering, Liquid's shield edge): a tight light outline only —
    a wide glow would fill the gaps of thin lettering ("THIEVES"). */
-:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired) .cond-icon > img.logo-mixed { filter: drop-shadow(0 0 0.8px rgba(240, 230, 210, 0.8)); }
+:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired, .cond-role) .cond-icon > img.logo-mixed { filter: drop-shadow(0 0 0.8px rgba(240, 230, 210, 0.8)); }
 /* Black one-colour logos in negative: white, with the default dark halo. */
-:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired) .cond-icon > img.logo-neg {
+:is(.cond-team, .cond-trophy, .cond-coach, .cond-retired, .cond-role) .cond-icon > img.logo-neg {
   filter: invert(1) drop-shadow(0 0 3.5px rgba(5, 8, 17, 0.45)) drop-shadow(0 0 1px rgba(5, 8, 17, 0.25));
 }
 .cond.small .cond-caption { font-size: 0.78rem; }

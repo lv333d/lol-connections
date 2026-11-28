@@ -5,7 +5,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const LISTS = ['teams', 'academyTeams', 'leagues', 'trophies', 'teammates', 'nationalities'];
+const LISTS = ['teams', 'academyTeams', 'leagues', 'trophies', 'teammates', 'nationalities', 'roles'];
 const VIA = ['teams', 'leagues', 'trophies', 'teammates'];
 
 /** { duplicate id → kept id } from data/player-merge.json (empty when the file is missing). */
@@ -49,6 +49,7 @@ export function mergePlayers(players, map) {
     if (Object.keys(via).length) out.viaCoaching = via; else delete out.viaCoaching;
     out.name = a.name || b.name || '';
     out.nationality = a.nationality || b.nationality || '';
+    if (a.role || b.role) out.role = a.role || b.role;
     out.coach = Boolean(a.coach || b.coach);
     if (a.coachOnly && b.coachOnly) out.coachOnly = true; else delete out.coachOnly;
     out.tournaments = (a.tournaments || 0) + (b.tournaments || 0);

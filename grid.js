@@ -36,7 +36,8 @@ const I18N = {
       coach: 'Trener', coachLong: 'Był trenerem',
       retired: 'Emerytowany gracz', retiredLong: 'Zakończył karierę zawodniczą',
       worlds: 'Mistrz Worlds', msi: 'Mistrz MSI', 'first-stand': 'Mistrz First Stand',
-      league: 'Grał lub trenował w {id}', team: 'Grał lub trenował w {label}', aka: 'Znana również jako', teammate: 'Był w drużynie z {label}', nationality: 'Narodowość: {name}'
+      league: 'Grał lub trenował w {id}', team: 'Grał lub trenował w {label}', aka: 'Znana również jako', teammate: 'Był w drużynie z {label}', nationality: 'Narodowość: {name}',
+      'role-top': 'Top', 'role-jungle': 'Jungle', 'role-mid': 'Mid', 'role-bot': 'Bot', 'role-support': 'Support', roleLong: 'Grał na pozycji {role}'
     }
   },
   en: {
@@ -62,7 +63,8 @@ const I18N = {
       coach: 'Coach', coachLong: 'Worked as a coach',
       retired: 'Retired player', retiredLong: 'Retired from playing',
       worlds: 'Worlds winner', msi: 'MSI winner', 'first-stand': 'First Stand winner',
-      league: 'Played or coached in {id}', team: 'Played for or coached {label}', aka: 'Also known as', teammate: 'Was on a team with {label}', nationality: 'Nationality: {name}'
+      league: 'Played or coached in {id}', team: 'Played for or coached {label}', aka: 'Also known as', teammate: 'Was on a team with {label}', nationality: 'Nationality: {name}',
+      'role-top': 'Top', 'role-jungle': 'Jungle', 'role-mid': 'Mid', 'role-bot': 'Bot', 'role-support': 'Support', roleLong: 'Played {role}'
     }
   },
   es: {
@@ -88,7 +90,8 @@ const I18N = {
       coach: 'Entrenador', coachLong: 'Fue entrenador',
       retired: 'Jugador retirado', retiredLong: 'Se retiró como jugador',
       worlds: 'Campeón de Worlds', msi: 'Campeón del MSI', 'first-stand': 'Campeón de First Stand',
-      league: 'Jugó o entrenó en {id}', team: 'Jugó o entrenó en {label}', aka: 'También conocido como', teammate: 'Estuvo en un equipo con {label}', nationality: 'Nacionalidad: {name}'
+      league: 'Jugó o entrenó en {id}', team: 'Jugó o entrenó en {label}', aka: 'También conocido como', teammate: 'Estuvo en un equipo con {label}', nationality: 'Nacionalidad: {name}',
+      'role-top': 'Top', 'role-jungle': 'Jungla', 'role-mid': 'Mid', 'role-bot': 'Bot', 'role-support': 'Support', roleLong: 'Jugó de {role}'
     }
   },
   fr: {
@@ -114,7 +117,8 @@ const I18N = {
       coach: 'Coach', coachLong: 'A été coach',
       retired: 'Joueur retraité', retiredLong: 'A pris sa retraite de joueur',
       worlds: 'Champion des Worlds', msi: 'Champion du MSI', 'first-stand': 'Champion de First Stand',
-      league: 'A joué ou coaché en {id}', team: 'A joué pour ou coaché {label}', aka: 'Aussi connue sous le nom de', teammate: 'A été dans une équipe avec {label}', nationality: 'Nationalité : {name}'
+      league: 'A joué ou coaché en {id}', team: 'A joué pour ou coaché {label}', aka: 'Aussi connue sous le nom de', teammate: 'A été dans une équipe avec {label}', nationality: 'Nationalité : {name}',
+      'role-top': 'Top', 'role-jungle': 'Jungle', 'role-mid': 'Mid', 'role-bot': 'Bot', 'role-support': 'Support', roleLong: 'A joué au poste {role}'
     }
   }
 };
@@ -187,6 +191,7 @@ function conditionImage(c) {
     case 'team': return `assets/logos/teams/${encodeURIComponent(c.id)}.webp`;
     case 'coach': case 'retired': return `assets/badges/${c.kind}.svg`;
     case 'trophy': return `assets/badges/${c.id}.webp`;
+    case 'role': return `assets/badges/role-${c.id}.svg`;
     case 'nationality': return `assets/flags/${encodeURIComponent(c.id)}.svg`;
     case 'teammate': return `players/${encodeURIComponent(c.playerId)}.webp`;
     default: return '';
@@ -319,6 +324,7 @@ function conditionText(c) {
     case 'retired': return { short: tc('retired'), long: tc('retiredLong') };
     case 'trophy': return { short: tc(c.id), long: tc(c.id) };
     case 'nationality': return { short: countryName(c.id), long: tc('nationality', { name: countryName(c.id) }) };
+    case 'role': return { short: tc(`role-${c.id}`), long: tc('roleLong', { role: tc(`role-${c.id}`) }) };
     case 'teammate': return { short: c.label, long: tc('teammate', { label: c.label }) };
     default: return { short: '?', long: '?' };
   }
@@ -338,6 +344,9 @@ function conditionBadge(c, small = false) {
       { const img = logo(conditionImage(c), 'emblem-team', c.short || c.label);
         if (img.tagName === 'IMG') fitLogo(img, c.id);
         icon.appendChild(img); }
+      break;
+    case 'role': // the position icons share one frame: fixed size, no measuring (it would centre on the lit part)
+      icon.appendChild(logo(conditionImage(c), 'emblem-team', short));
       break;
     case 'coach':
     case 'retired':

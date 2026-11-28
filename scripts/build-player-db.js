@@ -71,6 +71,11 @@ const COUNTRY_CODES = {
   'India': 'in', 'Pakistan': 'pk', 'Kazakhstan': 'kz', 'Mongolia': 'mn', 'Saudi Arabia': 'sa', 'Lebanon': 'lb', 'Albania': 'al', 'Jordan': 'jo', 'Afghanistan': 'af', 'Guatemala': 'gt', 'El Salvador': 'sv', 'Republic of Ireland': 'ie'
 };
 const isCoachRole = role => /coach/i.test(role || '');
+// Positions as Leaguepedia writes them on rosters; a multi-role entry ("Mid,Bot") counts its first one (as in Guess the Pro).
+const POSITIONS = { top: 'top', jungle: 'jungle', mid: 'mid', bot: 'bot', 'ad carry': 'bot', adc: 'bot', support: 'support' };
+const positionOf = role => POSITIONS[(role || '').split(',')[0].trim().toLowerCase()] || null;
+// A position counts as an answer for the Grid's role condition from this many tournaments on (the main one always).
+const MIN_ROLE_TOURNAMENTS = 2;
 // "Retired" in the grid means retired as a player: fully retired on Leaguepedia, or now in a non-playing
 // role (coach, analyst, caster…) — Leaguepedia's IsRetired stays 0 for players who became coaches.
 const isRetiredPlayer = prof => prof?.IsRetired === '1'
@@ -273,7 +278,8 @@ async function main() {
         nationalities: nationalitiesOf(prof, nationalityOf(prof)),
         teams: new Set(), leagues: new Set(), trophies: new Set(), teammates: new Set(), pages: new Set(),
         // The same, but only what was reached as a player: the generator counts a cell's minimum from these.
-        playedTeams: new Set(), playedLeagues: new Set(), playedTrophies: new Set(), playedWith: new Set()
+        playedTeams: new Set(), playedLeagues: new Set(), playedTrophies: new Set(), playedWith: new Set(),
+        positions: new Map() // position → tournaments played there
       };
       players.set(r.Link, p);
     }
@@ -283,6 +289,8 @@ async function main() {
     p.teams.add(franchise);
     if (leagueOf(r)) p.leagues.add(leagueOf(r));
     if (!asCoach) {
+      const pos = positionOf(r.Role);
+      if (pos) p.positions.set(pos, (p.positions.get(pos) || 0) + 1);
       p.playedTeams.add(franchise);
       if (leagueOf(r)) p.playedLeagues.add(leagueOf(r));
       addTo(rosterPlayers, key, r.Link);
@@ -370,6 +378,12 @@ async function main() {
     idOf.set(p.wikiPage, id);
   }
   const teamId = name => slugify(name);
+  /** Main position (most tournaments as a player) and every position played often enough to count as an answer. */
+  const rolesOf = p => {
+    const byCount = [...p.positions].sort((a, b) => b[1] - a[1]);
+    if (!byCount.length) return {};
+    return { role: byCount[0][0], roles: byCount.filter(([, n], i) => i === 0 || n >= MIN_ROLE_TOURNAMENTS).map(([r]) => r).sort() };
+  };
   /** What `p` reached only as a coach (accepted as an answer, but not counted when the generator picks cells). */
   const coachingOnly = p => {
     const only = (all, asPlayer) => [...all].filter(x => !asPlayer.has(x));
@@ -391,6 +405,7 @@ async function main() {
       id: idOf.get(p.wikiPage), nick: p.nick, name: p.name, wikiPage: p.wikiPage,
       retired: p.retired, coach: p.coach, ...(p.coachOnly ? { coachOnly: true } : {}), nationality: p.nationality,
       ...(p.nationalities ? { nationalities: p.nationalities } : {}),
+      ...rolesOf(p),
       teams: [...p.teams].map(teamId).sort(),
       ...(p.academyTeams ? { academyTeams: [...p.academyTeams].map(teamId).sort() } : {}),
       ...coachingOnly(p),

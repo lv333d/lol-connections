@@ -11,6 +11,7 @@
 // Each board is seeded by its date (+ --variant), so re-running with the same database reproduces the same board.
 // Board numbers (#N in shared results) follow date order and are renumbered after every run.
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, DATE_RE } from './lib/puzzles.js';
@@ -22,12 +23,21 @@ const MAX_ATTEMPTS = 20000;
 const MAX_PER_CELL = 120;
 // Condition pairs that nearly imply each other make a pointless cell (almost every coach is a retired player).
 const REDUNDANT_PAIRS = new Set(['coach|retired', 'retired|coach']);
+// A position with a league, retired or coach gives a cell with ~100 answers ("bot × LCS"): never paired.
+['league', 'retired', 'coach'].forEach(k => REDUNDANT_PAIRS.add(`role|${k}`).add(`${k}|role`));
 // Nationality × home league is too obvious: never Korean × LCK or Chinese × LPL; American × LCS only when
 // no other board can be found for the day. The same goes for a team from that league (Korean × T1).
 const FORBIDDEN_CELLS = new Set(['nationality:kr|league:LCK', 'nationality:cn|league:LPL']);
 const LAST_RESORT_CELLS = new Set(['nationality:us|league:LCS']);
 // A nationality becomes a condition only when this many players share it.
 const MIN_NATIONALITY_PLAYERS = 12;
+// Nationality weights: Korea comes up anyway (a third of the database is Korean, and Korean answers fit most cells),
+// so it is drawn less, and the smaller countries more (they also fail the cell minimum more often).
+const KOREA_WEIGHT = 0.6;
+const nationalityWeight = n => Math.min(1.2, 0.3 + n / 60);
+// Positions (top, jungle…): a player's main one counts for the minimum, any played in 2+ tournaments is an answer.
+const ROLES = ['top', 'jungle', 'mid', 'bot', 'support'];
+const ROLE_WEIGHT = 0.35;
 const TEAM_POOL_SIZE = 40;
 // LPL has many big but little-known organizations (LGD, OMG, Rare Atom…): only these LPL teams get the normal
 // weight, the rest are drawn rarely and at most one per board. Listed teams also join the pool when they fall
@@ -72,13 +82,27 @@ const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
 
 /* ---------- condition pool ---------- */
 
-export function buildPool(players, teams) {
+/** team id → ids of the teams it absorbs in the Grid (data/team-overrides.json gridAlso). */
+export function readGridAlso() {
+  return JSON.parse(readFileSync(path.join(ROOT, 'data', 'team-overrides.json'), 'utf8')).gridAlso || {};
+}
+
+/** A team condition: its display data, plus the absorbed teams (`also`, answers only) and their names as former names. */
+export function teamCondition(t, teams, gridAlso = readGridAlso()) {
+  const also = (gridAlso[t.id] || []).map(id => teams.find(x => x.id === id)).filter(Boolean);
+  const aliases = [...(t.aliases || []).slice(0, 6), ...also.flatMap(a => [a.name, ...(a.aliases || [])])];
+  return { kind: 'team', id: t.id, label: t.name, short: t.short, aliases, ...(also.length ? { also: also.map(a => a.id) } : {}) };
+}
+
+export function buildPool(players, teams, gridAlso = readGridAlso()) {
   const pool = [];
   for (const id of ['LCK', 'LPL', 'LEC', 'LCS', 'LTA']) pool.push({ cond: { kind: 'league', id }, weight: 2 });
-  teams.filter((t, i) => i < TEAM_POOL_SIZE || WELL_KNOWN_LPL.has(t.id)).forEach(t => {
+  // An absorbed team (Samsung Galaxy → Gen.G) is never a condition of its own; its players count only as answers.
+  const absorbed = new Set(Object.values(gridAlso).flat());
+  teams.filter(t => !absorbed.has(t.id)).filter((t, i) => i < TEAM_POOL_SIZE || WELL_KNOWN_LPL.has(t.id)).forEach(t => {
     const obscure = t.league === 'LPL' && !WELL_KNOWN_LPL.has(t.id);
     pool.push({
-      cond: { kind: 'team', id: t.id, label: t.name, short: t.short, aliases: (t.aliases || []).slice(0, 6) },
+      cond: teamCondition(t, teams, gridAlso),
       homeLeague: t.league,
       obscure,
       weight: obscure ? OBSCURE_LPL_WEIGHT : 1.5
@@ -89,8 +113,8 @@ export function buildPool(players, teams) {
   for (const id of ['worlds', 'msi', 'first-stand']) pool.push({ cond: { kind: 'trophy', id }, weight: 1.5 });
   const nationalities = Object.entries(Object.groupBy(players.filter(p => p.nationality), p => p.nationality))
     .filter(([, ps]) => ps.length >= MIN_NATIONALITY_PLAYERS);
-  // Weighted by size: small countries rarely give every cell enough answers, big ones fit almost any board.
-  nationalities.forEach(([id, ps]) => pool.push({ cond: { kind: 'nationality', id }, weight: Math.min(1.2, ps.length / 100) }));
+  nationalities.forEach(([id, ps]) => pool.push({ cond: { kind: 'nationality', id }, weight: id === 'kr' ? KOREA_WEIGHT : nationalityWeight(ps.length) }));
+  ROLES.forEach(id => pool.push({ cond: { kind: 'role', id }, weight: ROLE_WEIGHT }));
   // Anchors are players: "on a team with BigWei" would really mean "coached by".
   players.filter(p => !p.coachOnly).sort((a, b) => b.tournaments - a.tournaments).slice(0, ANCHOR_POOL_SIZE)
     .forEach(p => pool.push({ cond: { kind: 'teammate', playerId: p.id, label: p.nick }, weight: 0.4 }));
@@ -108,7 +132,7 @@ function weightedPick(rng, pool) {
 }
 
 // Per-board variety limits: how many conditions of one kind may appear on the whole board.
-const KIND_LIMITS = { league: 2, team: 4, coach: 1, retired: 1, trophy: 2, teammate: 2, nationality: 2 };
+const KIND_LIMITS = { league: 2, team: 4, coach: 1, retired: 1, trophy: 2, teammate: 2, nationality: 2, role: 1 };
 
 function drawAxes(rng, pool) {
   const chosen = [];
@@ -222,9 +246,7 @@ async function main() {
       const before = board.answers.flat(2).length;
       // Team display data (name, short, former names) may have changed with the database.
       const teamById = new Map(teams.map(t => [t.id, t]));
-      const refresh = c => (c.kind === 'team' && teamById.has(c.id)
-        ? { ...c, label: teamById.get(c.id).name, short: teamById.get(c.id).short, aliases: (teamById.get(c.id).aliases || []).slice(0, 6) }
-        : c);
+      const refresh = c => (c.kind === 'team' && teamById.has(c.id) ? teamCondition(teamById.get(c.id), teams) : c);
       await writeFile(file, JSON.stringify({ ...board, rows: board.rows.map(refresh), cols: board.cols.map(refresh), answers }) + '\n');
       console.log(`↻ ${date} #${board.boardId}: odpowiedzi ${before} → ${answers.flat(2).length}`);
       continue;

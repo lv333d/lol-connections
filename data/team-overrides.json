@@ -9,7 +9,8 @@
     "logos: Leaguepedia file name of the logo, when the Teams table has none or an outdated one.",
     "pathShort: Career Path only — a team tag where Leaguepedia has none (the tag shows under the circle).",
     "pathMerge: Career Path only — teams that count as an organization there (academies the name doesn't give away); academies named '… Academy/Rookies/Challengers/Beta/Youth/Junior/Next' are merged automatically.",
-    "Leaguepedia renames not listed here are followed automatically (e.g. Gamers2 → G2 Esports, KSV eSports → Gen.G)."
+    "Leaguepedia renames not listed here are followed automatically (e.g. Gamers2 → G2 Esports, KSV eSports → Gen.G).",
+    "gridAlso: LoL Grid only — team id → ids of teams it absorbs there: their players are accepted as answers for the team (and the team stops being a condition of its own), but they never count towards a cell's minimum when the generator picks a board (Samsung Galaxy → Gen.G: the league slot was sold, yet players think of them as one)."
   ],
   "merge": {
     "T1": ["SK Telecom T1", "SK Telecom T1 1", "SK Telecom T1 2", "SK Telecom T1 K", "SK Telecom T1 S"],
@@ -63,5 +64,8 @@
   },
   "logos": {
     "DN Freecs": "DN SOOPerslogo square.png"
+  },
+  "gridAlso": {
+    "geng": ["samsung-galaxy"]
   }
 }
