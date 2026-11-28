@@ -361,12 +361,10 @@ function measureLogo(img) {
 /** "none" in a tile; phones show the short form (guess.css): a dash where the word is long ("ninguno", "aucune"). */
 const noneText = () => el('span', 'gp-text gp-none', `<span class="h-long">${esc(t('none'))}</span><span class="h-short">${esc(t('noneS'))}</span>`);
 
-/** "Active" in the Retired column: a word, so it shrinks to fit like other tile text; an arrow ↓ when the answer retired. */
+/** "Active" in the Retired column: a word, so it shrinks to fit like other tile text; no arrow (red already says the
+ *  answer has retired). */
 function activeTile(cmp) {
-  const title = cmp.ok ? t('activeLabel') : `${t('activeLabel')} — ${t('earlier')}`;
-  const c = tile('gp-retired gp-active', cmp.ok, title, el('span', 'gp-text gp-active-label', esc(t('activeLabel'))));
-  if (!cmp.ok) c.appendChild(el('span', 'gp-arrow', '↓'));
-  return c;
+  return tile('gp-retired gp-active', cmp.ok, t('activeLabel'), el('span', 'gp-text gp-active-label', esc(t('activeLabel'))));
 }
 
 function numTile(cls, value, cmp, upKey, downKey) {
