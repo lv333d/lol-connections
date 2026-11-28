@@ -80,9 +80,16 @@ const MIN_ROLE_TOURNAMENTS = 2;
 // role (coach, analyst, caster…) — Leaguepedia's IsRetired stays 0 for players who became coaches.
 const isRetiredPlayer = prof => prof?.IsRetired === '1'
   || Boolean(prof?.Role && !/^(top|jungle|mid|bot|ad carry|support)$/i.test(prof.Role.trim()));
-// Leaguepedia often never marks free agents as retired: a player whose last roster in any tournament (any level,
-// academy and ERLs included) started this long ago counts as retired too.
-const INACTIVE_MONTHS = 18;
+// Leaguepedia often never marks free agents as retired: a player whose last official roster started this long ago
+// counts as retired too.
+// Only official play counts: tier-1 leagues, international events and the regional tier-2 leagues (ACADEMY_LEAGUES) —
+// never showmatches, legend or streamer cups (PraY, last in the LCK in 2019, played a streamer league in 2025).
+// 12 months: a player who sat out a whole season (BeryL in 2026) is retired; a free agent between seasons is not.
+const INACTIVE_MONTHS = 12;
+// Official play outside our five leagues also keeps a player active: the other tier-1 regions (LCP took in the VCS and
+// LJL in 2025) and official cups.
+const OTHER_OFFICIAL = ['League of Legends Championship Pacific', 'Circuit Brazilian League of Legends', 'Esports World Cup',
+  'KeSPA Cup', 'Demacia Cup'];
 const nickFromPage = page => page.replace(/\s*\(.*\)\s*$/, '');
 // MediaWiki titles always start upper-case ("kkOma" is stored as page "KkOma"), and "_" is a space
 // ("Hope (Wang_Jie)" is "Hope (Wang Jie)" — without this one person got two records).
@@ -188,7 +195,7 @@ async function main() {
   const findProfile = page => byPage.get(page) || byPageLower.get(page?.toLowerCase());
   const profileQuery = (where, i, n) => {
     process.stdout.write(`  partia ${i + 1}/${n}\r`);
-    return cargoQuery({ tables: 'Players', fields: 'ID,OverviewPage,Name,IsRetired,Role,Country,NationalityPrimary,Nationality', where, fresh });
+    return cargoQuery({ tables: 'Players', fields: 'ID,OverviewPage,Name,IsRetired,Role,Country,NationalityPrimary,Nationality,Team', where, fresh });
   };
   const keys = [...new Set(links.map(pageKey))];
   for (const [i, batch] of chunk(keys, 150).entries()) {
@@ -217,14 +224,16 @@ async function main() {
   console.log(`  ${profiles.size}/${links.length} profili`);
 
   step(`Ostatni występ jako gracz (nieaktywni od ${INACTIVE_MONTHS} mies. = emeryci)`);
-  const lastPlayedOf = new Map(); // canonical page → latest tournament start as a player, any league or level
+  const lastPlayedOf = new Map(); // canonical page → latest official tournament start as a player (see INACTIVE_MONTHS)
+  const competitive = [...LEAGUE_OF.keys(), ...INTERNATIONAL, ...ACADEMY_LEAGUES, ...OTHER_OFFICIAL].map(cargoStr).join(',');
   for (const [i, batch] of chunk(links, 150).entries()) {
     process.stdout.write(`  partia ${i + 1}/${Math.ceil(links.length / 150)}\r`);
     const rows = await cargoQuery({
       tables: 'TournamentPlayers=TP,Tournaments=T',
       joinOn: 'TP.OverviewPage=T.OverviewPage',
       fields: 'TP.Link=Link,MAX(T.DateStart)=Last',
-      where: `TP.Link IN (${batch.map(cargoStr).join(',')}) AND (TP.Role IS NULL OR TP.Role NOT LIKE '%oach%')`,
+      where: `TP.Link IN (${batch.map(cargoStr).join(',')}) AND (TP.Role IS NULL OR TP.Role NOT LIKE '%oach%')`
+        + ` AND T.League IN (${competitive}) AND (T.TournamentLevel IS NULL OR T.TournamentLevel != 'Showmatch')`,
       groupBy: 'TP.Link',
       fresh
     });
@@ -333,7 +342,8 @@ async function main() {
     p.coachOnly = !played.has(p.wikiPage);
     // No date (the query missed the player) proves nothing, so only a known old date counts.
     const last = lastPlayedOf.get(p.wikiPage);
-    const inactive = Boolean(last) && last < cutoff;
+    // A player on a roster (the profile's current team: Larssen on NAVI's bench, a team in a league we don't track) is not.
+    const inactive = Boolean(last) && last < cutoff && !p.prof?.Team?.trim();
     p.retired = !p.coachOnly && (isRetiredPlayer(p.prof) || inactive);
     if (p.retired && !isRetiredPlayer(p.prof)) inactiveRetired++;
   }
