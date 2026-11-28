@@ -17,7 +17,7 @@ const I18N = {
     nextBoardIn: 'Nowy gracz za', nextBoardSoon: 'Nowy gracz już wkrótce',
     guessesLabel: 'Próby:', giveUp: 'Poddaj się', results: 'Wyniki',
     searchPh: 'Wpisz nick gracza…', submitLabel: 'Zgadnij', mysteryLabel: 'Kim jest gracz dnia?', unknownValue: 'ukryte', noResults: 'Brak graczy o takim nicku.', used: 'już był',
-    colPlayer: 'Gracz', colNat: 'Kraj', colPos: 'Pozycja', colLeague: 'Liga', colTeam: 'Drużyna', colTitles: 'Trofea międzynar.', colDebut: 'Debiut tier\u00A01', colRetired: 'Koniec kariery', activeLabel: 'gra',
+    colPlayer: 'Gracz', colNat: 'Kraj', colPos: 'Pozycja', colLeague: 'Liga', colTeam: 'Drużyna', colTitles: 'Trofea międzynar.', colDebut: 'Debiut tier\u00A01', colRetired: 'Koniec kariery', activeLabel: 'aktywny',
     // Phones (guess.css, ≤ 520 px): one-line column headers.
     colNatS: 'Kraj', colPosS: 'Poz.', colLeagueS: 'Liga', colTeamS: 'Druż.', colTitlesS: 'Trofea', colDebutS: 'Debiut', colRetiredS: 'Koniec', noneS: 'brak',
     roles: { top: 'Top', jungle: 'Jungle', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'Szukany gracz grał kiedyś w {teams}',
