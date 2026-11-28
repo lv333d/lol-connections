@@ -19,7 +19,7 @@ const I18N = {
     searchPh: 'Wpisz nick gracza…', submitLabel: 'Zgadnij', mysteryLabel: 'Kim jest gracz dnia?', unknownValue: 'ukryte', noResults: 'Brak graczy o takim nicku.', used: 'już był',
     colPlayer: 'Gracz', colNat: 'Kraj', colPos: 'Pozycja', colLeague: 'Liga', colTeam: 'Drużyna', colTitles: 'Trofea międzynar.', colDebut: 'Debiut tier\u00A01', colRetired: 'Koniec kariery', activeLabel: 'aktywny',
     // Phones (guess.css, ≤ 520 px): one-line column headers.
-    colNatS: 'Kraj', colPosS: 'Poz.', colLeagueS: 'Liga', colTeamS: 'Druż.', colTitlesS: 'Trofea', colDebutS: 'Debiut', colRetiredS: 'Koniec', noneS: 'brak',
+    colNatS: 'Kraj', colPosS: 'Poz.', colLeagueS: 'Liga', colTeamS: 'Druż.', colTitlesS: 'Trofea\nmiędzyn.', colDebutS: 'Debiut', colRetiredS: 'Koniec', noneS: 'brak',
     roles: { top: 'Top', jungle: 'Jungle', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'Szukany gracz grał kiedyś w {teams}',
     natPart: 'zgadza się jedna z narodowości',
     leaguePart: 'Szukany gracz grał kiedyś w tej lidze',
@@ -47,7 +47,7 @@ const I18N = {
     searchPh: 'Type a player’s nickname…', submitLabel: 'Guess', mysteryLabel: 'Who is today’s pro?', unknownValue: 'hidden', noResults: 'No player matches.', used: 'guessed',
     colPlayer: 'Player', colNat: 'Country', colPos: 'Position', colLeague: 'League', colTeam: 'Team', colTitles: 'Int\'l titles', colDebut: 'Tier\u00A01 debut', colRetired: 'Retired', activeLabel: 'active',
     // Phones (guess.css, ≤ 520 px): one-line column headers.
-    colNatS: 'Nat.', colPosS: 'Pos.', colLeagueS: 'League', colTeamS: 'Team', colTitlesS: 'Titles', colDebutS: 'Debut', colRetiredS: 'Retired', noneS: 'none',
+    colNatS: 'Nat.', colPosS: 'Pos.', colLeagueS: 'League', colTeamS: 'Team', colTitlesS: 'Int\'l\ntitles', colDebutS: 'Debut', colRetiredS: 'Retired', noneS: 'none',
     roles: { top: 'Top', jungle: 'Jungle', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'The answer played for {teams} at some point',
     natPart: 'one of the nationalities matches',
     leaguePart: 'The answer played in this league at some point',
@@ -75,7 +75,7 @@ const I18N = {
     searchPh: 'Escribe el nick del jugador…', submitLabel: 'Adivinar', mysteryLabel: '¿Quién es el jugador del día?', unknownValue: 'oculto', noResults: 'Ningún jugador coincide.', used: 'ya probado',
     colPlayer: 'Jugador', colNat: 'País', colPos: 'Posición', colLeague: 'Liga', colTeam: 'Equipo', colTitles: 'Títulos int.', colDebut: 'Debut tier\u00A01', colRetired: 'Retirada', activeLabel: 'activo',
     // Phones (guess.css, ≤ 520 px): one-line column headers.
-    colNatS: 'País', colPosS: 'Pos.', colLeagueS: 'Liga', colTeamS: 'Equipo', colTitlesS: 'Títulos', colDebutS: 'Debut', colRetiredS: 'Retiro', noneS: '—',
+    colNatS: 'País', colPosS: 'Pos.', colLeagueS: 'Liga', colTeamS: 'Equipo', colTitlesS: 'Títulos\nint.', colDebutS: 'Debut', colRetiredS: 'Retiro', noneS: '—',
     roles: { top: 'Top', jungle: 'Jungla', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'El jugador buscado jugó en {teams} en algún momento',
     natPart: 'coincide una de las nacionalidades',
     leaguePart: 'El jugador buscado jugó en esta liga en algún momento',
@@ -103,7 +103,7 @@ const I18N = {
     searchPh: 'Tapez le pseudo du joueur…', submitLabel: 'Deviner', mysteryLabel: 'Qui est le joueur du jour ?', unknownValue: 'caché', noResults: 'Aucun joueur trouvé.', used: 'déjà essayé',
     colPlayer: 'Joueur', colNat: 'Pays', colPos: 'Poste', colLeague: 'Ligue', colTeam: 'Équipe', colTitles: 'Titres int.', colDebut: 'Débuts tier\u00A01', colRetired: 'Retraite', activeLabel: 'actif',
     // Phones (guess.css, ≤ 520 px): one-line column headers.
-    colNatS: 'Pays', colPosS: 'Poste', colLeagueS: 'Ligue', colTeamS: 'Équipe', colTitlesS: 'Titres', colDebutS: 'Débuts', colRetiredS: 'Retraite', noneS: '—',
+    colNatS: 'Pays', colPosS: 'Poste', colLeagueS: 'Ligue', colTeamS: 'Équipe', colTitlesS: 'Titres\nint.', colDebutS: 'Débuts', colRetiredS: 'Retraite', noneS: '—',
     roles: { top: 'Top', jungle: 'Jungle', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'Le joueur recherché a joué pour {teams} à un moment',
     natPart: 'une des nationalités correspond',
     leaguePart: 'Le joueur recherché a joué dans cette ligue à un moment',

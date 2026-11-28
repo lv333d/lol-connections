@@ -180,10 +180,12 @@
   .gp-nat > img { width: 84%; }
   .gp-num { font-size: 0.85rem; }
   .gp-debut .gp-num, .gp-retired .gp-num { font-size: 0.7rem; }
-  /* One-line short headers and bigger words in the tiles ("none", "active"): ~10.5 px instead of 8–9 px. */
+  /* Short headers and bigger words in the tiles ("none", "active"): ~10.5 px instead of 8–9 px. Headers are two
+     lines high, so "Int'l / titles" can say what the titles column counts; a line break comes only from the "\n"
+     in the label (pre-line), the one-word labels stay on one line, centred. */
   .gp-head .h-long, .gp-none .h-long { display: none; }
   .gp-head .h-short, .gp-none .h-short { display: inline; }
-  .gp-head > div { font-size: 0.66rem; text-transform: none; letter-spacing: 0; white-space: nowrap; height: calc(0.66rem * 1.2 + 2px); }
+  .gp-head > div { font-size: 0.66rem; text-transform: none; letter-spacing: 0; white-space: pre-line; line-height: 1.2; height: calc(0.66rem * 1.2 * 2 + 2px); }
   /* "active" needs the room: lower case, and the tile's inner frame thinner than elsewhere. */
   .gp-cell.gp-active { padding-inline: 2px; }
   .gp-active-label { letter-spacing: 0; text-transform: lowercase; }
