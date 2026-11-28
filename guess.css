@@ -11,7 +11,7 @@
 /* Rows: player and 6 categories; "played together" as a line of text under the tiles. */
 .gp-table { max-width: 640px; margin: 0 auto; }
 .gp-row {
-  display: grid; grid-template-columns: minmax(92px, 1.5fr) repeat(6, minmax(0, 1fr));
+  display: grid; grid-template-columns: minmax(92px, 1.5fr) repeat(7, minmax(0, 1fr));
   gap: 6px; align-items: stretch; margin-bottom: 6px;
 }
 /* Headers: two lines high, text centred both ways; longer text shrinks to fit two lines (fitText in guess.js). */
@@ -71,7 +71,11 @@
 .gp-text { font-size: 0.68rem; font-weight: 800; text-align: center; line-height: 1.1; color: #fff; }
 .gp-none { font-weight: 600; color: rgba(255, 255, 255, 0.7); text-transform: lowercase; }
 .gp-num { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
-.gp-debut .gp-num { font-size: 0.92rem; }
+.gp-debut .gp-num, .gp-retired .gp-num { font-size: 0.92rem; }
+/* "Active" instead of a year: a word (shrinks to fit, fitText). */
+.gp-active-label { text-transform: uppercase; letter-spacing: 0.3px; }
+/* Column headers and "none": the long label; phones get the short one (below). */
+.gp-head .h-short, .gp-none .h-short { display: none; }
 .gp-arrow { font-size: 0.95rem; font-weight: 800; color: #ffd27a; }
 
 .gp-together {
@@ -115,7 +119,8 @@
 .gp-new > .gp-cell:nth-child(5) { --d: 1.2s; }
 .gp-new > .gp-cell:nth-child(6) { --d: 1.6s; }
 .gp-new > .gp-cell:nth-child(7) { --d: 2s; }
-.gp-new > .gp-together { animation: gp-appear .4s ease-out 2.4s both; }
+.gp-new > .gp-cell:nth-child(8) { --d: 2.4s; }
+.gp-new > .gp-together { animation: gp-appear .4s ease-out 2.8s both; }
 @keyframes gp-appear { from { opacity: 0; transform: translateY(-4px); } }
 @keyframes gp-turn {
   0% { transform: perspective(500px) rotateY(0); }
@@ -162,17 +167,28 @@
 .gp-answer-text { text-align: left; }
 
 @media (max-width: 520px) {
-  .gp-row { grid-template-columns: minmax(58px, 1.1fr) repeat(6, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
+  .gp-row { grid-template-columns: minmax(52px, 1fr) repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 4px; }
   .gp-head > div { font-size: 0.56rem; letter-spacing: 0; line-height: 1.15; height: calc(0.56rem * 1.15 * 2 + 2px); }
   .gp-player { flex-direction: column; gap: 2px; }
   .gp-player .avatar { width: 30px; height: 30px; }
   .gp-nick { font-size: 0.66rem; max-width: 100%; }
   /* Same coloured frame around every tile: thick enough to tell green from yellow around the logos. */
   .gp-cell { padding: 5px; border-radius: 5px; }
+  /* Icon tiles (flag, position, league, team): a thinner inner frame, so the icons get ~32 px instead of ~26 px on
+     a 360 px screen — the tile's colour still shows around them (no light plate any more). */
+  .gp-nat, .gp-role, .gp-league, .gp-team { padding: 2px; }
+  .gp-nat > img { width: 84%; }
   .gp-num { font-size: 0.85rem; }
-  .gp-debut .gp-num { font-size: 0.7rem; }
+  .gp-debut .gp-num, .gp-retired .gp-num { font-size: 0.7rem; }
+  /* One-line short headers and bigger words in the tiles ("none", "active"): ~10.5 px instead of 8–9 px. */
+  .gp-head .h-long, .gp-none .h-long { display: none; }
+  .gp-head .h-short, .gp-none .h-short { display: inline; }
+  .gp-head > div { font-size: 0.66rem; text-transform: none; letter-spacing: 0; white-space: nowrap; height: calc(0.66rem * 1.2 + 2px); }
+  /* "active" needs the room: lower case, and the tile's inner frame thinner than elsewhere. */
+  .gp-cell.gp-active { padding-inline: 2px; }
+  .gp-active-label { letter-spacing: 0; text-transform: lowercase; }
   .gp-arrow { font-size: 0.75rem; }
-  .gp-text { font-size: 0.54rem; }
+  .gp-text { font-size: 0.66rem; }
   .gp-together { font-size: 0.66rem; padding: 3px 6px; }
   /* Phones: the game starts right under the header (no vertical centring as in the other games), the search bar
      sticks to the top of the screen and each new guess appears right under it, above the earlier ones. */
@@ -185,7 +201,7 @@
   }
   #guessRows > .gp-row { scroll-margin-top: 70px; scroll-margin-bottom: 16px; }
 }
-@media (max-width: 520px) { .gp-titles, .gp-debut { flex-direction: column; gap: 0; line-height: 1; } }
+@media (max-width: 520px) { .gp-titles, .gp-debut, .gp-retired { flex-direction: column; gap: 0; line-height: 1; } }
 
 /* The guess count has no "/max" after it: keep it off the panel edge (like the ‹ arrow on the left). */
 .board-line .grid-status { padding-right: 10px; }

@@ -17,10 +17,13 @@ const I18N = {
     nextBoardIn: 'Nowy gracz za', nextBoardSoon: 'Nowy gracz już wkrótce',
     guessesLabel: 'Próby:', giveUp: 'Poddaj się', results: 'Wyniki',
     searchPh: 'Wpisz nick gracza…', submitLabel: 'Zgadnij', mysteryLabel: 'Kim jest gracz dnia?', unknownValue: 'ukryte', noResults: 'Brak graczy o takim nicku.', used: 'już był',
-    colPlayer: 'Gracz', colNat: 'Kraj', colPos: 'Pozycja', colLeague: 'Liga', colTeam: 'Drużyna', colTitles: 'Trofea międzynar.', colDebut: 'Debiut tier\u00A01',
+    colPlayer: 'Gracz', colNat: 'Kraj', colPos: 'Pozycja', colLeague: 'Liga', colTeam: 'Drużyna', colTitles: 'Trofea międzynar.', colDebut: 'Debiut tier\u00A01', colRetired: 'Koniec kariery', activeLabel: 'gra',
+    // Phones (guess.css, ≤ 520 px): one-line column headers.
+    colNatS: 'Kraj', colPosS: 'Poz.', colLeagueS: 'Liga', colTeamS: 'Druż.', colTitlesS: 'Trofea', colDebutS: 'Debiut', colRetiredS: 'Koniec', noneS: 'brak',
     roles: { top: 'Top', jungle: 'Jungle', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'Szukany gracz grał kiedyś w {teams}',
     natPart: 'zgadza się jedna z narodowości',
     leaguePart: 'Szukany gracz grał kiedyś w tej lidze',
+    rolePart: 'Szukany gracz grał kiedyś na tej pozycji',
     otherLeague: 'inna', otherLeagueLong: 'Inna liga (poza LCK, LPL, LEC, LCS i LTA)', moreRows: '… +{n} …',
     none: 'brak', higher: 'Więcej', lower: 'Mniej', later: 'Później', earlier: 'Wcześniej',
     together: 'Był w jednym składzie z szukanym graczem', answerWas: 'Szukany gracz',
@@ -33,7 +36,7 @@ const I18N = {
     onbNext: "Dalej", onbClose: "Zamknij", onbLang: "Język",
     onbSkip: "Pomiń",
     onbDone: "Gramy!",
-    onbSteps: [["Zgadnij gracza dnia", "Wpisz nick dowolnego pro-gracza. Po każdej próbie zobaczysz, co ma wspólnego z szukanym: kraj, pozycję, ligę, drużynę, trofea i debiut."], ["Kolory i strzałki", "<strong>Zielone</strong> — zgodność, <strong>żółte</strong> — częściowa zgodność, <strong>czerwone</strong> — różnica. Strzałka mówi, czy szukana liczba jest większa (↑) czy mniejsza (↓)."]],
+    onbSteps: [["Zgadnij gracza dnia", "Wpisz nick dowolnego pro-gracza. Po każdej próbie zobaczysz, co ma wspólnego z szukanym: kraj, pozycję, ligę, drużynę, trofea, debiut i koniec kariery."], ["Kolory i strzałki", "<strong>Zielone</strong> — zgodność, <strong>żółte</strong> — częściowa zgodność, <strong>czerwone</strong> — różnica. Strzałka mówi, czy szukana liczba jest większa (↑) czy mniejsza (↓)."]],
     btnGuideLabel: 'Poradnik',
   },
   en: {
@@ -42,10 +45,13 @@ const I18N = {
     nextBoardIn: 'New player in', nextBoardSoon: 'New player coming soon',
     guessesLabel: 'Guesses:', giveUp: 'Give up', results: 'Results',
     searchPh: 'Type a player’s nickname…', submitLabel: 'Guess', mysteryLabel: 'Who is today’s pro?', unknownValue: 'hidden', noResults: 'No player matches.', used: 'guessed',
-    colPlayer: 'Player', colNat: 'Country', colPos: 'Position', colLeague: 'League', colTeam: 'Team', colTitles: 'Int\'l titles', colDebut: 'Tier\u00A01 debut',
+    colPlayer: 'Player', colNat: 'Country', colPos: 'Position', colLeague: 'League', colTeam: 'Team', colTitles: 'Int\'l titles', colDebut: 'Tier\u00A01 debut', colRetired: 'Retired', activeLabel: 'active',
+    // Phones (guess.css, ≤ 520 px): one-line column headers.
+    colNatS: 'Nat.', colPosS: 'Pos.', colLeagueS: 'League', colTeamS: 'Team', colTitlesS: 'Titles', colDebutS: 'Debut', colRetiredS: 'Retired', noneS: 'none',
     roles: { top: 'Top', jungle: 'Jungle', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'The answer played for {teams} at some point',
     natPart: 'one of the nationalities matches',
     leaguePart: 'The answer played in this league at some point',
+    rolePart: 'The answer played this position at some point',
     otherLeague: 'other', otherLeagueLong: 'Other region (outside LCK, LPL, LEC, LCS and LTA)', moreRows: '… +{n} …',
     none: 'none', higher: 'Higher', lower: 'Lower', later: 'Later', earlier: 'Earlier',
     together: 'Was on a roster with the answer', answerWas: 'The player was',
@@ -58,7 +64,7 @@ const I18N = {
     onbNext: "Next", onbClose: "Close", onbLang: "Language",
     onbSkip: "Skip",
     onbDone: "Let's play!",
-    onbSteps: [["Guess the player of the day", "Type any pro player’s nickname. Each guess shows what they share with the answer: country, position, league, team, titles and debut."], ["Colours and arrows", "<strong>Green</strong> — a match, <strong>yellow</strong> — a partial match, <strong>red</strong> — different. An arrow tells whether the answer’s number is higher (↑) or lower (↓)."]],
+    onbSteps: [["Guess the player of the day", "Type any pro player’s nickname. Each guess shows what they share with the answer: country, position, league, team, titles, debut and retirement."], ["Colours and arrows", "<strong>Green</strong> — a match, <strong>yellow</strong> — a partial match, <strong>red</strong> — different. An arrow tells whether the answer’s number is higher (↑) or lower (↓)."]],
     btnGuideLabel: 'Guide',
   },
   es: {
@@ -67,10 +73,13 @@ const I18N = {
     nextBoardIn: 'Nuevo jugador en', nextBoardSoon: 'Nuevo jugador muy pronto',
     guessesLabel: 'Intentos:', giveUp: 'Rendirse', results: 'Resultados',
     searchPh: 'Escribe el nick del jugador…', submitLabel: 'Adivinar', mysteryLabel: '¿Quién es el jugador del día?', unknownValue: 'oculto', noResults: 'Ningún jugador coincide.', used: 'ya probado',
-    colPlayer: 'Jugador', colNat: 'País', colPos: 'Posición', colLeague: 'Liga', colTeam: 'Equipo', colTitles: 'Títulos int.', colDebut: 'Debut tier\u00A01',
+    colPlayer: 'Jugador', colNat: 'País', colPos: 'Posición', colLeague: 'Liga', colTeam: 'Equipo', colTitles: 'Títulos int.', colDebut: 'Debut tier\u00A01', colRetired: 'Retirada', activeLabel: 'activo',
+    // Phones (guess.css, ≤ 520 px): one-line column headers.
+    colNatS: 'País', colPosS: 'Pos.', colLeagueS: 'Liga', colTeamS: 'Equipo', colTitlesS: 'Títulos', colDebutS: 'Debut', colRetiredS: 'Retiro', noneS: '—',
     roles: { top: 'Top', jungle: 'Jungla', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'El jugador buscado jugó en {teams} en algún momento',
     natPart: 'coincide una de las nacionalidades',
     leaguePart: 'El jugador buscado jugó en esta liga en algún momento',
+    rolePart: 'El jugador buscado jugó en esta posición en algún momento',
     otherLeague: 'otra', otherLeagueLong: 'Otra región (fuera de LCK, LPL, LEC, LCS y LTA)', moreRows: '… +{n} …',
     none: 'ninguno', higher: 'Más', lower: 'Menos', later: 'Más tarde', earlier: 'Antes',
     together: 'Estuvo en el mismo roster que el jugador buscado', answerWas: 'El jugador era',
@@ -83,7 +92,7 @@ const I18N = {
     onbNext: "Siguiente", onbClose: "Cerrar", onbLang: "Idioma",
     onbSkip: "Saltar",
     onbDone: "¡A jugar!",
-    onbSteps: [["Adivina el jugador del día", "Escribe el nick de cualquier jugador pro. Cada intento muestra lo que comparte con la respuesta: país, posición, liga, equipo, títulos y debut."], ["Colores y flechas", "<strong>Verde</strong>: coincide, <strong>amarillo</strong>: coincide en parte, <strong>rojo</strong>: distinto. La flecha indica si el número buscado es mayor (↑) o menor (↓)."]],
+    onbSteps: [["Adivina el jugador del día", "Escribe el nick de cualquier jugador pro. Cada intento muestra lo que comparte con la respuesta: país, posición, liga, equipo, títulos, debut y retirada."], ["Colores y flechas", "<strong>Verde</strong>: coincide, <strong>amarillo</strong>: coincide en parte, <strong>rojo</strong>: distinto. La flecha indica si el número buscado es mayor (↑) o menor (↓)."]],
     btnGuideLabel: 'Guía',
   },
   fr: {
@@ -92,10 +101,13 @@ const I18N = {
     nextBoardIn: 'Nouveau joueur dans', nextBoardSoon: 'Nouveau joueur très bientôt',
     guessesLabel: 'Essais :', giveUp: 'Abandonner', results: 'Résultats',
     searchPh: 'Tapez le pseudo du joueur…', submitLabel: 'Deviner', mysteryLabel: 'Qui est le joueur du jour ?', unknownValue: 'caché', noResults: 'Aucun joueur trouvé.', used: 'déjà essayé',
-    colPlayer: 'Joueur', colNat: 'Pays', colPos: 'Poste', colLeague: 'Ligue', colTeam: 'Équipe', colTitles: 'Titres int.', colDebut: 'Débuts tier\u00A01',
+    colPlayer: 'Joueur', colNat: 'Pays', colPos: 'Poste', colLeague: 'Ligue', colTeam: 'Équipe', colTitles: 'Titres int.', colDebut: 'Débuts tier\u00A01', colRetired: 'Retraite', activeLabel: 'actif',
+    // Phones (guess.css, ≤ 520 px): one-line column headers.
+    colNatS: 'Pays', colPosS: 'Poste', colLeagueS: 'Ligue', colTeamS: 'Équipe', colTitlesS: 'Titres', colDebutS: 'Débuts', colRetiredS: 'Retraite', noneS: '—',
     roles: { top: 'Top', jungle: 'Jungle', mid: 'Mid', bot: 'Bot', support: 'Support' }, sharedOrg: 'Le joueur recherché a joué pour {teams} à un moment',
     natPart: 'une des nationalités correspond',
     leaguePart: 'Le joueur recherché a joué dans cette ligue à un moment',
+    rolePart: 'Le joueur recherché a joué à ce poste à un moment',
     otherLeague: 'autre', otherLeagueLong: 'Autre région (hors LCK, LPL, LEC, LCS et LTA)', moreRows: '… +{n} …',
     none: 'aucune', higher: 'Plus', lower: 'Moins', later: 'Plus tard', earlier: 'Plus tôt',
     together: 'A fait partie du même roster que le joueur recherché', answerWas: 'Le joueur était',
@@ -108,7 +120,7 @@ const I18N = {
     onbNext: "Suivant", onbClose: "Fermer", onbLang: "Langue",
     onbSkip: "Passer",
     onbDone: "On joue !",
-    onbSteps: [["Devinez le joueur du jour", "Tapez le pseudo de n’importe quel joueur pro. Chaque essai montre ce qu’il partage avec la réponse : pays, poste, ligue, équipe, titres et débuts."], ["Couleurs et flèches", "<strong>Vert</strong> : identique, <strong>jaune</strong> : en partie, <strong>rouge</strong> : différent. La flèche indique si le nombre cherché est plus grand (↑) ou plus petit (↓)."]],
+    onbSteps: [["Devinez le joueur du jour", "Tapez le pseudo de n’importe quel joueur pro. Chaque essai montre ce qu’il partage avec la réponse : pays, poste, ligue, équipe, titres, débuts et retraite."], ["Couleurs et flèches", "<strong>Vert</strong> : identique, <strong>jaune</strong> : en partie, <strong>rouge</strong> : différent. La flèche indique si le nombre cherché est plus grand (↑) ou plus petit (↓)."]],
     btnGuideLabel: 'Guide',
   }
 };
@@ -209,12 +221,16 @@ function compare(g) {
   const shared = g.team && (answer.orgs || []).includes(g.team.name) ? [g.team.name] : [];
   return {
     nat: { ok: sameSet(natsOf(g), natsOf(answer)) || (natsOf(g).some(n => natsOf(answer).includes(n)) ? 'part' : false) },
-    role: { ok: g.role === answer.role },
+    // Role: yellow like the team — the guess's position is one the answer played earlier (Caps, now bot, for a mid answer
+    // that never left mid is red; for an answer who once played bot it is yellow). `roles` only when there were several.
+    role: { ok: g.role === answer.role || (g.role && (answer.roles || []).includes(g.role) ? 'part' : false) },
     // League: yellow like the team — the guess's current league is one the answer played in at some point.
     league: { ok: (g.league || '') === (answer.league || '') || (g.league && (answer.leagues || []).includes(g.league) ? 'part' : false) },
     team: { ok: sameTeam || (shared.length ? 'part' : false), shared },
     titles: num(g.titles, answer.titles),
     debut: num(g.debut, answer.debut),
+    // Last tier-1 year of a retired player; an active one counts as later than any year.
+    retired: num(g.retiredIn || Infinity, answer.retiredIn || Infinity),
     together: g.id !== answer.id && answer.with.includes(g.id)
   };
 }
@@ -266,11 +282,11 @@ function roleIcon(role) {
 }
 function roleTile(p, ok) {
   if (!p.role || !ROLE_ICONS[p.role]) return tile('gp-role', ok, '?', el('span', 'gp-text', '?'));
-  return tile('gp-role', ok, t('roles')[p.role], roleIcon(p.role));
+  return tile('gp-role', ok, ok === 'part' ? `${t('roles')[p.role]} — ${t('rolePart')}` : t('roles')[p.role], roleIcon(p.role));
 }
 
 function leagueTile(p, ok) {
-  if (!p.league) return tile('gp-league', ok, t('none'), el('span', 'gp-text gp-none', esc(t('none'))));
+  if (!p.league) return tile('gp-league', ok, t('none'), noneText());
   // Any team outside the five major leagues: "other", the actual league in the tooltip.
   if (p.league === 'other') {
     return tile('gp-league', ok, t('otherLeagueLong') + (p.leagueName ? ` — ${p.leagueName}` : ''), el('span', 'gp-text', esc(t('otherLeague'))));
@@ -285,7 +301,7 @@ function teamTile(p, cmp) {
   const ok = cmp.ok;
   const name = p.team ? p.team.name : t('none');
   const title = ok === 'part' ? `${name} — ${t('sharedOrg', { teams: cmp.shared.join(', ') })}` : name;
-  if (!p.team) return tile('gp-team', ok, title, el('span', 'gp-text gp-none', esc(t('none'))));
+  if (!p.team) return tile('gp-team', ok, title, noneText());
   const img = logo(`assets/logos/teams/${encodeURIComponent(p.team.id)}.webp`, 'emblem-team', p.team.short);
   if (img.tagName === 'IMG') fitLogo(img, p.team.id);
   return tile('gp-team', ok, title, img);
@@ -342,6 +358,17 @@ function measureLogo(img) {
   } catch { return { dark: false, s: 1, dx: 0, dy: 0 }; }
 }
 
+/** "none" in a tile; phones show the short form (guess.css): a dash where the word is long ("ninguno", "aucune"). */
+const noneText = () => el('span', 'gp-text gp-none', `<span class="h-long">${esc(t('none'))}</span><span class="h-short">${esc(t('noneS'))}</span>`);
+
+/** "Active" in the Retired column: a word, so it shrinks to fit like other tile text; an arrow ↓ when the answer retired. */
+function activeTile(cmp) {
+  const title = cmp.ok ? t('activeLabel') : `${t('activeLabel')} — ${t('earlier')}`;
+  const c = tile('gp-retired gp-active', cmp.ok, title, el('span', 'gp-text gp-active-label', esc(t('activeLabel'))));
+  if (!cmp.ok) c.appendChild(el('span', 'gp-arrow', '↓'));
+  return c;
+}
+
 function numTile(cls, value, cmp, upKey, downKey) {
   const arrow = cmp.ok ? '' : cmp.dir === 'up' ? '↑' : '↓';
   const title = cmp.ok ? String(value) : `${value} — ${t(cmp.dir === 'up' ? upKey : downKey)}`;
@@ -358,13 +385,13 @@ function slotRow(fresh) {
   const who = el('div', 'gp-player');
   who.append(el('span', 'avatar gp-slot-avatar', '?'), el('span', 'gp-slot-nick'));
   row.appendChild(who);
-  for (let i = 0; i < 6; i++) row.appendChild(el('div', 'gp-cell'));
+  for (let i = 0; i < 7; i++) row.appendChild(el('div', 'gp-cell'));
   return row;
 }
 
-/** A new guess: the player shows at once, the six category cards start face down (the site's mark, flat in one colour, on
+/** A new guess: the player shows at once, the seven category cards start face down (the site's mark, flat in one colour, on
  *  a dark back) and turn over one by one — the other way round than the mystery card and slower (guess.css). */
-const CARDS_MS = 2400;  // six cards at 150 bpm (guess.css): the last one has turned over
+const CARDS_MS = 2800;  // seven cards at 150 bpm (guess.css): the last one has turned over
 const DOSSIER_MS = 700; // then the mystery card turns over (dossier.js: 0.3 s out + 0.4 s in)
 const REVEAL_MS = CARDS_MS + DOSSIER_MS + 300; // then the popup
 let slotTimer = 0, dossierTimer = 0;
@@ -384,6 +411,7 @@ function guessRow(p, animate, extraClass = '') {
   row.appendChild(teamTile(p, cmp.team));
   row.appendChild(numTile('gp-titles', p.titles, cmp.titles, 'higher', 'lower'));
   row.appendChild(numTile('gp-debut', p.debut, cmp.debut, 'later', 'earlier'));
+  row.appendChild(p.retiredIn ? numTile('gp-retired', p.retiredIn, cmp.retired, 'later', 'earlier') : activeTile(cmp.retired));
   if (cmp.together) {
     const note = el('div', 'gp-together', '🤝 ' + esc(t('together')));
     note.setAttribute('role', 'cell');
@@ -673,7 +701,7 @@ const SHOWN_ROWS = 3;
 function emojiRows() {
   const rows = state.guesses.map(id => {
     const c = compare(playerById.get(id));
-    return [c.nat, c.role, c.league, c.team, c.titles, c.debut].map(x => (x.ok === 'part' ? '🟨' : x.ok ? '🟩' : '🟥')).join('') + (c.together ? '🤝' : '');
+    return [c.nat, c.role, c.league, c.team, c.titles, c.debut, c.retired].map(x => (x.ok === 'part' ? '🟨' : x.ok ? '🟩' : '🟥')).join('') + (c.together ? '🤝' : '');
   });
   if (rows.length <= SHOWN_ROWS * 2 + 1) return rows.join('\n');
   return [...rows.slice(0, SHOWN_ROWS), t('moreRows', { n: rows.length - SHOWN_ROWS * 2 }), ...rows.slice(-SHOWN_ROWS)].join('\n');

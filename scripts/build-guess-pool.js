@@ -22,7 +22,9 @@
 //   with     pool players they shared a roster with as players (players.json teammates minus via-coaching)
 //   intl     international events played (for the daily pick and the search order)
 //   retired  true for retired players (drawn less often)
-//   noDraw   true for retired Korean and Chinese players without international titles: guessable, never drawn
+//   retiredIn  retired players: last year in a tier-1 league as a player (none = still active)
+//   noDraw   true for retired Korean and Chinese players without international titles and the retired players in
+//            NO_DRAW_RETIRED: guessable, never drawn
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT, slugify } from './lib/puzzles.js';
@@ -106,15 +108,15 @@ await resolveLinks(rows.map(r => r.Link));
 
 // Organization × year in a major league → that year's international rosters of the organization are major.
 const majorYears = new Set(rows.filter(r => MAJOR_OF.has(r.League)).map(r => `${orgKey(r.Team)}|${r.Year}`));
-const info = new Map(); // player id → { debut, intl: Set<page>, pages: Map<page, team> }
-const get = p => info.get(p.id) || info.set(p.id, { debut: 0, intl: new Set(), rosters: [] }).get(p.id);
+const info = new Map(); // player id → { debut, last, intl: Set<page>, rosters }
+const get = p => info.get(p.id) || info.set(p.id, { debut: 0, last: 0, intl: new Set(), rosters: [] }).get(p.id);
 for (const r of rows) {
   if (!asPlayer(r)) continue;
   const p = playerOf(r.Link);
   if (!p) continue;
   const i = get(p);
   i.rosters.push(r);
-  if (MAJOR_OF.has(r.League)) i.debut = i.debut ? Math.min(i.debut, +r.Year) : +r.Year;
+  if (MAJOR_OF.has(r.League)) { i.debut = i.debut ? Math.min(i.debut, +r.Year) : +r.Year; i.last = Math.max(i.last, +r.Year); }
   // Only the events themselves: Leaguepedia files regional qualifiers ("NA LCS/2015 Season/Regional Finals") under
   // the World Championship league too.
   else if (INTL_EVENT.test(event(r)) && majorYears.has(`${orgKey(r.Team)}|${r.Year}`)) i.intl.add(event(r));
@@ -141,8 +143,11 @@ for (const p of pool) {
 console.log(`  zwycięzców: ${winners.length}; graczy z tytułem: ${[...titles.values()].filter(Boolean).length}`);
 // Retired Korean and Chinese players without an international title are too obscure to be the daily answer; they
 // stay guessable, only the daily pick skips them (noDraw).
-const noDraw = new Set(pool.filter(p => p.retired && ['kr', 'cn'].includes(p.nationality) && !titles.get(p.id)).map(p => p.id));
-console.log(`  nie do losowania (emeryci z Korei i Chin bez trofeów): ${noDraw.size}`);
+// …and these retired players, picked by hand: guessable, but too little known today to be the answer of the day.
+const NO_DRAW_RETIRED = ['acorn', 'amazingj', 'balls', 'looper', 'korol', 'jesiz', 'cryin', 'darshan', 'froggen', 'duke-lee-ho-seong',
+  'dyrus', 'hjarnan', 'imp', 'lemonnation', 'letme', 'smoothie', 'pobelter', 'pawn', 'spirit', 'stixxay', 'svenskeren', 'tabzz', 'wickd'];
+const noDraw = new Set(pool.filter(p => p.retired && (['kr', 'cn'].includes(p.nationality) && !titles.get(p.id) || NO_DRAW_RETIRED.includes(p.id))).map(p => p.id));
+console.log(`  nie do losowania (emeryci z Korei i Chin bez trofeów + lista NO_DRAW_RETIRED): ${noDraw.size}`);
 
 step('Obecna drużyna (pole „Team” profilu na Leaguepedii) i jej liga');
 // The profile's current team is what Leaguepedia shows ("Team" in the infobox; empty for free agents). The latest
@@ -213,6 +218,12 @@ console.log(`  z obecną drużyną: ${active.length}; bez ligi: ${active.filter(
 console.log(`  ligi: ${Object.entries(Object.groupBy(active, p => lastLeague.get(orgKey(currentTeam.get(p.id)))?.league || '?')).map(([l, v]) => `${l} ${v.length}`).sort().join(', ')}`);
 
 const ROLES = { top: 'top', jungle: 'jungle', mid: 'mid', bot: 'bot', 'ad carry': 'bot', adc: 'bot', support: 'support' };
+/** Every position the player played (players.json `roles`: 2+ tournaments) — only when there are several: the role tile
+ *  turns yellow when the guess's position is one of them. */
+function rolesField(p, role) {
+  const all = [...new Set([...(p.roles || []), ...(role ? [role] : [])])].sort();
+  return all.length > 1 ? { roles: all } : {};
+}
 /** Most frequent position on the player's rosters; a multi-role entry ("Mid,Bot") counts its first role. */
 function roleOf(rosters) {
   const count = {};
@@ -241,9 +252,12 @@ const out = pool.map(p => {
     team: current ? { id: org?.id || slugify(current), name: org?.name || current, short: org?.short || current } : null,
     ...leagueFields(current),
     role: roleOf(i.rosters),
+    ...rolesField(p, roleOf(i.rosters)),
     orgs: [...new Set(p.teams.filter(t => !p.viaCoaching?.teams?.includes(t)).map(t => teamName.get(t)).filter(Boolean))].sort(),
     leagues: [...new Set(i.rosters.map(r => MAJOR_OF.get(r.League)).filter(Boolean))].sort(),
     titles: titles.get(p.id), debut: i.debut, intl: i.intl.size,
+    // Retired: the last tier-1 year as a player (the "Retired" column); active players have none.
+    ...(p.retired && i.last ? { retiredIn: i.last } : {}),
     with: p.teammates.filter(t => !coached.has(t) && inPool.has(t)),
     ...(p.retired ? { retired: true } : {}),
     ...(noDraw.has(p.id) ? { noDraw: true } : {})
