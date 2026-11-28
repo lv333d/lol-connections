@@ -1,33 +1,28 @@
 {
  "date": "2026-11-23",
  "number": 2,
- "playerId": "gala",
+ "playerId": "canna",
  "career": [
   {
-   "id": "dominus-esports",
-   "name": "Dominus Esports",
-   "short": "DMO",
+   "id": "t1",
+   "name": "T1",
+   "short": "T1",
    "before": true
   },
   {
-   "id": "royal-never-give-up",
-   "name": "Royal Never Give Up",
-   "short": "RNG"
+   "id": "nongshim-redforce",
+   "name": "Nongshim RedForce",
+   "short": "NS"
   },
   {
-   "id": "lng-esports",
-   "name": "LNG Esports",
-   "short": "LNG"
+   "id": "dplus-kia",
+   "name": "Dplus Kia",
+   "short": "DK"
   },
   {
-   "id": "invictus-gaming",
-   "name": "Invictus Gaming",
-   "short": "iG"
-  },
-  {
-   "id": "jd-gaming",
-   "name": "JD Gaming",
-   "short": "JDG"
+   "id": "karmine-corp",
+   "name": "Karmine Corp",
+   "short": "KC"
   }
  ]
 }

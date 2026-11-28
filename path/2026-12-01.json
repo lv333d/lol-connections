@@ -1,27 +1,27 @@
 {
  "date": "2026-12-01",
  "number": 10,
- "playerId": "corejj",
+ "playerId": "zeka-kim-geon-woo",
  "career": [
   {
-   "id": "dignitas",
-   "name": "Dignitas",
-   "short": "DIG"
+   "id": "vici-gaming",
+   "name": "Vici Gaming",
+   "short": "VG"
   },
   {
-   "id": "samsung-galaxy",
-   "name": "Samsung Galaxy",
-   "short": "SSG"
+   "id": "bilibili-gaming",
+   "name": "Bilibili Gaming",
+   "short": "BLG"
   },
   {
-   "id": "geng",
-   "name": "Gen.G",
-   "short": "GEN"
+   "id": "drx",
+   "name": "DRX",
+   "short": "DRX"
   },
   {
-   "id": "team-liquid",
-   "name": "Team Liquid",
-   "short": "TL"
+   "id": "hanwha-life-esports",
+   "name": "Hanwha Life Esports",
+   "short": "HLE"
   }
  ]
 }
