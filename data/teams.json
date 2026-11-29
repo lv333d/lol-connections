@@ -342,6 +342,23 @@
   "players": 50
  },
  {
+  "id": "cj-entus",
+  "name": "CJ Entus",
+  "page": "CJ Entus",
+  "short": "CJ",
+  "logo": "CJ Entuslogo square.png",
+  "league": "LCK",
+  "aliases": [
+   "Azubu Blaze",
+   "Azubu Frost",
+   "CJ Entus Blaze",
+   "CJ Entus Frost",
+   "MiG Blaze",
+   "MiG Frost"
+  ],
+  "players": 50
+ },
+ {
   "id": "geng",
   "name": "Gen.G",
   "page": "Gen.G",
@@ -352,19 +369,6 @@
    "KSV eSports"
   ],
   "players": 48
- },
- {
-  "id": "cj-entus",
-  "name": "CJ Entus",
-  "page": "CJ Entus",
-  "short": "CJ",
-  "logo": "CJ Entuslogo square.png",
-  "league": "LCK",
-  "aliases": [
-   "CJ Entus Blaze",
-   "CJ Entus Frost"
-  ],
-  "players": 47
  },
  {
   "id": "astralis",
@@ -487,22 +491,6 @@
   "players": 39
  },
  {
-  "id": "samsung-galaxy",
-  "name": "Samsung Galaxy",
-  "page": "Samsung Galaxy",
-  "short": "SSG",
-  "logo": "Samsung Galaxylogo profile.png",
-  "league": "LCK",
-  "aliases": [
-   "Samsung Blue",
-   "Samsung White",
-   "MiG Blaze",
-   "MiG Frost",
-   "Samsung Ozone"
-  ],
-  "players": 38
- },
- {
   "id": "weibo-gaming",
   "name": "Weibo Gaming",
   "page": "Weibo Gaming",
@@ -609,6 +597,20 @@
    "Liiv SANDBOX"
   ],
   "players": 31
+ },
+ {
+  "id": "samsung-galaxy",
+  "name": "Samsung Galaxy",
+  "page": "Samsung Galaxy",
+  "short": "SSG",
+  "logo": "Samsung Galaxylogo profile.png",
+  "league": "LCK",
+  "aliases": [
+   "Samsung Blue",
+   "Samsung White",
+   "Samsung Ozone"
+  ],
+  "players": 29
  },
  {
   "id": "rogue-european-team",
@@ -2058,16 +2060,6 @@
   "players": 6
  },
  {
-  "id": "azubu-blaze",
-  "name": "Azubu Blaze",
-  "page": "Azubu Blaze",
-  "short": "AZB",
-  "logo": "Azubu Blazelogo profile.png",
-  "league": "LCK",
-  "aliases": [],
-  "players": 6
- },
- {
   "id": "mvp-white",
   "name": "MVP White",
   "page": "MVP White",
@@ -2474,16 +2466,6 @@
   "page": "Team XD",
   "short": "Team XD",
   "logo": "",
-  "league": "LCK",
-  "aliases": [],
-  "players": 5
- },
- {
-  "id": "azubu-frost",
-  "name": "Azubu Frost",
-  "page": "Azubu Frost",
-  "short": "AZF",
-  "logo": "Azubu Frostlogo profile.png",
   "league": "LCK",
   "aliases": [],
   "players": 5
