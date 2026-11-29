@@ -54,6 +54,8 @@
   filter: drop-shadow(0 0 3.5px rgba(5, 8, 17, 0.45)) drop-shadow(0 0 1px rgba(5, 8, 17, 0.25));
 }
 .gp-team > img.logo-dark { filter: drop-shadow(0 0 3.5px rgba(240, 230, 210, 0.45)) drop-shadow(0 0 1px rgba(240, 230, 210, 0.25)); }
+/* Black one-colour logos (Dplus KIA, TSM, SK…) in negative: white, with the default dark halo, on every tile colour (as in the Grid). */
+.gp-team > img.logo-neg { filter: invert(1) drop-shadow(0 0 3.5px rgba(5, 8, 17, 0.45)) drop-shadow(0 0 1px rgba(5, 8, 17, 0.25)); }
 /* League logos with the league name under them: white traces on a transparent background (leagues-captioned,
    scripts/make-league-logos.js), straight on the tile. */
 .gp-league > img, .gp-league-logo { width: 100%; height: 100%; padding: 1px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
