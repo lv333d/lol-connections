@@ -238,7 +238,10 @@ function compare(g) {
 function tile(cls, ok, title, ...children) {
   const c = el('div', `gp-cell ${cls} ${ok === 'part' ? 'part' : ok ? 'ok' : 'no'}`);
   c.setAttribute('role', 'cell');
-  bindTip(c, title); // site.js: the same bubble as the "i" in Grid (hover, or a tap)
+  c.setAttribute('aria-label', title);
+  // A bubble (site.js, the same as the "i" in Grid: hover, or a tap) only on the columns that can turn yellow —
+  // country, position, league, team — where it says what partly matches. Numbers speak for themselves.
+  if (/\bgp-(nat|role|league|team)\b/.test(cls)) bindTip(c, title);
   children.forEach(ch => c.appendChild(typeof ch === 'string' ? el('span', '', esc(ch)) : ch));
   return c;
 }
