@@ -39,7 +39,7 @@
 .path-circle > img { width: 100%; height: 100%; object-fit: contain; }
 /* Set by path.js after measuring the logo: light logos that blend into the cream get a faint dark outline, dark ones a
    faint light glow. */
-.path-circle > img.logo-light { filter: drop-shadow(0 0 0.6px rgba(5, 8, 17, 0.45)); }
+.path-circle > img.logo-light { filter: drop-shadow(0 0 0.6px rgba(5, 8, 17, 0.7)); }
 .path-circle > img.logo-dark { filter: drop-shadow(0 0 1.55px rgba(255, 255, 255, 0.45)); }
 .path-emblem { font-size: 0.72rem; font-weight: 800; color: #1a1205; text-align: center; line-height: 1; overflow-wrap: anywhere; }
 /* A long name shrinks to fit (path.js fitNicks), so no "…". */

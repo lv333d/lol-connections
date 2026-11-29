@@ -166,6 +166,7 @@ const CREAM_L = 0.79;      // relative luminance of the plate (#ece6d6)
 const LOW_CONTRAST = 2;    // a pixel with less contrast than this against the cream counts as blending in
 const BLEND_SHARE = 0.6;   // …and a logo with more than this share of such pixels gets the dark outline
 const DARK_MEAN = 0.16;    // mean luminance below which a logo gets the light glow (T1's red is 0.15)
+const OUTLINE_ALWAYS = new Set(['hanwha-life-esports']); // thin light-grey strokes that the measure misses
 const logoEdge = new Map(); // team id → 'light' | 'dark' | ''
 function edgeLogo(img, id) {
   const apply = () => {
@@ -175,7 +176,7 @@ function edgeLogo(img, id) {
   };
   if (logoEdge.has(id)) return apply();
   img.addEventListener('load', () => {
-    if (!logoEdge.has(id)) logoEdge.set(id, measureEdge(img));
+    if (!logoEdge.has(id)) logoEdge.set(id, OUTLINE_ALWAYS.has(id) ? 'light' : measureEdge(img));
     apply();
   }, { once: true });
 }
