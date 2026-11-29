@@ -266,8 +266,8 @@ function renderPath(target, shown, animateFrom = Infinity) {
       + (i === 0 && team.before ? '. ' + t('moreBefore') : '') + (i === n - 1 && team.after ? '. ' + t('moreAfter') : ''));
     // A career outside tier 1 before the first / after the last team: a dashed line there (drawLinks) and a note.
     const note = [i === 0 && team.before ? t('moreBefore') : '', i === n - 1 && team.after ? t('moreAfter') : ''].filter(Boolean).join(' · ');
-    node.title = (isOpen ? plainName(team) + (team.league ? ' · ' + team.league : '') : t('hidden')) + (note ? ` (${note})` : '');
-    if (isOpen) node.addEventListener('click', () => showToast(plainName(team) + (team.league ? ' · ' + team.league : '')));
+    // site.js: the same bubble as the "i" in Grid (hover, or a tap).
+    bindTip(node, (isOpen ? plainName(team) + (team.league ? ' · ' + team.league : '') : t('hidden')) + (note ? ` (${note})` : ''));
     // A team outside tier 1 between tier-1 ones: its league on the circle (Karmine Corp · LFL).
     if (isOpen && team.league) node.appendChild(el('span', 'path-league', esc(team.league)));
     row.appendChild(node);

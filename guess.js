@@ -238,8 +238,7 @@ function compare(g) {
 function tile(cls, ok, title, ...children) {
   const c = el('div', `gp-cell ${cls} ${ok === 'part' ? 'part' : ok ? 'ok' : 'no'}`);
   c.setAttribute('role', 'cell');
-  c.title = title;
-  c.addEventListener('click', () => showToast(title));
+  bindTip(c, title); // site.js: the same bubble as the "i" in Grid (hover, or a tap)
   children.forEach(ch => c.appendChild(typeof ch === 'string' ? el('span', '', esc(ch)) : ch));
   return c;
 }
@@ -439,7 +438,7 @@ function fitText(e) {
     size -= 0.5;
     e.style.fontSize = size + 'px';
   }
-  // A team name that still doesn't fit (a very long one on a narrow phone) becomes its initials; the tile's tooltip
+  // A team name that still doesn't fit (a very long one on a narrow phone) becomes its initials; the tile's bubble
   // keeps the full name.
   if (e.classList.contains('emblem') && e.scrollWidth > e.clientWidth + 0.5 && !e.dataset.short) {
     e.dataset.short = '1';
