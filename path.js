@@ -155,7 +155,51 @@ function teamLogo(team) {
   img.src = `assets/logos/teams/${encodeURIComponent(team.id)}.webp`;
   img.alt = '';
   img.addEventListener('error', () => img.replaceWith(el('span', 'path-emblem', esc(shortOf(team)))), { once: true });
+  edgeLogo(img, team.id);
   return img;
+}
+
+/* Logos on the cream plate, measured once per team after loading (a 64×64 canvas): one that mostly blends into the
+   cream (Gen.G, Golden Guardians, Winterfox, Vitality…) gets a faint dark outline, a dark one (Dplus KIA, T1, TSM…) a
+   faint light glow (path.css). */
+const CREAM_L = 0.79;      // relative luminance of the plate (#ece6d6)
+const LOW_CONTRAST = 2;    // a pixel with less contrast than this against the cream counts as blending in
+const BLEND_SHARE = 0.6;   // …and a logo with more than this share of such pixels gets the dark outline
+const DARK_MEAN = 0.16;    // mean luminance below which a logo gets the light glow (T1's red is 0.15)
+const logoEdge = new Map(); // team id → 'light' | 'dark' | ''
+function edgeLogo(img, id) {
+  const apply = () => {
+    const e = logoEdge.get(id);
+    img.classList.toggle('logo-light', e === 'light');
+    img.classList.toggle('logo-dark', e === 'dark');
+  };
+  if (logoEdge.has(id)) return apply();
+  img.addEventListener('load', () => {
+    if (!logoEdge.has(id)) logoEdge.set(id, measureEdge(img));
+    apply();
+  }, { once: true });
+}
+function measureEdge(img) {
+  const N = 64;
+  try {
+    const c = document.createElement('canvas');
+    c.width = c.height = N;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    const nw = img.naturalWidth || N, nh = img.naturalHeight || N;
+    const k = Math.min(N / nw, N / nh);
+    g.drawImage(img, (N - nw * k) / 2, (N - nh * k) / 2, nw * k, nh * k);
+    const d = g.getImageData(0, 0, N, N).data;
+    const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    let n = 0, low = 0, sum = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 100) continue;
+      const L = 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]);
+      sum += L; n++;
+      if ((CREAM_L + 0.05) / (L + 0.05) < LOW_CONTRAST) low++;
+    }
+    if (!n) return '';
+    return low / n > BLEND_SHARE ? 'light' : sum / n < DARK_MEAN ? 'dark' : '';
+  } catch { return ''; }
 }
 
 /* ---------- The path ---------- */
