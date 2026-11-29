@@ -292,7 +292,7 @@ async function pendingBoards() {
 
 // Site settings edited in the admin (footer links); published with the boards.
 const SITE_CONFIG = 'data/site-config.json';
-const SITE_CONFIG_KEYS = ['tiktok', 'discord'];
+const SITE_CONFIG_KEYS = ['tiktok', 'kofi', 'discord'];
 
 async function readSiteConfig() {
   let cfg = {};

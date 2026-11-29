@@ -557,6 +557,11 @@ body:has(> .site-footer) > .site-footer { flex-shrink: 0; margin-top: auto; }
 .footer-line > * + *::before { content: '·'; margin: 0 7px; color: var(--gold-dark); }
 .footer-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; text-decoration: none; cursor: pointer; }
 .footer-link:hover, .footer-link:focus-visible { color: var(--gold-light); text-decoration: underline; outline: none; }
+.footer-icons { display: inline-flex; align-items: center; gap: 2px; }
+.footer-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; color: var(--text-muted); }
+.footer-icon svg { width: 17px; height: 17px; }
+.footer-icon:hover, .footer-icon:focus-visible { color: var(--gold-light); outline: none; }
+.footer-icon:focus-visible svg { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 3px; }
 .lang-wrap { display: inline-flex; align-items: center; gap: 4px; }
 .lang-icon { font-size: 0.8rem; }
 .lang-select {
@@ -746,11 +751,11 @@ body:has(> .site-footer) > .site-footer { flex-shrink: 0; margin-top: auto; }
   .site-footer { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 14px; max-width: none; padding-top: 4px; }
   .site-footer .site-notice { margin: 0; }
 }
-/* Phones held upright: the footer line and the language share one row under the notice (two rows instead of
-   three; the links and the picker keep their 44 px touch height). */
+/* Phones held upright: the notice, then the footer line (the language is part of it, footer.js; the links and the
+   picker keep their 44 px touch height). */
 @media (max-width: 520px) and (min-height: 561px) {
-  .site-footer { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 10px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
-  .site-footer .site-notice { grid-column: 1 / -1; justify-self: center; margin-bottom: 0; }
+  .site-footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .site-footer .site-notice { margin-bottom: 0; }
   .site-footer .lang-select { padding-right: 0; }
 }
 

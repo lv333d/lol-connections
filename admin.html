@@ -323,9 +323,10 @@
         <div class="section-title" style="margin-top:0"><h2>Linki w stopce</h2><span class="sub">puste pole = link ukryty na stronie</span></div>
         <div class="db-box site-links">
           <label>TikTok <input type="url" id="cfgTiktok" placeholder="https://www.tiktok.com/@…" autocomplete="off" spellcheck="false"></label>
+          <label>Ko-fi <input type="url" id="cfgKofi" placeholder="https://ko-fi.com/…" autocomplete="off" spellcheck="false"></label>
           <label>Discord <input type="url" id="cfgDiscord" placeholder="https://discord.gg/…" autocomplete="off" spellcheck="false"></label>
           <div class="site-links-bar"><button class="btn btn-sm" id="btnSaveLinks">💾 Zapisz</button><span class="muted" id="cfgStatus"></span></div>
-          <p class="muted" style="font-size:0.82rem;margin-top:8px">Stopka gry: „Projekt fanowski · Informacje prawne · TikTok · Discord”. Zapis zmienia <code>data/site-config.json</code>; na stronę trafia po „Opublikuj na stronę”. Tylko adresy <code>https://</code>.</p>
+          <p class="muted" style="font-size:0.82rem;margin-top:8px">Stopka gry: „Informacje prawne · język · ikony TikTok, Ko-fi, Discord”. Zapis zmienia <code>data/site-config.json</code>; na stronę trafia po „Opublikuj na stronę”. Tylko adresy <code>https://</code>.</p>
         </div>
         <div class="section-title"><h2>Makiety (etap 1)</h2></div>
         <p class="page-lead">Dwa kierunki nowego wyglądu na prawdziwej planszy Grida (domyślnie dzisiejszej; strzałkami w podglądzie zmienisz dzień). Makiety niczego nie zapisują, a seria i statystyki to na razie zaślepki. Teksty są tylko po polsku, wdrożona wersja dostanie wszystkie 4 języki.</p>
@@ -973,13 +974,14 @@
     try {
       const cfg = await api('/api/site-config');
       $('cfgTiktok').value = cfg.tiktok;
+      $('cfgKofi').value = cfg.kofi;
       $('cfgDiscord').value = cfg.discord;
     } catch (e) { $('cfgStatus').textContent = e.message; }
   }
   $('btnSaveLinks').addEventListener('click', async () => {
     $('cfgStatus').textContent = 'Zapisuję…';
     try {
-      await api('/api/site-config', { method: 'PUT', body: { tiktok: $('cfgTiktok').value, discord: $('cfgDiscord').value } });
+      await api('/api/site-config', { method: 'PUT', body: { tiktok: $('cfgTiktok').value, kofi: $('cfgKofi').value, discord: $('cfgDiscord').value } });
       $('cfgStatus').textContent = 'Zapisano — na stronę trafi po „Opublikuj na stronę”.';
       refreshPublishBar();
     } catch (e) { $('cfgStatus').textContent = e.message; }

@@ -1,6 +1,7 @@
-/* Footer shared by all games (index.html = Guess the Pro, path.html, grid.html): one line — "Fan project · Legal notice · TikTok · Discord"
-   — under the game and the full legal notice in a modal (the links to the other games are today.js).
-   TikTok and Discord links come from data/site-config.json (set in the admin panel); an empty link is hidden.
+/* Footer shared by all games (index.html = Guess the Pro, path.html, grid.html): one line — "Legal notice · language ·
+   TikTok / Ko-fi / Discord icons" — under the game and the full legal notice in a modal (the links to the other games are today.js).
+   The icon links come from data/site-config.json (set in the admin panel); an empty link is hidden. Each icon's viewBox
+   is cut to its drawn shape, so all three come out the same size.
    The Riot Games sentence follows Riot's "Legal Jibber Jabber" policy for fan projects.
    On built pages (site.js SITE.built) it also owns the language picker (#langSelect, in the footer): choosing a
    language opens that language's URL (/, /pl, /es, /fr). */
@@ -12,10 +13,15 @@
     fr: 'LoL Connect est un projet de fans non commercial. LoL Connect n\'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque officiellement impliqué dans la production ou la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques commerciales ou des marques déposées de Riot Games, Inc. Ce projet n\'est affilié à aucune ligue ni équipe d\'esport ; leurs noms et logos appartiennent à leurs propriétaires. Données et photos des joueurs : {leaguepedia} (textes sous licence CC BY-SA) ; les photos restent la propriété de leurs auteurs.'
   };
   const UI = {
-    pl: { fan: 'Projekt fanowski', legal: 'Informacje prawne', close: 'Zamknij' },
-    en: { fan: 'Fan project', legal: 'Legal notice', close: 'Close' },
-    es: { fan: 'Proyecto de fans', legal: 'Aviso legal', close: 'Cerrar' },
-    fr: { fan: 'Projet de fans', legal: 'Mentions légales', close: 'Fermer' }
+    pl: { legal: 'Informacje prawne', close: 'Zamknij', kofi: 'Wesprzyj na Ko-fi' },
+    en: { legal: 'Legal notice', close: 'Close', kofi: 'Support on Ko-fi' },
+    es: { legal: 'Aviso legal', close: 'Cerrar', kofi: 'Apóyanos en Ko-fi' },
+    fr: { legal: 'Mentions légales', close: 'Fermer', kofi: 'Soutenir sur Ko-fi' }
+  };
+  const ICONS = {
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.150-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+    kofi: '<svg viewBox="1.4 0 22.6 22.6" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 8.2c0-.66.54-1.2 1.2-1.2h13.6c.66 0 1.2.54 1.2 1.2V14a7 7 0 0 1-7 7H9.5a7 7 0 0 1-7-7zM10.25 18.6l-.75-.68C6.9 15.6 5.4 14.2 5.4 12.5c0-1.4 1.1-2.5 2.5-2.5.8 0 1.6.38 2.35 1 .75-.62 1.55-1 2.35-1 1.4 0 2.5 1.1 2.5 2.5 0 1.7-1.5 3.1-4.1 5.42z"/><path d="M18.5 9h.8a3.6 3.6 0 0 1 0 7.2h-1.9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 1.6c-.8 1 .8 1.8 0 3.2M11.5 1.6c-.8 1 .8 1.8 0 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    discord: '<svg viewBox="0.08 0.08 23.83 23.83" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a13.7 13.7 0 0 0-.63 1.29 18.4 18.4 0 0 0-5.5 0 12.6 12.6 0 0 0-.64-1.29 19.7 19.7 0 0 0-4.92 1.52C.6 9.05-.24 13.6.18 18.1a19.9 19.9 0 0 0 6.03 3.05c.49-.66.92-1.36 1.29-2.1a12.9 12.9 0 0 1-2.03-.97c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.06 0c.16.13.33.26.5.38-.65.38-1.33.71-2.04.98.37.73.8 1.43 1.29 2.09a19.8 19.8 0 0 0 6.03-3.05c.5-5.18-.84-9.7-3.5-13.73zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>'
   };
   const LANGS = Object.keys(TEXT);
   const pick = lang => (LANGS.includes(lang) ? lang : 'en');
@@ -38,11 +44,12 @@
   close.addEventListener('click', hideLegal);
   overlay.addEventListener('click', e => { if (e.target === overlay) hideLegal(); });
 
-  // TikTok / Discord from the admin panel; only http(s) links are used.
-  const links = { tiktok: '', discord: '' };
+  // TikTok / Ko-fi / Discord from the admin panel; only https links are used.
+  const links = { tiktok: '', kofi: '', discord: '' };
   const safeUrl = u => (typeof u === 'string' && /^https:\/\/[^\s"<>]+$/i.test(u.trim()) ? u.trim() : '');
 
   const line = document.getElementById('footerLine');
+  const langWrap = document.querySelector('.site-footer .lang-wrap'); // moved into the line, after the legal notice
   function render(lang) {
     lang = pick(lang);
     const ui = UI[lang];
@@ -54,9 +61,15 @@
     if (line) {
       const legalBtn = el('button', { type: 'button', className: 'footer-link', textContent: ui.legal });
       legalBtn.addEventListener('click', () => overlay.classList.remove('hidden'));
-      const items = [el('span', { textContent: ui.fan }), legalBtn];
-      if (links.tiktok) items.push(el('a', { className: 'footer-link', href: links.tiktok, target: '_blank', rel: 'noopener', textContent: 'TikTok' }));
-      if (links.discord) items.push(el('a', { className: 'footer-link', href: links.discord, target: '_blank', rel: 'noopener', textContent: 'Discord' }));
+      const items = [legalBtn];
+      if (langWrap) items.push(langWrap);
+      const names = { tiktok: 'TikTok', kofi: ui.kofi, discord: 'Discord' };
+      const icons = Object.keys(ICONS).filter(k => links[k]).map(k => {
+        const a = el('a', { className: 'footer-icon', href: links[k], target: '_blank', rel: 'noopener', title: names[k], innerHTML: ICONS[k] });
+        a.setAttribute('aria-label', names[k]);
+        return a;
+      });
+      if (icons.length) { const group = el('span', { className: 'footer-icons' }); group.append(...icons); items.push(group); }
       line.replaceChildren(...items);
     }
   }
@@ -67,8 +80,7 @@
     .then(r => (r.ok ? r.json() : null))
     .then(cfg => {
       if (!cfg) return;
-      links.tiktok = safeUrl(cfg.tiktok);
-      links.discord = safeUrl(cfg.discord);
+      for (const k of Object.keys(links)) links[k] = safeUrl(cfg[k]);
       render(currentLang);
     })
     .catch(() => { /* no config: the links stay hidden */ });
