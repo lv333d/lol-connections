@@ -44,8 +44,14 @@
   close.addEventListener('click', hideLegal);
   overlay.addEventListener('click', e => { if (e.target === overlay) hideLegal(); });
 
-  // TikTok / Ko-fi / Discord from the admin panel; only https links are used.
+  // TikTok / Ko-fi / Discord from the admin panel; only https links are used. They are stored scrambled (base64 of
+  // the reversed address, scripts/admin-server.js) and put into the link only when someone points at it, taps it or
+  // tabs to it, so bots don't find the Discord invite in the page or in data/site-config.json.
   const links = { tiktok: '', kofi: '', discord: '' };
+  const unscramble = v => {
+    if (typeof v !== 'string' || !v || /^https:\/\//i.test(v)) return v;
+    try { return [...new TextDecoder().decode(Uint8Array.from(atob(v), c => c.charCodeAt(0)))].reverse().join(''); } catch { return ''; }
+  };
   const safeUrl = u => (typeof u === 'string' && /^https:\/\/[^\s"<>]+$/i.test(u.trim()) ? u.trim() : '');
 
   const line = document.getElementById('footerLine');
@@ -65,8 +71,10 @@
       if (langWrap) items.push(langWrap);
       const names = { tiktok: 'TikTok', kofi: ui.kofi, discord: 'Discord' };
       const icons = Object.keys(ICONS).filter(k => links[k]).map(k => {
-        const a = el('a', { className: 'footer-icon', href: links[k], target: '_blank', rel: 'noopener', title: names[k], innerHTML: ICONS[k] });
+        const a = el('a', { className: 'footer-icon', href: '#', target: '_blank', rel: 'noopener', title: names[k], innerHTML: ICONS[k] });
         a.setAttribute('aria-label', names[k]);
+        const reveal = () => { a.href = links[k]; };
+        for (const ev of ['pointerenter', 'pointerdown', 'focus']) a.addEventListener(ev, reveal, { once: true });
         return a;
       });
       if (icons.length) { const group = el('span', { className: 'footer-icons' }); group.append(...icons); items.push(group); }
@@ -80,7 +88,7 @@
     .then(r => (r.ok ? r.json() : null))
     .then(cfg => {
       if (!cfg) return;
-      for (const k of Object.keys(links)) links[k] = safeUrl(cfg[k]);
+      for (const k of Object.keys(links)) links[k] = safeUrl(unscramble(cfg[k]));
       render(currentLang);
     })
     .catch(() => { /* no config: the links stay hidden */ });

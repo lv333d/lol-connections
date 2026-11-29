@@ -294,10 +294,19 @@ async function pendingBoards() {
 const SITE_CONFIG = 'data/site-config.json';
 const SITE_CONFIG_KEYS = ['tiktok', 'kofi', 'discord'];
 
+/* The links are stored scrambled (base64 of the reversed address), so bots reading the public repo or the site's
+   data/site-config.json don't find a discord.gg invite in plain text; footer.js unscrambles them. Plain https://
+   values (older files) are still read as they are. */
+const scrambleLink = v => (v ? Buffer.from([...v].reverse().join(''), 'utf8').toString('base64') : '');
+const unscrambleLink = v => {
+  if (!v || /^https:\/\//i.test(v)) return v;
+  try { return [...Buffer.from(v, 'base64').toString('utf8')].reverse().join(''); } catch { return ''; }
+};
+
 async function readSiteConfig() {
   let cfg = {};
   try { cfg = JSON.parse(await readFile(path.join(ROOT, SITE_CONFIG), 'utf8')); } catch { /* none yet */ }
-  return Object.fromEntries(SITE_CONFIG_KEYS.map(k => [k, typeof cfg[k] === 'string' ? cfg[k] : '']));
+  return Object.fromEntries(SITE_CONFIG_KEYS.map(k => [k, typeof cfg[k] === 'string' ? unscrambleLink(cfg[k]) : '']));
 }
 
 /** Footer links: empty (hidden on the site) or an https:// address. */
@@ -308,7 +317,8 @@ async function saveSiteConfig(body) {
     if (v && !/^https:\/\/[^\s"<>]+$/i.test(v)) throw Object.assign(new Error(`Link ${k}: podaj adres zaczynający się od https:// albo zostaw puste`), { status: 400 });
     cfg[k] = v;
   }
-  await writeFile(path.join(ROOT, SITE_CONFIG), JSON.stringify(cfg, null, 2) + '\n');
+  const stored = Object.fromEntries(Object.entries(cfg).map(([k, v]) => [k, scrambleLink(v)]));
+  await writeFile(path.join(ROOT, SITE_CONFIG), JSON.stringify(stored, null, 2) + '\n');
   return cfg;
 }
 
