@@ -34,7 +34,7 @@
   "logo": "LGD_logo.png",
   "league": "LPL",
   "aliases": [],
-  "players": 91
+  "players": 92
  },
  {
   "id": "drx",
@@ -176,6 +176,16 @@
   "players": 69
  },
  {
+  "id": "edward-gaming",
+  "name": "EDward Gaming",
+  "page": "EDward Gaming",
+  "short": "EDG",
+  "logo": "EDward Gaminglogo square.png",
+  "league": "LPL",
+  "aliases": [],
+  "players": 67
+ },
+ {
   "id": "fnatic",
   "name": "Fnatic",
   "page": "Fnatic",
@@ -186,16 +196,6 @@
   "players": 67
  },
  {
-  "id": "edward-gaming",
-  "name": "EDward Gaming",
-  "page": "EDward Gaming",
-  "short": "EDG",
-  "logo": "EDward Gaminglogo square.png",
-  "league": "LPL",
-  "aliases": [],
-  "players": 66
- },
- {
   "id": "team-vitality",
   "name": "Team Vitality",
   "page": "Team Vitality",
@@ -203,7 +203,7 @@
   "logo": "Team Vitalitylogo square.png",
   "league": "LEC",
   "aliases": [],
-  "players": 66
+  "players": 65
  },
  {
   "id": "thundertalk-gaming",
@@ -330,6 +330,18 @@
   "players": 52
  },
  {
+  "id": "nongshim-redforce",
+  "name": "Nongshim RedForce",
+  "page": "Nongshim RedForce",
+  "short": "NS",
+  "logo": "Nongshim RedForcelogo square.png",
+  "league": "LCK",
+  "aliases": [
+   "Team Dynamics"
+  ],
+  "players": 50
+ },
+ {
   "id": "cj-entus",
   "name": "CJ Entus",
   "page": "CJ Entus",
@@ -343,18 +355,6 @@
    "CJ Entus Frost",
    "MiG Blaze",
    "MiG Frost"
-  ],
-  "players": 50
- },
- {
-  "id": "nongshim-redforce",
-  "name": "Nongshim RedForce",
-  "page": "Nongshim RedForce",
-  "short": "NS",
-  "logo": "Nongshim RedForcelogo square.png",
-  "league": "LCK",
-  "aliases": [
-   "Team Dynamics"
   ],
   "players": 50
  },
@@ -426,18 +426,6 @@
   "players": 45
  },
  {
-  "id": "g2-esports",
-  "name": "G2 Esports",
-  "page": "G2 Esports",
-  "short": "G2",
-  "logo": "G2 Esportslogo profile.png",
-  "league": "LEC",
-  "aliases": [
-   "Gamers2"
-  ],
-  "players": 44
- },
- {
   "id": "dplus-kia",
   "name": "Dplus Kia",
   "page": "Dplus Kia",
@@ -479,6 +467,18 @@
   "league": "LPL",
   "aliases": [],
   "players": 42
+ },
+ {
+  "id": "g2-esports",
+  "name": "G2 Esports",
+  "page": "G2 Esports",
+  "short": "G2",
+  "logo": "G2 Esportslogo profile.png",
+  "league": "LEC",
+  "aliases": [
+   "Gamers2"
+  ],
+  "players": 41
  },
  {
   "id": "misfits-gaming",
@@ -551,16 +551,6 @@
   "players": 34
  },
  {
-  "id": "team-heretics",
-  "name": "Team Heretics",
-  "page": "Team Heretics",
-  "short": "TH",
-  "logo": "Team Hereticslogo square.png",
-  "league": "LEC",
-  "aliases": [],
-  "players": 33
- },
- {
   "id": "najin-e-mfire",
   "name": "NaJin e-mFire",
   "page": "NaJin e-mFire",
@@ -577,6 +567,26 @@
   "players": 32
  },
  {
+  "id": "team-heretics",
+  "name": "Team Heretics",
+  "page": "Team Heretics",
+  "short": "TH",
+  "logo": "Team Hereticslogo square.png",
+  "league": "LEC",
+  "aliases": [],
+  "players": 32
+ },
+ {
+  "id": "h2k-gaming",
+  "name": "H2k-Gaming",
+  "page": "H2k-Gaming",
+  "short": "H2K",
+  "logo": "H2k-Gaminglogo square.png",
+  "league": "LEC",
+  "aliases": [],
+  "players": 31
+ },
+ {
   "id": "fearx",
   "name": "FearX",
   "page": "FearX",
@@ -587,16 +597,6 @@
    "Liiv SANDBOX"
   ],
   "players": 31
- },
- {
-  "id": "h2k-gaming",
-  "name": "H2k-Gaming",
-  "page": "H2k-Gaming",
-  "short": "H2K",
-  "logo": "H2k-Gaminglogo square.png",
-  "league": "LEC",
-  "aliases": [],
-  "players": 30
  },
  {
   "id": "samsung-galaxy",
@@ -697,19 +697,6 @@
   "players": 26
  },
  {
-  "id": "movistar-koi",
-  "name": "Movistar KOI",
-  "page": "Movistar KOI",
-  "short": "MKOI",
-  "logo": "Movistar KOIlogo square.png",
-  "league": "LEC",
-  "aliases": [
-   "MAD Lions KOI",
-   "MAD Lions"
-  ],
-  "players": 26
- },
- {
   "id": "shifters",
   "name": "Shifters",
   "page": "Shifters",
@@ -730,6 +717,19 @@
   "league": "LCS",
   "aliases": [
    "LMQ"
+  ],
+  "players": 25
+ },
+ {
+  "id": "movistar-koi",
+  "name": "Movistar KOI",
+  "page": "Movistar KOI",
+  "short": "MKOI",
+  "logo": "Movistar KOIlogo square.png",
+  "league": "LEC",
+  "aliases": [
+   "MAD Lions KOI",
+   "MAD Lions"
   ],
   "players": 25
  },
@@ -842,16 +842,6 @@
   "players": 21
  },
  {
-  "id": "karmine-corp",
-  "name": "Karmine Corp",
-  "page": "Karmine Corp",
-  "short": "KC",
-  "logo": "Karmine Corplogo profile.png",
-  "league": "LEC",
-  "aliases": [],
-  "players": 20
- },
- {
   "id": "ninjas-in-pyjamas",
   "name": "Ninjas in Pyjamas",
   "page": "Ninjas in Pyjamas",
@@ -867,6 +857,16 @@
   "page": "Splyce",
   "short": "SPY",
   "logo": "Splycelogo square.png",
+  "league": "LEC",
+  "aliases": [],
+  "players": 19
+ },
+ {
+  "id": "karmine-corp",
+  "name": "Karmine Corp",
+  "page": "Karmine Corp",
+  "short": "KC",
+  "logo": "Karmine Corplogo profile.png",
   "league": "LEC",
   "aliases": [],
   "players": 19
@@ -2070,6 +2070,16 @@
   "players": 6
  },
  {
+  "id": "salade-tomate-oignon",
+  "name": "Salade Tomate Oignon",
+  "page": "Salade Tomate Oignon",
+  "short": "STO",
+  "logo": "Salade Tomate Oignonlogo square.png",
+  "league": "LEC",
+  "aliases": [],
+  "players": 6
+ },
+ {
   "id": "roughnex-academy",
   "name": "RoughNeX Academy",
   "page": "RoughNeX Academy",
@@ -2866,16 +2876,6 @@
   "page": "Karont3 e-Sports Club",
   "short": "K3",
   "logo": "K3LOGO.jpg",
-  "league": "LEC",
-  "aliases": [],
-  "players": 5
- },
- {
-  "id": "salade-tomate-oignon",
-  "name": "Salade Tomate Oignon",
-  "page": "Salade Tomate Oignon",
-  "short": "STO",
-  "logo": "Salade Tomate Oignonlogo square.png",
   "league": "LEC",
   "aliases": [],
   "players": 5

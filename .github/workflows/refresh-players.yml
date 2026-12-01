@@ -4,10 +4,12 @@
 name: Refresh player database
 
 on:
-  schedule:
-    - cron: '0 3 1 * *'
-    # Day after the Worlds final (2026: Sun 15 Nov, 12:00 CET) — the new world champions count from the next board.
-    - cron: '0 11 15 11 *'
+  # PAUSED 2026-12-02 (owner's decision): teams stay as before the off-season until it ends — the 1 Dec refresh was
+  # rolled back. To resume, uncomment the schedule (or run it by hand: Actions → Refresh player database → Run workflow).
+  # schedule:
+  #   - cron: '0 3 1 * *'
+  #   # Day after the Worlds final (2026: Sun 15 Nov, 12:00 CET) — the new world champions count from the next board.
+  #   - cron: '0 11 15 11 *'
   workflow_dispatch:
 
 permissions:
