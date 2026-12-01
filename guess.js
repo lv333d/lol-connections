@@ -688,7 +688,7 @@ function moveActive(delta) {
 function guess(id) {
   if (state.gameOver || state.guesses.includes(id)) return;
   state.guesses.push(id);
-  if (state.guesses.length === 1 && !PREVIEW) PROGRESS.started('guess', selectedDate);
+  if (state.guesses.length === 1) { state.startedAt = Date.now(); if (!PREVIEW) PROGRESS.started('guess', selectedDate); }
   justAdded = id;
   if (id === answer.id) state.won = true;
   if (state.won) endGame();
@@ -725,7 +725,7 @@ function endGame() {
   // After the move is saved: the header's streak and the events read the save.
   setTimeout(() => {
     PROGRESS.renderHeader('guess', currentLang);
-    if (!PREVIEW) PROGRESS.finished('guess', date, { result: st.won ? 'won' : 'gave-up', tries: st.guesses.length });
+    if (!PREVIEW) PROGRESS.finished('guess', date, { result: st.won ? 'won' : 'gave-up', tries: st.guesses.length, startedAt: st.startedAt });
     sendResult();
     TODAY.render(currentLang);
   }, 0);
@@ -822,8 +822,9 @@ $('btnGiveUpConfirm').addEventListener('click', () => {
 });
 $('btnShowResults').addEventListener('click', showResult);
 $('btnGuide').addEventListener('click', openGuide);
-$('btnShare').addEventListener('click', () => shareResult(buildShareText()));
-$('btnCopy').addEventListener('click', () => navigator.clipboard.writeText(buildShareText()).then(() => showToast(t('copied'))));
+const resultOf = st => (st.won ? 'won' : 'gave-up');
+$('btnShare').addEventListener('click', () => { PROGRESS.shared('guess', selectedDate, canNativeShare() ? 'native' : 'x', resultOf(state)); shareResult(buildShareText()); });
+$('btnCopy').addEventListener('click', () => { PROGRESS.shared('guess', selectedDate, 'copy', resultOf(state)); navigator.clipboard.writeText(buildShareText()).then(() => showToast(t('copied'))); });
 $('btnPrevDate').addEventListener('click', () => { if (selectedDateIndex > 0) loadDate(availableDates[selectedDateIndex - 1]); });
 $('btnNextDate').addEventListener('click', () => { if (selectedDateIndex < availableDates.length - 1) loadDate(availableDates[selectedDateIndex + 1]); });
 $('langSelect').addEventListener('change', e => {

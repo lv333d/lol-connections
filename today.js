@@ -61,6 +61,7 @@ const TODAY = (() => {
       const status = PROGRESS.todayStatus(g.mode);
       const a = el('a', 'play-also-link' + (status === 'done' ? ' is-done' : ''));
       a.href = href(g, lang);
+      a.addEventListener('click', () => EVENTS.send('next', { to: g.mode }));
       const icon = el('span', 'play-also-icon');
       icon.innerHTML = g.icon;
       a.append(icon, el('span', 'play-also-name', g.name), statusChip(status, lang));

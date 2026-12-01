@@ -97,6 +97,7 @@
     if (!LANGS.includes(e.target.value)) return;
     if (SITE.built) {
       SITE.save(e.target.value);
+      if (e.target.value !== SITE.lang) EVENTS.send('lang', { to: e.target.value });
       location.href = SITE.path(e.target.value) + location.search;
     } else {
       currentLang = e.target.value;

@@ -6,13 +6,13 @@ import assert from 'node:assert/strict';
 const src = readFileSync(new URL('../progress.js', import.meta.url), 'utf8') + '\n;globalThis.PROGRESS = PROGRESS;';
 const day = n => { const d = new Date(); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
-function load(entries, search = '') {
+function load(entries, search = '', sent = []) {
   const store = new Map(Object.entries(entries).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
   const localStorage = {
     get length() { return store.size; }, key: i => [...store.keys()][i] ?? null,
     getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v))
   };
-  const ctx = { localStorage, location: { search, hostname: '127.0.0.1' }, URLSearchParams, document: { getElementById: () => null } };
+  const ctx = { localStorage, location: { search, hostname: '127.0.0.1' }, URLSearchParams, document: { getElementById: () => null }, EVENTS: { sent, send: (e, d) => sent.push([e, d]) } };
   vm.createContext(ctx);
   vm.runInContext(src, ctx);
   return ctx.PROGRESS;
@@ -74,4 +74,42 @@ assert.equal(P.resultLine('guess', 'en', day(0), 11), 'Streak: 5 🔥 — come b
 assert.equal(P.streak('grid').current, 5);
 P = load({ [`lolg_state_${day(0)}`]: grid(9) }, `?preview=${day(0)}`);
 assert.equal(P.resultLine('grid', 'pl', day(0), 37), '');
-console.log('progress.js: 10 scenarios OK');
+// 11. Events: one start and one finish per mode and puzzle; first / streak / all; no time without startedAt; shares once per method.
+{
+  const sent = [];
+  const saves = {};
+  P = load(saves, '', sent);
+  P.started('grid', day(0)); P.started('grid', day(0));
+  assert.equal(sent.filter(([e]) => e === 'start').length, 1);
+}
+{
+  const sent = [];
+  P = load({ [`lolg_state_${day(0)}`]: grid(9, { finishedOn: day(0) }) }, '', sent);
+  P.finished('grid', day(0), { result: 'won', tries: 9, score: 9, startedAt: Date.now() - 65000 });
+  P.finished('grid', day(0), { result: 'won', tries: 9, score: 9 });
+  assert.equal(sent.length, 1);
+  const [e, d] = sent[0];
+  assert.equal(e, 'finish');
+  assert.equal(d.first, true); assert.equal(d.streak, 1); assert.equal(d.all, undefined);
+  assert.ok(d.secs >= 64 && d.secs <= 70);
+  assert.equal(d.score, 9);
+}
+{
+  const sent = [];
+  P = load({ [`lolg_state_${day(0)}`]: grid(9, { finishedOn: day(0) }), [`lolgp_state_${day(0)}`]: gp(2, true, { finishedOn: day(0) }), [`lolpa_state_${day(0)}`]: gp(3, true, { finishedOn: day(0) }) }, '', sent);
+  P.finished('path', day(0), { result: 'won', tries: 3 });
+  const d = sent[0][1];
+  assert.equal(d.all, true); assert.equal(d.first, undefined); assert.equal(d.secs, undefined); assert.equal('score' in d, false);
+}
+{
+  const sent = [];
+  P = load({}, '', sent);
+  P.shared('guess', day(0), 'copy', 'won'); P.shared('guess', day(0), 'copy', 'won'); P.shared('guess', day(0), 'x', 'won');
+  assert.deepEqual(sent.map(([e, d]) => `${e}:${d.method}`), ['share:copy', 'share:x']);
+  // the admin preview sends nothing
+  const s2 = [];
+  P = load({}, `?preview=${day(0)}`, s2);
+  P.started('guess', day(0)); P.shared('guess', day(0), 'copy', 'won');
+  assert.equal(s2.length, 0);
+}
+console.log('progress.js: 11 scenarios OK');

@@ -123,28 +123,49 @@ const PROGRESS = (() => {
     return number ? fill(tr(lang).streakLine, { n: s.current, next: number + 1 }) : fill(tr(lang).streakLineNoNext, { n: s.current });
   }
 
-  /* ---------- Umami events (site.js TRACK): one start and one finish per game and day, per mode ----------
-     guess-start / path-start / grid-start   { day: 'today' | 'archive' }            first guess of a puzzle
-     guess-finish / path-finish / grid-finish { day, result: won | lost | gave-up, tries, score? (Grid 0–9) }
-     daily-streak  { days, range }  the shared streak, when the first game of the UTC day is finished
-     all-modes-done { days, range } all three of today's puzzles finished
-     Ranges like the "visit" event (site.js), so the values stay few. */
-  const RANGES = [[1, '1'], [3, '2-3'], [7, '4-7'], [14, '8-14'], [30, '15-30'], [60, '31-60'], [90, '61-90']];
-  const range = n => RANGES.find(([max]) => n <= max)?.[1] || '90+';
-  const send = (name, data) => { if (!preview && typeof TRACK === 'function') TRACK(name, data); };
-  const dayKind = date => (date === todayKey() ? 'today' : 'archive');
-
-  function started(mode, date) { send(`${mode}-start`, { day: dayKind(date) }); }
-
-  /** Call right after the game's save is written (the streak reads it). */
-  function finished(mode, date, data) {
-    send(`${mode}-finish`, { day: dayKind(date), ...data });
-    if (date !== todayKey()) return;
-    const done = MODES.filter(m => todayStatus(m) === 'done').length;
-    const n = streak().current;
-    if (done === 1) send('daily-streak', { days: n, range: range(n) });
-    if (done === MODES.length) send('all-modes-done', { days: n, range: range(n) });
+  /* ---------- Game events (site.js EVENTS → /api/event, counted in the admin's "Statystyki") ----------
+     start  { mode, date }                                     first move of a puzzle, once per mode and puzzle
+     finish { mode, date, result, tries, score?, secs?, first?, streak?, all? }   once per mode and puzzle;
+            first + streak: the first game finished today (the shared streak), all: the last of today's three
+     share  { mode, date, method: native | x | copy, result }  once per mode, puzzle and method
+     Sent once thanks to lolc_ev { "<mode>:<date>": "s" | "sf", "share:<mode>:<date>:<method>": 1 } (entries of
+     puzzles older than 30 days are dropped). Nothing from the admin preview. */
+  const send = (e, data) => { if (!preview && typeof EVENTS === 'object' && EVENTS) EVENTS.send(e, data); };
+  const EV_KEY = 'lolc_ev';
+  /** True the first time (and remembers it); storage blocked → true every time (can't remember). */
+  function once(key, flag) {
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem(EV_KEY)) || {}; } catch { /* unreadable: start over */ }
+    if (typeof seen !== 'object' || Array.isArray(seen)) seen = {};
+    if (String(seen[key] || '').includes(flag)) return false;
+    seen[key] = String(seen[key] || '') + flag;
+    const old = addDays(todayKey(), -30);
+    for (const k of Object.keys(seen)) { const d = /\d{4}-\d{2}-\d{2}/.exec(k)?.[0]; if (!d || d < old) delete seen[k]; }
+    try { localStorage.setItem(EV_KEY, JSON.stringify(seen)); } catch { /* blocked */ }
+    return true;
   }
 
-  return { streak, todayStatus, todayKey, renderHeader, resultLine, started, finished, MODES };
+  function started(mode, date) { if (once(`${mode}:${date}`, 's')) send('start', { mode, date }); }
+
+  /** Call right after the game's save is written (the streak reads it). startedAt: ms of the first move, if saved. */
+  function finished(mode, date, { result, tries, score, startedAt } = {}) {
+    if (!once(`${mode}:${date}`, 'f')) return;
+    const data = { mode, date, result, tries };
+    if (mode === 'grid') data.score = score;
+    if (Number.isFinite(startedAt) && startedAt > 0 && Date.now() >= startedAt) data.secs = Math.round((Date.now() - startedAt) / 1000);
+    if (date === todayKey()) {
+      const done = MODES.filter(m => todayStatus(m) === 'done').length;
+      const n = streak().current;
+      if (done === 1 && n > 0) { data.first = true; data.streak = n; }
+      if (done === MODES.length) data.all = true;
+    }
+    send('finish', data);
+  }
+
+  /** A click on Share (method 'native' or 'x') or Copy ('copy') in the result window. */
+  function shared(mode, date, method, result) {
+    if (once(`share:${mode}:${date}:${method}`, '1')) send('share', { mode, date, method, result });
+  }
+
+  return { streak, todayStatus, todayKey, renderHeader, resultLine, started, finished, shared, MODES };
 })();

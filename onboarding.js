@@ -71,7 +71,13 @@ const ONBOARDING = (() => {
     }
     let i = 0;
     let content = build();
-    const close = () => { markSeen(mode); overlay.remove(); document.removeEventListener('keydown', onKey); };
+    // Event "guide": auto = the first time this game's guide is shown here (by itself or before it was ever closed),
+    // done = closed on the last step.
+    const auto = !(seen() || {})[mode];
+    const close = () => {
+      if (!preview && typeof EVENTS === 'object') EVENTS.send('guide', { auto, done: i === content.steps.length - 1 });
+      markSeen(mode); overlay.remove(); document.removeEventListener('keydown', onKey);
+    };
     const render = () => {
       const { steps, labels } = content;
       const st = steps[i];

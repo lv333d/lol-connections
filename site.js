@@ -48,24 +48,29 @@ function fitDateNav(labels, count) {
 // Web fonts can arrive after the first measurement: measure again once they are in.
 document.fonts?.ready.then(() => window.dispatchEvent(new Event('lolc:fonts')));
 
-/* Umami custom events of the games (progress.js sends them): TRACK(name, data) waits for the deferred Umami script
-   (every 300 ms, up to ~10 s) and sends; nothing from the admin preview (?preview=) or the unbuilt pages of the local
-   admin server, and nothing when this browser opted out (umami.disabled — the Umami script itself checks it too). */
-const TRACK = (() => {
-  const off = !SITE.built || new URLSearchParams(location.search).has('preview');
-  const queue = [];
-  let timer = 0, tries = 0;
-  const flush = () => {
-    if (typeof window.umami?.track === 'function') {
-      clearInterval(timer); timer = 0;
-      while (queue.length) { const [n, d] = queue.shift(); try { window.umami.track(n, d); } catch { /* ignore */ } }
-    } else if (++tries >= 34) { clearInterval(timer); timer = 0; queue.length = 0; } // blocked or offline
-  };
-  return (name, data) => {
-    if (off) return;
-    try { if (localStorage.getItem('umami.disabled')) return; } catch { /* storage blocked: Umami decides */ }
-    queue.push([name, data]);
-    if (!timer) { tries = 0; timer = setInterval(flush, 300); flush(); }
+/* Game events → POST /api/event (api/_lib/core.js postEvent): aggregated counters on lolconnect.net, read in the
+   admin's "Statystyki". No identifier of the player is sent. EVENTS.send(e, data) adds the page's language and game
+   (mode: guess | path | grid) and goes out with sendBeacon (survives leaving the page; fetch keepalive as fallback).
+   Nothing is sent from the unbuilt pages of the local admin server, the admin preview (?preview=), a browser that
+   opted out (?notrack=1 → umami.disabled, the same switch as Umami) or an automated browser (webdriver, headless,
+   Lighthouse). Errors are ignored: the game never waits for this. Umami itself only counts page views. */
+const EVENTS = (() => {
+  const off = !SITE.built || new URLSearchParams(location.search).has('preview')
+    || navigator.webdriver || /HeadlessChrome|PhantomJS|Lighthouse/.test(navigator.userAgent);
+  const mode = SITE.page === 'grid' ? 'grid' : SITE.page === 'path' ? 'path' : 'guess';
+  return {
+    mode,
+    send(e, data = {}) {
+      if (off) return;
+      try { if (localStorage.getItem('umami.disabled')) return; } catch { /* storage blocked: send */ }
+      const body = { e, mode, lang: SITE.lang };
+      for (const [k, v] of Object.entries(data)) if (v !== undefined) body[k] = v;
+      const json = JSON.stringify(body);
+      try {
+        if (navigator.sendBeacon?.('api/event', json)) return;
+        fetch('api/event', { method: 'POST', body: json, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      } catch { /* ignore */ }
+    }
   };
 })();
 
@@ -92,13 +97,12 @@ const TRACK = (() => {
   history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
 })();
 
-/* New vs returning visitors in Umami, without cookies or an identifier: localStorage keeps only the visit days per
+/* The "view" event (EVENTS): the first view of a game on a UTC day — new or returning, and how many earlier days this
+   browser opened that game (a range). No cookies or identifier: localStorage keeps only the visit days per
    game (lolc_visits: { grid: [...], guess: [...], path: [...] }, UTC YYYY-MM-DD — the same day as todayKey() in the games — the
-   newest VISIT_DAYS each). Every view of a built game page ('' = guess, 'path', 'grid') adds today to that game. Once per
-   browser tab session (sessionStorage lolc_visit_sent, set after the event went to umami.track) the days before today
-   are counted and sent as one "visit" event: grid and guess (each game's own days) and type (new without any earlier
-   day in either game); the page the visit started on is the event's own URL in Umami. Later views in the
-   same session (Grid ↔ Guess, reloads) only record the day. First run without the per-game lists (nothing stored, or
+   newest VISIT_DAYS each). Every view of a built game page ('' = guess, 'path', 'grid') adds today to that game; only the
+   view that adds it sends "view" { visitor: new (no earlier day in any game) | returning, days: range of this game's
+   earlier days }, so reloads and new tabs the same day are not counted again. First run without the per-game lists (nothing stored, or
    the earlier plain list of days): they start from the games' saves before today (grid.js lolg_state_<date>,
    guess.js lolgp_state_<date>, path.js lolpa_state_<date>), so earlier players stay returning (archive boards can overcount that once). Blocked
    storage counts as new. Not sent from the admin preview (?preview=) or from the source pages of the local admin
@@ -112,6 +116,7 @@ const TRACK = (() => {
   const today = new Date().toISOString().slice(0, 10); // same UTC day as todayKey() in the games
   const isDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
   const before = { grid: [], guess: [], path: [] };
+  let firstToday = true;
   try {
     let visits = null;
     try { visits = JSON.parse(localStorage.getItem('lolc_visits')); } catch { /* unreadable: start over */ }
@@ -125,27 +130,16 @@ const TRACK = (() => {
     for (const game of GAMES) {
       const days = [...new Set((Array.isArray(visits[game]) ? visits[game] : []).filter(isDay))];
       before[game] = days.filter(d => d < today);
-      if (game === mode && !days.includes(today)) days.push(today);
+      if (game === mode) { firstToday = !days.includes(today); if (firstToday) days.push(today); }
       visits[game] = days.sort().slice(-VISIT_DAYS);
     }
     localStorage.setItem('lolc_visits', JSON.stringify({ grid: visits.grid, guess: visits.guess, path: visits.path }));
   } catch { /* storage blocked: counts as new */ }
-  try { if (sessionStorage.getItem('lolc_visit_sent')) return; } catch { /* blocked: send anyway */ }
+  if (!firstToday) return;
   // Ranges, not exact counts, so the values stay few and can't single anyone out.
   const RANGES = [[0, '0'], [1, '1'], [3, '2-3'], [7, '4-7'], [14, '8-14'], [30, '15-30'], [60, '31-60'], [90, '61-90']];
   const range = n => RANGES.find(([max]) => n <= max)?.[1] || '90+';
-  const data = { type: GAMES.some(g => before[g].length) ? 'returning' : 'new', grid: range(before.grid.length), guess: range(before.guess.length), path: range(before.path.length) };
-  // The Umami script is deferred: wait for it (every 300 ms, up to ~10 s), then send once per tab session.
-  let tries = 0;
-  const timer = setInterval(() => {
-    if (typeof window.umami?.track === 'function') {
-      clearInterval(timer);
-      window.umami.track('visit', data);
-      try { sessionStorage.setItem('lolc_visit_sent', '1'); } catch { /* storage blocked */ }
-    } else if (++tries >= 34) {
-      clearInterval(timer); // blocked by an ad blocker or offline: nothing to send to
-    }
-  }, 300);
+  EVENTS.send('view', { visitor: GAMES.some(g => before[g].length) ? 'returning' : 'new', days: range(before[mode].length) });
 })();
 
 /* Notice under every game (the first line of the footer), in the page's language. Temporary: remove the text

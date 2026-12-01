@@ -725,7 +725,7 @@ function guess(id) {
   if (activeCell < 0 || state.gameOver || state.guessesLeft <= 0) return;
   if (state.cells.includes(id)) return;
   const cell = activeCell;
-  if (state.guessesLeft === MAX_GUESSES && !PREVIEW) PROGRESS.started('grid', selectedDate);
+  if (state.guessesLeft === MAX_GUESSES) { state.startedAt = Date.now(); if (!PREVIEW) PROGRESS.started('grid', selectedDate); }
   state.guessesLeft--;
   const ok = cellAnswers(cell).includes(id);
   if (ok) state.cells[cell] = id;
@@ -789,6 +789,8 @@ const scheduleHideAnswers = () => { clearTimeout(answersHideTimer); answersHideT
 /* ---------- Results ---------- */
 
 const score = () => state.cells.filter(Boolean).length;
+/** won (full grid) / gave-up / lost, for the events. */
+const resultOf = st => (st.cells.every(Boolean) ? 'won' : st.guessesLeft > 0 ? 'gave-up' : 'lost');
 
 /** The game ends: finishedOn (the UTC day it ended) tells streaks a day's puzzle from an archive game (progress.js). */
 function endGame() {
@@ -799,7 +801,7 @@ function endGame() {
   setTimeout(() => {
     PROGRESS.renderHeader('grid', currentLang);
     const n = st.cells.filter(Boolean).length;
-    if (!PREVIEW) PROGRESS.finished('grid', date, { result: n === 9 ? 'won' : st.guessesLeft > 0 ? 'gave-up' : 'lost', tries: MAX_GUESSES - st.guessesLeft, score: n });
+    if (!PREVIEW) PROGRESS.finished('grid', date, { result: resultOf(st), tries: MAX_GUESSES - st.guessesLeft, score: n, startedAt: st.startedAt });
     sendResult();
     TODAY.render(currentLang);
   }, 0);
@@ -877,8 +879,8 @@ window.addEventListener('scroll', hideAnswers, { passive: true });
 window.addEventListener('resize', hideAnswers);
 $('btnShowResults').addEventListener('click', showResult);
 $('btnGuide').addEventListener('click', openGuide);
-$('btnShare').addEventListener('click', () => shareResult(buildShareText()));
-$('btnCopy').addEventListener('click', () => navigator.clipboard.writeText(buildShareText()).then(() => showToast(t('copied'))));
+$('btnShare').addEventListener('click', () => { PROGRESS.shared('grid', selectedDate, canNativeShare() ? 'native' : 'x', resultOf(state)); shareResult(buildShareText()); });
+$('btnCopy').addEventListener('click', () => { PROGRESS.shared('grid', selectedDate, 'copy', resultOf(state)); navigator.clipboard.writeText(buildShareText()).then(() => showToast(t('copied'))); });
 $('btnPrevDate').addEventListener('click', () => { if (selectedDateIndex > 0) loadDate(availableDates[selectedDateIndex - 1]); });
 $('btnNextDate').addEventListener('click', () => { if (selectedDateIndex < availableDates.length - 1) loadDate(availableDates[selectedDateIndex + 1]); });
 $('langSelect').addEventListener('change', e => {
