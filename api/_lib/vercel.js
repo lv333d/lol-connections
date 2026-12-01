@@ -36,8 +36,28 @@ export const redisStore = {
   hgetall: async k => pairs(await redis('HGETALL', k)),
   hset: (k, obj) => redis('HSET', k, ...Object.entries(obj).flat().map(String)),
   incr: k => redis('INCR', k),
-  expire: (k, s) => redis('EXPIRE', k, s)
+  expire: (k, s) => redis('EXPIRE', k, s),
+  /** +1 on every field (a field listed n times: +n) and the key's expiry — one EVAL, one Upstash command. */
+  bump: (k, fields, ttl) => redis('EVAL', BUMP, 1, k, String(ttl), ...fields),
+  /** HGETALL of many keys in one HTTP request (Upstash pipeline). */
+  hgetallMany: async keys => {
+    if (!keys.length) return [];
+    if (!URL_ || !TOKEN) throw new Error('Redis is not configured');
+    const out = [];
+    for (let i = 0; i < keys.length; i += 500) {
+      const res = await fetch(`${URL_.replace(/\/+$/, '')}/pipeline`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(keys.slice(i, i + 500).map(k => ['HGETALL', k]))
+      });
+      const data = await res.json();
+      if (!res.ok || !Array.isArray(data)) throw new Error(data?.error || `Redis ${res.status}`);
+      for (const r of data) { if (r.error) throw new Error(r.error); out.push(pairs(r.result)); }
+    }
+    return out;
+  }
 };
+const BUMP = "for i = 2, #ARGV do redis.call('HINCRBY', KEYS[1], ARGV[i], 1) end redis.call('EXPIRE', KEYS[1], tonumber(ARGV[1])) return 1";
 
 /** The board as the site serves it (grid/, guess/, path/<date>.json), from this deployment. */
 export async function loadBoard(req, mode, date) {

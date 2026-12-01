@@ -398,10 +398,17 @@ async function handleLive(req, res, pathname, query) {
   if (pathname === '/api/result' && req.method === 'POST') return sendLive(res, await live.postResult(await readBody(req), localCtx(req))), true;
   if (pathname === '/api/stats' && req.method === 'GET') return sendLive(res, await live.getStats(query, localCtx(req))), true;
   if (pathname === '/api/config' && req.method === 'GET') return sendLive(res, await live.getPublicConfig(localCtx(req))), true;
+  if (pathname === '/api/event' && req.method === 'POST') return sendLive(res, await live.postEvent(await readBody(req), localCtx(req))), true;
   const remote = query.source === 'live';
   if (pathname === '/api/admin/stats' && req.method === 'GET') {
     if (remote) return send(res, 200, { ...(await remoteAdmin(`stats?days=${encodeURIComponent(query.days || 14)}&date=${encodeURIComponent(query.date || '')}`)), source: 'live' }), true;
     return send(res, 200, { ...(await live.adminStats(query, localCtx(req))).body, source: 'local', level: statsLevel, liveAvailable: Boolean(process.env.ADMIN_TOKEN), liveUrl: STATS_URL }), true;
+  }
+  if (pathname === '/api/admin/events' && req.method === 'GET') {
+    const q = `from=${encodeURIComponent(query.from || '')}&to=${encodeURIComponent(query.to || '')}`;
+    if (remote) return send(res, 200, { ...(await remoteAdmin(`events?${q}`)), source: 'live' }), true;
+    const out = await live.adminEvents({ from: query.from || undefined, to: query.to || undefined }, localCtx(req));
+    return send(res, out.status, { ...out.body, source: 'local', level: statsLevel, liveAvailable: Boolean(process.env.ADMIN_TOKEN), liveUrl: STATS_URL }), true;
   }
   if (pathname === '/api/admin/config' && req.method === 'PUT') {
     const body = await readBody(req);
@@ -412,7 +419,7 @@ async function handleLive(req, res, pathname, query) {
     const { level } = await readBody(req);
     if (!['none', 'low', 'high'].includes(level)) return send(res, 400, { error: 'level' }), true;
     const cfg = await live.getConfig(statsStore);
-    await seedStats(statsStore, level, { root: ROOT });
+    await seedStats(statsStore, level, { root: ROOT, days: 30 });
     await statsStore.hset('config', cfg);   // keep the thresholds set in the panel
     statsLevel = level;
     return send(res, 200, { ok: true, level }), true;
