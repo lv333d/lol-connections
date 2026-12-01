@@ -109,6 +109,15 @@
     tr.is-missing td { background: #1f1214; }
     .empty-msg { text-align: center; color: var(--text-muted); padding: 40px; }
     .hidden { display: none !important; }
+    /* Puzzles: the unfolded day */
+    tr.xp-able { cursor: pointer; }
+    tr.xp-able:hover td { background: rgba(200, 168, 75, .05); }
+    .xp-caret { display: inline-block; width: 14px; color: var(--gold); transition: transform .15s; }
+    tr.xp-open .xp-caret { transform: rotate(90deg); }
+    tr.xp-open td { border-bottom-color: transparent; }
+    tr.xp-row > td { background: #070b14; padding: 12px 12px 16px; }
+    .xp { display: flex; justify-content: center; }
+    .xp iframe { width: 100%; max-width: 640px; height: 420px; border: 0; display: block; background: transparent; }
     /* Statistics */
     .stats-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
@@ -172,14 +181,6 @@
     .modal h2 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.1rem; }
     .modal p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
-    /* Grid preview: the real game page (grid.html?preview=…) in a phone- or desktop-sized frame. */
-    .preview-modal { max-width: min(1240px, 96vw); max-height: 96vh; display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; }
-    .preview-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .preview-bar h2 { margin: 0 auto 0 0; }
-    .preview-bar label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; }
-    .preview-stage { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; overflow: auto; }
-    .preview-frame { position: relative; flex-shrink: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #050811; }
-    .preview-frame iframe { border: 0; display: block; transform-origin: 0 0; }
     .site-links { display: grid; gap: 10px; }
     .site-links label.cfg-row { grid-template-columns: 90px 110px 1fr; }
     .stats-source { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -413,23 +414,6 @@
         </div>
         </div>
     </main>
-  </div>
-
-  <div class="overlay hidden" id="previewOverlay">
-    <div class="modal preview-modal">
-      <div class="preview-bar">
-        <h2 id="previewTitle">Podgląd</h2>
-        <button class="btn btn-sm btn-ghost" id="previewPrev" title="Poprzedni dzień">‹</button>
-        <button class="btn btn-sm btn-ghost" id="previewNext" title="Następny dzień">›</button>
-        <button class="btn btn-sm" id="previewPhone">📱 Telefon</button>
-        <button class="btn btn-sm btn-ghost" id="previewDesktop">🖥 Komputer</button>
-        <label><input type="checkbox" id="previewSolved"> Rozwiązanie</label>
-        <label title="Jak ktoś, kto wchodzi pierwszy raz: poradnik na start i podpowiedź nad siatką, bez względu na zapisy tej przeglądarki (nic się nie zapisuje)"><input type="checkbox" id="previewNew"> Nowy gracz</label>
-        <label title="Symulowana seria dni: płomień w nagłówku i „Seria: N 🔥 — wróć jutro po #…” w oknie wyniku (zaznacz Rozwiązanie i kliknij Wyniki)">🔥 Seria <input type="number" id="previewStreak" min="0" max="999" placeholder="—" style="width:64px"></label>
-        <button class="btn btn-sm btn-ghost" id="previewClose" title="Zamknij">✕</button>
-      </div>
-      <div class="preview-stage"><div class="preview-frame" id="previewFrame"><iframe id="previewIframe" title="Podgląd planszy"></iframe></div></div>
-    </div>
   </div>
 
   <div class="overlay hidden" id="confirmOverlay">
@@ -727,16 +711,16 @@
       }
       const min = Math.min(...b.counts.flat());
       const cells = b.counts.map(r => r.join(' · ')).join('<br>');
-      return `<tr class="${cls}">${day}<td>#${b.boardId}</td>
+      return `<tr class="${cls} xp-able" data-day="${date}">${day.replace('<td class="nowrap">', '<td class="nowrap"><span class="xp-caret">▸</span>')}<td>#${b.boardId}</td>
         <td>${b.rows.map(c => `<span class="cond">${esc(conditionLabel(c))}</span>`).join('')}</td>
         <td>${b.cols.map(c => `<span class="cond">${esc(conditionLabel(c))}</span>`).join('')}</td>
         <td class="nowrap"><span class="muted">${cells}</span><br><span class="${min < 2 ? 'gap-bad' : 'muted'}">min ${min}</span></td>
         <td><div class="row-actions">
-          <button class="btn btn-sm btn-ghost" data-grid-preview="${date}" title="Podgląd w grze">👁</button>
           <button class="btn btn-sm btn-ghost" data-grid-gen="${date}" title="Wylosuj inną siatkę na ten dzień">🎲</button>
           <button class="btn btn-sm btn-danger" data-grid-del="${date}" title="Usuń">🗑</button>
         </div></td></tr>`;
     }).join('') || '<tr><td colspan="6" class="empty-msg">Brak plansz Grida.</td></tr>';
+    reopenDetails('grid');
   }
 
   const gridPlayedNote = date => date <= todayKey() ? ' Ta siatka jest już w grze — kto ją zaczął, straci postęp z tego dnia.' : '';
@@ -744,7 +728,6 @@
   $('gridTable').addEventListener('click', e => {
     const btn = e.target.closest('button');
     if (!btn) return;
-    if (btn.dataset.gridPreview) return openPreview(btn.dataset.gridPreview);
     const date = btn.dataset.gridGen || btn.dataset.gridDel;
     const exists = gridBoards.some(b => b.date === date);
     if (btn.dataset.gridGen) {
@@ -839,14 +822,14 @@
         : `<span class="gap-bad">${esc(g.playerId)} — nie ma go już w puli</span>`;
       const info = p ? `${flag(p.nat || '')} ${esc((p.nat || '?').toUpperCase())} · ${esc(p.league || 'brak ligi')} · ${esc(p.team || 'brak drużyny')}` : '';
       const stats = p ? `${p.titles} 🏆 · ${p.debut}<br><span class="muted">${p.intl} turniejów międzynar.</span>` : '';
-      return `<tr class="${cls}">${day}<td>#${g.number}</td><td>${who}</td><td>${info}</td><td class="nowrap">${stats}</td>
+      return `<tr class="${cls}${p ? ' xp-able' : ''}"${p ? ` data-day="${date}"` : ''}>${p ? day.replace('<td class="nowrap">', '<td class="nowrap"><span class="xp-caret">▸</span>') : day}<td>#${g.number}</td><td>${who}</td><td>${info}</td><td class="nowrap">${stats}</td>
         <td><div class="row-actions">
-          <button class="btn btn-sm btn-ghost" data-guess-preview="${date}" title="Podgląd w grze">👁</button>
           ${pick}
           <button class="btn btn-sm btn-ghost" data-guess-draw="${date}" title="Wylosuj innego gracza">🎲</button>
           <button class="btn btn-sm btn-danger" data-guess-del="${date}" title="Usuń">🗑</button>
         </div></td></tr>`;
     }).join('') || '<tr><td colspan="6" class="empty-msg">Brak dni Guess the Pro.</td></tr>';
+    reopenDetails('guess');
   }
 
   const guessPlayedNote = date => date <= todayKey() ? ' Ten dzień jest już w grze — kto go zaczął, straci postęp.' : '';
@@ -861,8 +844,7 @@
   $('guessTable').addEventListener('click', e => {
     const btn = e.target.closest('button');
     if (!btn) return;
-    const date = btn.dataset.guessPreview || btn.dataset.guessPick || btn.dataset.guessDraw || btn.dataset.guessDel || btn.dataset.guessSave;
-    if (btn.dataset.guessPreview) return openPreview(date, 'guess');
+    const date = btn.dataset.guessPick || btn.dataset.guessDraw || btn.dataset.guessDel || btn.dataset.guessSave;
     if (btn.dataset.guessPick) {
       // Inline search: type a nickname (the list suggests pool players), then ✓.
       const cell = btn.closest('.row-actions');
@@ -895,66 +877,50 @@
   });
   $('btnGuessFill').addEventListener('click', () => guessAction(() => api('/api/guess/fill', { method: 'POST', body: { days: 14 } })));
 
-  /* ---------- Grid preview ---------- */
+  /* ---------- Puzzles: a day's puzzle, solved, unfolded under its row ----------
+     The real game in its admin preview (?preview=<day>&solved=1, never saved, nothing counted) and bare mode
+     (&bare=1: the puzzle alone — site.js / style.css html.bare), in a frame that grows to the puzzle's height.
+     Click a row (not its buttons) or its ▸ to open / close; open days stay open after the table is redrawn. */
 
-  // The game itself in preview mode: any date (future too), nothing saved to the player's progress.
-  const PREVIEW_SIZES = { phone: [390, 844], desktop: [1366, 768] };
-  const preview = { date: '', device: 'phone', game: 'grid' };
-  // Stage-1 mock-ups (design/): key → [name, page].
-  const DESIGN_PAGES = { a: ['Wariant A', 'variant-a.html'], b: ['Wariant B', 'variant-b.html'], a2: ['A2 — Grid', 'variant-a2.html'], a2g: ['A2 — Guess the Pro', 'variant-a2-guess.html'] };
-  // Days the preview can step through, per game.
-  const previewDates = () => preview.game === 'path' ? pathData.days.map(d => d.date)
-    : preview.game === 'guess' || preview.game === 'design-a2g'
-    ? guessDays.filter(d => d.player).map(d => d.date)
-    : gridBoards.filter(b => !b.missing).map(b => b.date);
+  const openDays = { guess: new Set(), path: new Set(), grid: new Set() };
+  const GAME_PAGE = { guess: 'index.html', path: 'path.html', grid: 'grid.html' };
 
-  function openPreview(date, game = 'grid') {
-    preview.date = date;
-    preview.game = game;
-    $('previewOverlay').classList.remove('hidden');
-    showPreview();
+  function openDetail(mode, tr) {
+    const date = tr.dataset.day;
+    const row = document.createElement('tr');
+    row.className = 'xp-row';
+    row.innerHTML = `<td colspan="${tr.children.length}"><div class="xp"><iframe title="Zagadka z ${esc(fmtDate(date))}" loading="lazy"></iframe></div></td>`;
+    tr.after(row);
+    tr.classList.add('xp-open');
+    const frame = row.querySelector('iframe');
+    // The frame takes the height of the puzzle, also when images arrive later.
+    frame.addEventListener('load', () => {
+      const app = frame.contentDocument?.querySelector('.app');
+      if (!app) return;
+      const fit = () => { frame.style.height = Math.ceil(app.getBoundingClientRect().height) + 8 + 'px'; };
+      new frame.contentWindow.ResizeObserver(fit).observe(app);
+      fit();
+    });
+    frame.src = `${GAME_PAGE[mode]}?preview=${date}&solved=1&bare=1`;
+  }
+  function toggleDetail(mode, tr) {
+    const next = tr.nextElementSibling;
+    if (next?.classList.contains('xp-row')) { next.remove(); tr.classList.remove('xp-open'); openDays[mode].delete(tr.dataset.day); return; }
+    openDays[mode].add(tr.dataset.day);
+    openDetail(mode, tr);
+  }
+  /** After a table is redrawn: open again the days that were open. */
+  function reopenDetails(mode) {
+    for (const tr of document.querySelectorAll(`#${mode}Table tr[data-day]`)) if (openDays[mode].has(tr.dataset.day)) openDetail(mode, tr);
+  }
+  for (const mode of ['guess', 'path', 'grid']) {
+    $(`${mode}Table`).addEventListener('click', e => {
+      if (e.target.closest('button, input, a, .row-actions')) return;
+      const tr = e.target.closest('tr[data-day]');
+      if (tr) toggleDetail(mode, tr);
+    });
   }
 
-  function showPreview() {
-    const dates = previewDates();
-    const i = dates.indexOf(preview.date);
-    if (preview.game.startsWith('design-')) {
-      $('previewTitle').textContent = `🎨 ${DESIGN_PAGES[preview.game.slice(7)][0]} · ${fmtDate(preview.date)}`;
-    } else if (preview.game === 'path') {
-      const p = pathData.days.find(x => x.date === preview.date);
-      $('previewTitle').textContent = `⋯ ${fmtDate(preview.date)}${p ? ` · #${p.number} · ${p.nick}` : ''}`;
-    } else if (preview.game === 'guess') {
-      const g = guessDays.find(x => x.date === preview.date);
-      $('previewTitle').textContent = `? ${fmtDate(preview.date)}${g ? ` · #${g.number} · ${g.player?.nick || ''}` : ''}`;
-    } else {
-      const b = gridBoards.find(x => x.date === preview.date);
-      $('previewTitle').textContent = `▦ ${fmtDate(preview.date)}${b ? ` · #${b.boardId}` : ''}`;
-    }
-    $('previewPrev').disabled = i <= 0;
-    $('previewNext').disabled = i < 0 || i >= dates.length - 1;
-    $('previewPhone').classList.toggle('btn-ghost', preview.device !== 'phone');
-    $('previewDesktop').classList.toggle('btn-ghost', preview.device !== 'desktop');
-    // The frame keeps the device's real size (so the page's own breakpoints apply) and is scaled down to fit.
-    const [w, h] = PREVIEW_SIZES[preview.device];
-    const stage = document.querySelector('.preview-stage');
-    const scale = Math.min(1, (window.innerWidth * 0.92 - 40) / w, (window.innerHeight * 0.96 - 110) / h);
-    const iframe = $('previewIframe');
-    iframe.style.width = w + 'px';
-    iframe.style.height = h + 'px';
-    iframe.style.transform = `scale(${scale})`;
-    $('previewFrame').style.width = Math.round(w * scale) + 'px';
-    $('previewFrame').style.height = Math.round(h * scale) + 'px';
-    stage.scrollTop = 0;
-    if (preview.game.startsWith('design-')) { iframe.src = `design/${DESIGN_PAGES[preview.game.slice(7)][1]}?date=${preview.date}`; return; }
-    const streak = /^\d{1,3}$/.test($('previewStreak').value) ? `&streak=${$('previewStreak').value}` : '';
-    iframe.src = `${preview.game === 'guess' ? 'index.html' : preview.game === 'path' ? 'path.html' : 'grid.html'}?preview=${preview.date}${$('previewSolved').checked ? '&solved=1' : ''}${$('previewNew').checked ? '&newplayer=1' : ''}${streak}`;
-  }
-
-  const stepPreview = delta => {
-    const dates = previewDates();
-    const next = dates[dates.indexOf(preview.date) + delta];
-    if (next) { preview.date = next; showPreview(); }
-  };
   /* ---------- Career Path ---------- */
 
   async function loadPath() {
@@ -976,25 +942,24 @@
       if (d.guessNear.length) warn.push(`⚠ Guess the Pro: ${d.guessNear.map(x => fmtDate(x, { day: 'numeric', month: 'short' })).join(', ')}`);
       const teams = d.career.map(t => esc(t.short || t.name)).join(' → ');
       const played = d.date <= today;
-      return `<tr class="${d.date === today ? 'today' : ''}">
-        <td class="nowrap">${fmtDate(d.date)}<br><span class="muted">${inDays(daysBetween(today, d.date))}</span></td>
+      return `<tr class="${d.date === today ? 'is-current' : d.date < today ? 'is-past' : ''} xp-able" data-day="${d.date}">
+        <td class="nowrap"><span class="xp-caret">▸</span>${fmtDate(d.date)}<br><span class="muted">${inDays(daysBetween(today, d.date))}</span></td>
         <td>#${d.number}</td>
         <td><strong>${esc(d.nick)}</strong><br><span class="muted">${d.career.length} drużyn</span></td>
         <td style="font-size:0.8rem">${teams}</td>
         <td class="${warn.length ? 'gap-bad' : 'muted'}" style="font-size:0.8rem">${warn.join('<br>') || '—'}</td>
         <td><div class="row-actions">
-          <button class="btn btn-sm btn-ghost" data-path-preview="${d.date}" title="Podgląd w grze">👁</button>
           <button class="btn btn-sm btn-ghost" data-path-pick="${d.date}" title="Wybierz gracza">✏</button>
           <button class="btn btn-sm btn-ghost" data-path-draw="${d.date}" data-played="${played}" title="Wylosuj innego">🎲</button>
           <button class="btn btn-sm btn-ghost" data-path-del="${d.date}" data-played="${played}" title="Usuń dzień">🗑</button>
         </div></td></tr>`;
     }).join('') || '<tr><td colspan="6" class="muted">Brak dni — kliknij „Dolosuj brakujące dni”.</td></tr>';
+    reopenDetails('path');
   }
   const pathPlayedNote = played => played === 'true' ? ' Ten dzień jest już w grze — kto go zaczął, straci postęp.' : '';
   $('pathTable').addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.pathPreview) return openPreview(b.dataset.pathPreview, 'path');
     if (b.dataset.pathDraw) return showConfirm('Wylosować innego gracza?', `Dzień ${b.dataset.pathDraw}.${pathPlayedNote(b.dataset.played)}`, async () => {
       try { showToast((await api(`/api/path/${b.dataset.pathDraw}/draw`, { method: 'POST' })).message); } catch (err) { showToast(err.message); }
       renderPath(); refreshPublishBar();
@@ -1207,21 +1172,6 @@
   });
   loadSiteLinks();
 
-  document.querySelectorAll('[data-design-preview]').forEach(b => b.addEventListener('click', () => openPreview(todayKey(), 'design-' + b.dataset.designPreview)));
-  $('previewPrev').addEventListener('click', () => stepPreview(-1));
-  $('previewNext').addEventListener('click', () => stepPreview(1));
-  $('previewPhone').addEventListener('click', () => { preview.device = 'phone'; showPreview(); });
-  $('previewDesktop').addEventListener('click', () => { preview.device = 'desktop'; showPreview(); });
-  $('previewSolved').addEventListener('change', showPreview);
-  $('previewStreak').addEventListener('change', showPreview);
-  $('previewNew').addEventListener('change', showPreview);
-  $('previewClose').addEventListener('click', () => { $('previewOverlay').classList.add('hidden'); $('previewIframe').src = 'about:blank'; });
-  document.addEventListener('keydown', e => {
-    if ($('previewOverlay').classList.contains('hidden')) return;
-    if (e.key === 'Escape') $('previewClose').click();
-    else if (e.key === 'ArrowLeft') stepPreview(-1);
-    else if (e.key === 'ArrowRight') stepPreview(1);
-  });
 
   /* ---------- Start ---------- */
 

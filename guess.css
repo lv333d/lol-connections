@@ -209,3 +209,6 @@
 
 /* The guess count has no "/max" after it: keep it off the panel edge (like the ‹ arrow on the left). */
 .board-line .grid-status { padding-right: 10px; }
+
+/* Admin "Zagadki" (style.css html.bare): the answer row already shows the player, so no answer card above it. */
+html.bare #dossier { display: none !important; }

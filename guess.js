@@ -575,7 +575,8 @@ async function loadDate(date) {
   sendResult();   // a finished game the server didn't get yet
   refreshLive();
   state.guesses = state.guesses.filter(id => playerById.has(id)); // players can leave the pool on a data refresh
-  if (PREVIEW && previewParams.has('solved')) state.gameOver = true;
+  // Solved preview (admin): the answer as the one guess, so its row shows the six tiles all correct.
+  if (PREVIEW && previewParams.has('solved')) { state.gameOver = true; state.won = true; if (answer && !state.guesses.includes(answer.id)) state.guesses.push(answer.id); }
   justAdded = '';
   $('gameArea').classList.remove('hidden');
   clearSearch();

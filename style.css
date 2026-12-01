@@ -843,3 +843,13 @@ body:has(> .site-footer) > .site-footer { flex-shrink: 0; margin-top: auto; }
   #resultOverlay .grid-countdown-time { font-size: 1.05rem; }
   .play-also-label { margin-bottom: 2px; }
 }
+
+/* Admin "Zagadki": the puzzle alone, solved, inside the admin's row (site.js adds html.bare on ?preview=…&bare=1,
+   local admin server only). */
+html.bare body { min-height: 0 !important; display: block !important; background: transparent; }
+html.bare body::before { display: none; }
+html.bare .app { padding: 0 4px; }
+html.bare .site-header, html.bare .site-footer, html.bare .board-line, html.bare .live-line,
+html.bare .actions, html.bare #guessSearch, html.bare #pathGuesses { display: none !important; }
+html.bare .game-panel { border: 0; box-shadow: none; background: transparent; padding: 0; margin: 0; min-height: 0; }
+html.bare .lolgrid { max-width: 560px; }

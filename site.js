@@ -3,6 +3,11 @@
    /pl, /es, /fr the others — and the language picker moves to the other URL. The source pages served by the
    local admin server pick the language from the saved choice or the browser and switch it in place. */
 const SITE = (() => {
+  // Admin "Zagadki" (local admin server only): ?preview=…&bare=1 shows the puzzle alone — no header, date line,
+  // search, buttons or footer (style.css html.bare).
+  if (/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname) && /[?&]preview=/.test(location.search) && /[?&]bare=1/.test(location.search)) {
+    document.documentElement.classList.add('bare');
+  }
   const LANGS = ['pl', 'en', 'es', 'fr'];
   const ORIGIN = 'https://lolconnect.net';
   const built = document.documentElement.hasAttribute('data-built');
