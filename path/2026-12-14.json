@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-14",
+ "number": 23,
+ "playerId": "powerofevil",
+ "career": [
+  {
+   "id": "unicorns-of-love",
+   "name": "Unicorns of Love",
+   "short": "UOL",
+   "before": true
+  },
+  {
+   "id": "origen",
+   "name": "Origen",
+   "short": "OG"
+  },
+  {
+   "id": "misfits-gaming",
+   "name": "Misfits Gaming",
+   "short": "MSF"
+  },
+  {
+   "id": "optic-gaming",
+   "name": "OpTic Gaming",
+   "short": "OPT"
+  },
+  {
+   "id": "counter-logic-gaming",
+   "name": "Counter Logic Gaming",
+   "short": "CLG"
+  },
+  {
+   "id": "flyquest",
+   "name": "FlyQuest",
+   "short": "FLY"
+  },
+  {
+   "id": "tsm",
+   "name": "TSM",
+   "short": "TSM"
+  },
+  {
+   "id": "immortals",
+   "name": "Immortals",
+   "short": "IMT",
+   "after": true
+  }
+ ]
+}

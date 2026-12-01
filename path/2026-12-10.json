@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-10",
+ "number": 19,
+ "playerId": "breathe",
+ "career": [
+  {
+   "id": "team-we",
+   "name": "Team WE",
+   "short": "WE"
+  },
+  {
+   "id": "bilibili-gaming",
+   "name": "Bilibili Gaming",
+   "short": "BLG"
+  },
+  {
+   "id": "royal-never-give-up",
+   "name": "Royal Never Give Up",
+   "short": "RNG"
+  },
+  {
+   "id": "weibo-gaming",
+   "name": "Weibo Gaming",
+   "short": "WBG"
+  },
+  {
+   "id": "invictus-gaming",
+   "name": "Invictus Gaming",
+   "short": "iG"
+  },
+  {
+   "id": "anyones-legend",
+   "name": "Anyone's Legend",
+   "short": "AL"
+  }
+ ]
+}

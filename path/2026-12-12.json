@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-12",
+ "number": 21,
+ "playerId": "trick",
+ "career": [
+  {
+   "id": "cj-entus",
+   "name": "CJ Entus",
+   "short": "CJ",
+   "before": true
+  },
+  {
+   "id": "g2-esports",
+   "name": "G2 Esports",
+   "short": "G2"
+  },
+  {
+   "id": "bbq-olivers",
+   "name": "bbq Olivers",
+   "short": "bbq"
+  },
+  {
+   "id": "galakticos",
+   "name": "Galakticos",
+   "short": "GAL",
+   "league": "TCL"
+  },
+  {
+   "id": "fc-schalke-04-esports",
+   "name": "FC Schalke 04 Esports",
+   "short": "S04"
+  },
+  {
+   "id": "sk-gaming",
+   "name": "SK Gaming",
+   "short": "SK",
+   "after": true
+  }
+ ]
+}

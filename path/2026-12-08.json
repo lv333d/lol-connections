@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-08",
+ "number": 17,
+ "playerId": "hjarnan",
+ "career": [
+  {
+   "id": "h2k-gaming",
+   "name": "H2k-Gaming",
+   "short": "H2K"
+  },
+  {
+   "id": "team-vitality",
+   "name": "Team Vitality",
+   "short": "VIT"
+  },
+  {
+   "id": "team-roccat",
+   "name": "Team ROCCAT",
+   "short": "ROC"
+  },
+  {
+   "id": "g2-esports",
+   "name": "G2 Esports",
+   "short": "G2"
+  },
+  {
+   "id": "ad-hoc-gaming",
+   "name": "ad hoc gaming",
+   "short": "AHG",
+   "league": "ESL Meisterschaft"
+  },
+  {
+   "id": "excel-esports",
+   "name": "Excel Esports",
+   "short": "XL",
+   "after": true
+  }
+ ]
+}

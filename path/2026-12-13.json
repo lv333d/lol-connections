@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-13",
+ "number": 22,
+ "playerId": "life",
+ "career": [
+  {
+   "id": "geng",
+   "name": "Gen.G",
+   "short": "GEN",
+   "before": true
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "hanwha-life-esports",
+   "name": "Hanwha Life Esports",
+   "short": "HLE"
+  },
+  {
+   "id": "funplus-phoenix",
+   "name": "FunPlus Phoenix",
+   "short": "FPX"
+  },
+  {
+   "id": "dn-freecs",
+   "name": "DN SOOPers",
+   "short": ""
+  }
+ ]
+}

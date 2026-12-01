@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-11",
+ "number": 20,
+ "playerId": "aiming",
+ "career": [
+  {
+   "id": "afreeca-freecs",
+   "name": "Afreeca Freecs",
+   "short": "",
+   "before": true
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "bilibili-gaming",
+   "name": "Bilibili Gaming",
+   "short": "BLG"
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "dplus-kia",
+   "name": "Dplus Kia",
+   "short": "DK"
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "kiwoom-drx",
+   "name": "Kiwoom DRX",
+   "short": "KRX"
+  }
+ ]
+}

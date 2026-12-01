@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-09",
+ "number": 18,
+ "playerId": "pobelter",
+ "career": [
+  {
+   "id": "evil-geniusesna",
+   "name": "Evil Geniuses",
+   "short": "EG",
+   "before": true
+  },
+  {
+   "id": "winterfox",
+   "name": "Winterfox",
+   "short": "WFX"
+  },
+  {
+   "id": "counter-logic-gaming",
+   "name": "Counter Logic Gaming",
+   "short": "CLG"
+  },
+  {
+   "id": "immortals",
+   "name": "Immortals",
+   "short": "IMT"
+  },
+  {
+   "id": "team-liquid",
+   "name": "Team Liquid",
+   "short": "TL"
+  },
+  {
+   "id": "flyquest",
+   "name": "FlyQuest",
+   "short": "FLY"
+  },
+  {
+   "id": "team-liquid",
+   "name": "Team Liquid",
+   "short": "TL"
+  },
+  {
+   "id": "counter-logic-gaming",
+   "name": "Counter Logic Gaming",
+   "short": "CLG",
+   "after": true
+  }
+ ]
+}
