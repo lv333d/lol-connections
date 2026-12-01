@@ -45,7 +45,7 @@
     .sidebar-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
     .sidebar-footer a { color: var(--gold); text-decoration: none; font-size: 0.85rem; }
     .sidebar-footer a:hover { text-decoration: underline; }
-    .main { margin-left: var(--sidebar-w); flex: 1; padding: 24px; min-height: 100vh; max-width: calc(1100px + var(--sidebar-w)); }
+    .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; padding: 24px; min-height: 100vh; max-width: calc(1100px + var(--sidebar-w)); }
     .page { display: none; }
     .page.active { display: block; }
     .page h1 { font-size: 1.4rem; color: var(--gold-light); margin-bottom: 8px; }
@@ -109,6 +109,58 @@
     tr.is-missing td { background: #1f1214; }
     .empty-msg { text-align: center; color: var(--text-muted); padding: 40px; }
     .hidden { display: none !important; }
+    /* Statistics */
+    .stats-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .seg-btn { background: var(--panel); color: var(--text-muted); border: 0; padding: 7px 14px; font: inherit; font-size: 0.84rem; cursor: pointer; }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+    .seg-btn.active { background: #2a2410; color: var(--gold-light); font-weight: 600; }
+    .seg-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .seg-sm .seg-btn { padding: 4px 10px; font-size: 0.78rem; }
+    .section-title #boardsMode { margin-left: auto; }
+    .insights { background: #16140b; border: 1px solid #5a4a1c; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
+    .insights ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .insights li { font-size: 0.98rem; line-height: 1.45; padding-left: 18px; position: relative; }
+    .insights li::before { content: '›'; position: absolute; left: 2px; color: var(--gold); font-weight: 700; }
+    .funnels, .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .funnel, .mini, .dist-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .funnel h3, .mini h3, .dist-box h3 { font-size: 0.9rem; color: var(--gold-light); margin-bottom: 10px; }
+    .dist-box { margin-top: 14px; max-width: 620px; }
+    .dist-box:empty { display: none; }
+    .f-row { display: grid; grid-template-columns: 92px 1fr 52px 44px; align-items: center; gap: 8px; font-size: 0.82rem; padding: 3px 0; }
+    .f-lbl { color: var(--text-muted); }
+    .f-bar { height: 10px; background: var(--panel2); border-radius: 5px; overflow: hidden; }
+    .f-bar span { display: block; height: 100%; background: linear-gradient(90deg, #8a6f2a, var(--gold)); border-radius: 5px; }
+    .f-n { text-align: right; font-variant-numeric: tabular-nums; }
+    .f-p { text-align: right; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+    .mini .big { font-size: 1.6rem; font-weight: 700; color: var(--gold-light); margin-bottom: 4px; }
+    .mini .muted { line-height: 1.6; }
+    .lowdata { color: var(--text-muted); font-style: italic; }
+    .win { display: inline-flex; align-items: center; gap: 8px; }
+    .win-bar { width: 70px; height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; display: inline-block; }
+    .win-bar span { display: block; height: 100%; background: var(--green-text); }
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.76rem; font-weight: 600; }
+    .pill-hard { background: #3a1616; color: #f0a0a0; }
+    .pill-easy { background: #16301a; color: #8fd69a; }
+    .pill-ok { background: var(--panel2); color: var(--text-muted); }
+    /* Today: one card per game, in the games' order */
+    .lead-big { font-size: 1rem; color: var(--text); }
+    .lead-big.ok { color: var(--green-text); } .lead-big.warn { color: #f0a0a0; }
+    .mode-card { background: rgba(17, 24, 39, .55); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+    .mode-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    .mode-head h2 { font-size: 1.05rem; color: var(--gold); }
+    .mode-card .stats-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .mode-head .sub { font-size: 0.78rem; color: var(--text-muted); }
+    /* Puzzles: tabs */
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .tab { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--text-muted); font: inherit; font-size: 0.92rem;
+      font-weight: 600; padding: 10px 16px; cursor: pointer; margin-bottom: -1px; }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--gold-light); border-bottom-color: var(--gold); }
+    /* "How does it work?" — the long explanations, folded */
+    .help { margin: 0 0 14px; font-size: 0.84rem; color: var(--text-muted); max-width: 820px; }
+    .help summary { cursor: pointer; color: var(--gold); font-size: 0.8rem; }
+    .help p { margin-top: 6px; line-height: 1.5; }
     .overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 900;
       display: flex; align-items: center; justify-content: center; padding: 16px;
@@ -180,21 +232,16 @@
         <p>LoL Connect</p>
       </div>
       <nav class="nav">
-        <div class="nav-item active" data-page="dashboard"><span class="nav-icon">📊</span><span class="nav-label">Przegląd</span></div>
-        <div class="nav-section">LoL Grid · codziennie</div>
-        <div class="nav-item" data-page="grid"><span class="nav-icon">▦</span><span class="nav-label">Plansze Grida</span></div>
-        <div class="nav-section">Guess the Pro · codziennie</div>
-        <div class="nav-item" data-page="guess"><span class="nav-icon">?</span><span class="nav-label">Gracze dnia</span></div>
-        <div class="nav-section">Ścieżka kariery · codziennie</div>
-        <div class="nav-item" data-page="path"><span class="nav-icon">⋯</span><span class="nav-label">Ścieżki dnia</span></div>
-        <div class="nav-section">Gracze</div>
+        <div class="nav-item active" data-page="today"><span class="nav-icon">☀</span><span class="nav-label">Dziś</span></div>
         <div class="nav-item" data-page="stats"><span class="nav-icon">📈</span><span class="nav-label">Statystyki</span></div>
-        <div class="nav-section">Strona</div>
-        <div class="nav-item" data-page="design"><span class="nav-icon">🎨</span><span class="nav-label">Wygląd</span></div>
+        <div class="nav-item" data-page="puzzles"><span class="nav-icon">🧩</span><span class="nav-label">Zagadki</span></div>
+        <div class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Ustawienia</span></div>
       </nav>
       <div class="sidebar-footer">
-        <a href="index.html"><span>← </span><span class="nav-label">Guess the Pro</span></a>
-        <a href="grid.html"><span>← </span><span class="nav-label">LoL Grid</span></a>
+        <span class="nav-section" style="padding:0 0 2px">Gry</span>
+        <a href="index.html"><span>↗ </span><span class="nav-label">Guess the Pro</span></a>
+        <a href="path.html"><span>↗ </span><span class="nav-label">Ścieżka kariery</span></a>
+        <a href="grid.html"><span>↗ </span><span class="nav-label">Grid</span></a>
       </div>
     </aside>
 
@@ -212,51 +259,93 @@
         <button class="btn btn-sm" id="btnPublish">🚀 Opublikuj na stronę</button>
       </div>
 
-      <!-- ---------- Overview ---------- -->
-      <div class="page active" id="page-dashboard">
-        <h1>📊 Przegląd</h1>
-        <p class="page-lead">LoL Grid, Guess the Pro i Ścieżka kariery są codziennie, a nowe dni dogenerowuje bot na GitHubie (w poniedziałki o 22:00 UTC). Tutaj pilnujesz zapasu, możesz wylosować inną siatkę lub innego gracza na wybrany dzień i zaktualizować bazę graczy. Przy wejściu panel pobiera aktualny stan z GitHuba.</p>
+      <!-- ---------- Today ---------- -->
+      <div class="page active" id="page-today">
+        <h1>Dziś</h1>
+        <p class="page-lead lead-big" id="todayLead">Sprawdzam…</p>
+        <section class="mode-card"><div class="mode-head"><h2>Guess the Pro</h2><span class="sub">nowy gracz codziennie o 00:00 UTC</span></div>
+          <div class="stats-grid" id="guessStats"></div><div id="guessNotice"></div></section>
+        <section class="mode-card"><div class="mode-head"><h2>Ścieżka kariery</h2><span class="sub">nowa ścieżka codziennie o 00:00 UTC</span></div>
+          <div class="stats-grid" id="pathStats"></div><div id="pathNotice"></div></section>
+        <section class="mode-card"><div class="mode-head"><h2>Grid</h2><span class="sub">nowa plansza codziennie o 00:00 UTC</span></div>
+          <div class="stats-grid" id="gridStats"></div><div id="gridNotice"></div></section>
+        <p class="muted" id="ydayNote"></p>
+      </div>
 
-        <div class="section-title"><h2>▦ LoL Grid</h2><span class="sub">nowa plansza codziennie o 00:00 UTC</span></div>
-        <div class="stats-grid" id="gridStats"></div>
-        <div id="gridNotice"></div>
-
-        <div class="section-title"><h2>? Guess the Pro</h2><span class="sub">nowy gracz codziennie o 00:00 UTC</span></div>
-        <div class="stats-grid" id="guessStats"></div>
-        <div id="guessNotice"></div>
-
-        <div class="section-title"><h2>⋯ Ścieżka kariery</h2><span class="sub">nowa ścieżka codziennie o 00:00 UTC</span></div>
-        <div class="stats-grid" id="pathStats"></div>
-        <div id="pathNotice"></div>
-
-        <div class="section-title"><h2>🗄 Baza graczy</h2><span class="sub">drużyny, ligi, trofea i pula Guess the Pro z Leaguepedii</span></div>
-        <div class="db-box">
-          <div class="db-head">
-            <span class="muted" id="dbUpdated"></span>
-            <button class="btn btn-sm" id="btnDbRefresh">⟳ Aktualizuj bazę</button>
-            <button class="btn btn-sm btn-danger hidden" id="btnDbStop">■ Przerwij</button>
+      <!-- ---------- Statistics (game events, admin-stats.js) ---------- -->
+      <div class="page" id="page-stats">
+        <h1>Statystyki</h1>
+        <div class="stats-bar">
+          <div class="seg" id="periodSeg">
+            <button class="seg-btn" data-days="1">Dziś</button>
+            <button class="seg-btn active" data-days="7">7 dni</button>
+            <button class="seg-btn" data-days="30">30 dni</button>
+            <button class="seg-btn" data-days="90">90 dni</button>
           </div>
-          <p class="muted" style="font-size:0.82rem;margin-top:8px">Te same kroki co comiesięczny bot na GitHubie: pobiera składy z Leaguepedii (30–60 min, wymaga danych logowania w <code>.env.local</code>), przelicza pulę i graczy dnia Guess the Pro, odpowiedzi przyszłych plansz Grida oraz pobiera brakujące zdjęcia. Dzisiejsze i wcześniejsze plansze się nie zmieniają. Panel może być w tym czasie zamknięty — serwer pracuje dalej. Na stronę trafia po „Opublikuj na stronę”.</p>
-          <ul class="db-steps" id="dbSteps"></ul>
-          <div class="db-log hidden" id="dbLog"></div>
+          <div class="seg">
+            <button class="seg-btn active" id="srcLocal">Przykładowe</button>
+            <button class="seg-btn" id="srcLive">Na żywo</button>
+          </div>
+          <span class="muted" id="srcNote"></span>
         </div>
+        <div class="db-box" id="seedBox" style="margin-bottom:16px">
+          <strong>Dane przykładowe</strong> <span class="muted">— wymyślone liczby tego lokalnego panelu, żeby zobaczyć, jak wygląda strona</span>
+          <div class="site-links-bar" style="margin-top:10px">
+            <button class="btn btn-sm btn-ghost" data-seed="none">Brak</button>
+            <button class="btn btn-sm btn-ghost" data-seed="low">Mało</button>
+            <button class="btn btn-sm btn-ghost" data-seed="high">Dużo</button>
+            <span class="muted" id="seedStatus"></span>
+          </div>
+        </div>
+
+        <section class="insights" id="stInsights"></section>
+        <div class="stats-grid" id="stTotals"></div>
+
+        <div class="section-title"><h2>Od wejścia do udostępnienia</h2></div>
+        <details class="help"><summary>Co to pokazuje?</summary><p>Ile osób przeszło każdy krok przy dzisiejszych zagadkach (gry z archiwum są niżej, osobno). „Weszło” liczy pierwsze wejście danego dnia do danej gry, więc odświeżenie strony nie dolicza drugiej osoby. Procent przy kroku to część osób z kroku wcześniej, np. „skończyło 80%” = 80 na 100, które zaczęły; przy udostępnieniach to część ukończonych gier. Udostępnienie: przycisk „Udostępnij” albo „Kopiuj” w oknie wyniku.</p></details>
+        <div class="funnels" id="stFunnels"></div>
+
+        <div class="section-title"><h2>Trudność zagadek</h2>
+          <div class="seg seg-sm" id="boardsMode"><button class="seg-btn active" data-mode="guess">Guess the Pro</button><button class="seg-btn" data-mode="path">Ścieżka kariery</button><button class="seg-btn" data-mode="grid">Grid</button></div>
+          <div class="seg seg-sm" id="boardsSort"><button class="seg-btn active" data-sort="date">Wg daty</button><button class="seg-btn" data-sort="hard">Najtrudniejsze</button></div>
+        </div>
+        <details class="help"><summary>Co to pokazuje?</summary><p>Każda zagadka, w którą grano w tym okresie (także starsze, z archiwum); liczby przy zagadce to wszystkie gry w nią od początku, nie tylko z tego okresu. „Trudna” = co najmniej 15 punktów procentowych mniej wygranych niż średnia tej gry w okresie, „łatwa” = co najmniej 15 więcej. Przy mniej niż 20 grach nie oceniamy (mało danych). Typowy czas = tyle trwa gra u osoby ze środka stawki, od pierwszego ruchu do końca.</p></details>
+        <div class="table-wrap"><table>
+          <thead id="stBoardsHead"></thead>
+          <tbody id="stBoards"></tbody>
+        </table></div>
+
+        <div class="section-title"><h2>Co robią po skończeniu gry</h2></div>
+        <div class="cards3" id="stNext"></div>
+
+        <div class="section-title"><h2>Powroty i serie</h2></div>
+        <details class="help"><summary>Co to pokazuje?</summary><p>Nowy gracz = ta przeglądarka nie grała wcześniej w żadną z gier. „Wcześniej grał” = w ilu wcześniejszych dniach ta przeglądarka otwierała tę grę. Seria = ile dni z rzędu ktoś kończy co najmniej jedną grę dziennie (liczona przy pierwszej grze dnia).</p></details>
+        <div class="cards3" id="stReturning"></div>
+        <div class="dist-box" id="stStreaks"></div>
+
+        <div class="section-title"><h2>Pozostałe</h2></div>
+        <div class="cards3" id="stOther"></div>
+
+        <details class="help" style="margin-top:22px"><summary>Starszy licznik ukończonych gier (od 21.11, ten sam co „N graczy zagrało dzisiaj”)</summary>
+          <div class="table-wrap" style="margin-top:8px"><table>
+            <thead><tr><th>Dzień</th><th>Guess: gier</th><th>Guess: zgadnięte</th><th>Ścieżka: gier</th><th>Ścieżka: zgadnięte</th><th>Grid: gier</th><th>Grid: 9/9</th></tr></thead>
+            <tbody id="statsDays"></tbody>
+          </table></div>
+        </details>
       </div>
 
-      <!-- ---------- LoL Grid ---------- -->
-      <div class="page" id="page-grid">
-        <h1>▦ Plansze LoL Grid</h1>
-        <p class="page-lead">Plansze Grida generuje bot na GitHubie: w każdy poniedziałek o 22:00 UTC dopisuje brakujące dni na 14 dni do przodu. 🎲 losuje inną siatkę na dany dzień, 🗑 usuwa dzień (bot uzupełni go w najbliższy poniedziałek albo wylosujesz go od razu). Liczby to, ilu graczy pasuje do każdego pola. Zmiany trafiają na stronę po „Opublikuj na stronę”.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Dzień</th><th>#</th><th>Wiersze</th><th>Kolumny</th><th>Graczy w polu</th><th></th></tr></thead>
-            <tbody id="gridTable"></tbody>
-          </table>
+      <!-- ---------- Puzzles (tabs) ---------- -->
+      <div class="page" id="page-puzzles">
+        <h1>Zagadki</h1>
+        <p class="page-lead">Kolejne dni każdej gry. Nowe dni dolosowuje bot na GitHubie w poniedziałki o 22:00 UTC; to, co zmienisz tutaj, trafia na stronę po „Opublikuj na stronę”.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="guess" role="tab">Guess the Pro</button>
+          <button class="tab" data-tab="path" role="tab">Ścieżka kariery</button>
+          <button class="tab" data-tab="grid" role="tab">Grid</button>
         </div>
-      </div>
-      <!-- ---------- Guess the Pro ---------- -->
-      <div class="page" id="page-guess">
-        <h1>? Guess the Pro — gracze dnia</h1>
-        <p class="page-lead">Codziennie jeden gracz do odgadnięcia, z puli <code>data/guess-players.json</code> (gracze z co najmniej 2 turniejami międzynarodowymi w drużynie z LCK/LPL/LEC/LCS/LTA). Bot na GitHubie w każdy poniedziałek o 22:00 UTC losuje brakujące dni na 14 dni do przodu. Tutaj możesz wybrać gracza ręcznie (✏), wylosować innego (🎲), usunąć dzień (🗑) albo od razu dolosować brakujące dni. Gracz nie powtarza się przez 180 dni. Zmiany trafiają na stronę po „Opublikuj na stronę”.</p>
+        <!-- ---------- Guess the Pro ---------- -->
+      <div class="subpage hidden" id="sub-guess">
+        <details class="help"><summary>Jak to działa?</summary><p>Codziennie jeden gracz do odgadnięcia, z puli <code>data/guess-players.json</code> (gracze z co najmniej 2 turniejami międzynarodowymi w drużynie z LCK/LPL/LEC/LCS/LTA). Bot na GitHubie w każdy poniedziałek o 22:00 UTC losuje brakujące dni na 14 dni do przodu. Tutaj możesz wybrać gracza ręcznie (✏), wylosować innego (🎲), usunąć dzień (🗑) albo od razu dolosować brakujące dni. Gracz nie powtarza się przez 180 dni. Zmiany trafiają na stronę po „Opublikuj na stronę”.</p></details>
         <div class="section-title" style="margin-top:0"><h2 id="guessCount"></h2>
           <button class="btn btn-sm" id="btnGuessFill">🎲 Dolosuj brakujące dni (14 naprzód)</button></div>
         <div class="table-wrap">
@@ -268,9 +357,8 @@
         <datalist id="guessPoolList"></datalist>
       </div>
       <!-- ---------- Career Path ---------- -->
-      <div class="page" id="page-path">
-        <h1>⋯ Ścieżka kariery — gracze dnia</h1>
-        <p class="page-lead">Codziennie jeden gracz i jego drużyny po kolei (tylko okresy zawodnicze, akademie scalone z organizacją). Pula: gracze z puli Guess the Pro z co najmniej tyloma turniejami międzynarodowymi, ile ustawisz niżej, i ścieżką od <span id="pathMinTeams">3</span> do <span id="pathMaxTeams">8</span> drużyn. Bot na GitHubie dolosowuje brakujące dni w poniedziałki; gracz nie powtarza się przez 180 dni i nie trafia w ciągu <span id="pathGap">14</span> dni od dnia, w którym jest graczem Guess the Pro (przy ręcznym wyborze tylko ostrzeżenie ⚠). Zmiany trafiają na stronę po „Opublikuj na stronę”.</p>
+      <div class="subpage hidden" id="sub-path">
+        <details class="help"><summary>Jak to działa?</summary><p>Codziennie jeden gracz i jego drużyny po kolei (tylko okresy zawodnicze, akademie scalone z organizacją). Pula: gracze z puli Guess the Pro z co najmniej tyloma turniejami międzynarodowymi, ile ustawisz niżej, i ścieżką od <span id="pathMinTeams">3</span> do <span id="pathMaxTeams">8</span> drużyn. Bot na GitHubie dolosowuje brakujące dni w poniedziałki; gracz nie powtarza się przez 180 dni i nie trafia w ciągu <span id="pathGap">14</span> dni od dnia, w którym jest graczem Guess the Pro (przy ręcznym wyborze tylko ostrzeżenie ⚠). Zmiany trafiają na stronę po „Opublikuj na stronę”.</p></details>
         <div class="db-box site-links">
           <label class="cfg-row">Próg puli <input type="number" min="2" id="pathMinIntl"> <span class="muted">turniejów międzynarodowych (min. 2) — <span id="pathPoolCount"></span></span></label>
           <div class="site-links-bar"><button class="btn btn-sm" id="btnPathCfg">💾 Zapisz i przelicz pulę</button><button class="btn btn-sm btn-ghost" id="btnPathFill">🎲 Dolosuj brakujące dni (14 naprzód)</button><span class="muted" id="pathCfgStatus"></span></div>
@@ -284,43 +372,38 @@
         <datalist id="pathPoolList"></datalist>
       </div>
 
-      <!-- ---------- Player counters ---------- -->
-      <div class="page" id="page-stats">
-        <h1>📈 Statystyki graczy</h1>
-        <p class="page-lead">Ile osób ukończyło dzisiejszą zagadkę (wygrana, przegrana albo poddanie). Bez kont i danych osobowych: losowy identyfikator urządzenia, jeden wynik na urządzenie, grę i dzień. Na stronie: „N graczy zagrało dzisiaj” — dopiero od progu ustawionego niżej.</p>
-        <div class="stats-source">
-          <span class="muted">Źródło:</span>
-          <button class="btn btn-sm" id="srcLocal">💻 Lokalne (przykładowe)</button>
-          <button class="btn btn-sm btn-ghost" id="srcLive">🌐 lolconnect.net</button>
-          <span class="muted" id="srcNote"></span>
+      <!-- ---------- LoL Grid ---------- -->
+      <div class="subpage hidden" id="sub-grid">
+        <details class="help"><summary>Jak to działa?</summary><p>Plansze Grida generuje bot na GitHubie: w każdy poniedziałek o 22:00 UTC dopisuje brakujące dni na 14 dni do przodu. 🎲 losuje inną siatkę na dany dzień, 🗑 usuwa dzień (bot uzupełni go w najbliższy poniedziałek albo wylosujesz go od razu). Liczby to, ilu graczy pasuje do każdego pola. Zmiany trafiają na stronę po „Opublikuj na stronę”.</p></details>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dzień</th><th>#</th><th>Wiersze</th><th>Kolumny</th><th>Graczy w polu</th><th></th></tr></thead>
+            <tbody id="gridTable"></tbody>
+          </table>
         </div>
-        <div class="db-box" id="seedBox" style="margin-top:12px">
-          <strong>Dane przykładowe</strong> <span class="muted">— tylko w tym lokalnym serwerze; gra na 127.0.0.1 pokazuje je od razu (odśwież ją)</span>
-          <div class="site-links-bar" style="margin-top:10px">
-            <button class="btn btn-sm btn-ghost" data-seed="none">Brak</button>
-            <button class="btn btn-sm btn-ghost" data-seed="low">Mało — pod progiem</button>
-            <button class="btn btn-sm btn-ghost" data-seed="high">Dużo — nad progiem</button>
-            <span class="muted" id="seedStatus"></span>
+      </div>
+      </div>
+
+      <!-- ---------- Settings ---------- -->
+      <div class="page" id="page-settings">
+        <h1>Ustawienia</h1>
+        <div class="section-title" style="margin-top:0"><h2>Baza graczy</h2><span class="sub">drużyny, ligi, trofea i pula Guess the Pro z Leaguepedii</span></div>
+        <div class="db-box">
+          <div class="db-head">
+            <span class="muted" id="dbUpdated"></span>
+            <button class="btn btn-sm" id="btnDbRefresh">⟳ Aktualizuj bazę</button>
+            <button class="btn btn-sm btn-danger hidden" id="btnDbStop">■ Przerwij</button>
           </div>
+          <p class="muted" style="font-size:0.82rem;margin-top:8px">Te same kroki co comiesięczny bot na GitHubie: pobiera składy z Leaguepedii (30–60 min, wymaga danych logowania w <code>.env.local</code>), przelicza pulę i graczy dnia Guess the Pro, odpowiedzi przyszłych plansz Grida oraz pobiera brakujące zdjęcia. Dzisiejsze i wcześniejsze plansze się nie zmieniają. Panel może być w tym czasie zamknięty — serwer pracuje dalej. Na stronę trafia po „Opublikuj na stronę”.</p>
+          <ul class="db-steps" id="dbSteps"></ul>
+          <div class="db-log hidden" id="dbLog"></div>
         </div>
-        <div class="section-title"><h2>Próg</h2><span class="sub">zapisywane w bazie; strona czyta je z /api/config</span></div>
+      <div class="section-title"><h2>Licznik „N graczy zagrało dzisiaj”</h2><span class="sub">zapisywane w bazie; strona czyta je z /api/config</span></div>
         <div class="db-box site-links">
           <label class="cfg-row">Licznik od <input type="number" min="0" id="cfgThreshold"> <span class="muted">graczy — poniżej nic się nie wyświetla</span></label>
           <div class="site-links-bar"><button class="btn btn-sm" id="btnSaveCfg">💾 Zapisz próg</button><span class="muted" id="cfgSaveStatus"></span></div>
         </div>
-        <div class="section-title"><h2>Ukończone gry</h2><span class="sub">ostatnie 14 dni</span></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Dzień</th><th>Grid: gier</th><th>Grid: 9/9</th><th>Guess: gier</th><th>Guess: zgadnięte</th><th>Ścieżka: gier</th><th>Ścieżka: zgadnięte</th></tr></thead>
-            <tbody id="statsDays"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- ---------- Design (stage 1 mock-ups) ---------- -->
-      <div class="page" id="page-design">
-        <h1>🎨 Wygląd i stopka</h1>
-        <div class="section-title" style="margin-top:0"><h2>Linki w stopce</h2><span class="sub">puste pole = link ukryty na stronie</span></div>
+        <div class="section-title"><h2>Linki w stopce</h2><span class="sub">puste pole = link ukryty na stronie</span></div>
         <div class="db-box site-links">
           <label>TikTok <input type="url" id="cfgTiktok" placeholder="https://www.tiktok.com/@…" autocomplete="off" spellcheck="false"></label>
           <label>Ko-fi <input type="url" id="cfgKofi" placeholder="https://ko-fi.com/…" autocomplete="off" spellcheck="false"></label>
@@ -328,26 +411,7 @@
           <div class="site-links-bar"><button class="btn btn-sm" id="btnSaveLinks">💾 Zapisz</button><span class="muted" id="cfgStatus"></span></div>
           <p class="muted" style="font-size:0.82rem;margin-top:8px">Stopka gry: „Informacje prawne · język · ikony TikTok, Ko-fi, Discord”. Zapis zmienia <code>data/site-config.json</code>; na stronę trafia po „Opublikuj na stronę”. Tylko adresy <code>https://</code>.</p>
         </div>
-        <div class="section-title"><h2>Makiety (etap 1)</h2></div>
-        <p class="page-lead">Dwa kierunki nowego wyglądu na prawdziwej planszy Grida (domyślnie dzisiejszej; strzałkami w podglądzie zmienisz dzień). Makiety niczego nie zapisują, a seria i statystyki to na razie zaślepki. Teksty są tylko po polsku, wdrożona wersja dostanie wszystkie 4 języki.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Wariant</th><th>Opis</th><th></th></tr></thead>
-            <tbody>
-              <tr><td><strong>A2 — Grid</strong></td><td>Spokojniejsza wersja A ze starym logo: jedna linia zakładek (tekst + cyjanowe podkreślenie, „wkrótce” jako mała ikona), linia planszy bez cyjanowego bloku, bez ruchomych świateł, heksy tylko delikatnie u dołu.</td>
-                <td><button class="btn btn-sm btn-ghost" data-design-preview="a2" title="Podgląd">👁</button> <a class="btn btn-sm btn-ghost" href="design/frames.html?v=a2" target="_blank" title="Wszystkie rozmiary">⧉</a></td></tr>
-              <tr><td><strong>A2 — Guess the Pro</strong></td><td>Ten sam nagłówek na prawdziwej grze Guess the Pro (dzisiejszy gracz, trzy automatyczne próby; nic się nie zapisuje).</td>
-                <td><button class="btn btn-sm btn-ghost" data-design-preview="a2g" title="Podgląd">👁</button> <a class="btn btn-sm btn-ghost" href="design/frames.html?v=a2g" target="_blank" title="Wszystkie rozmiary">⧉</a></td></tr>
-              <tr><td><strong>Logo</strong></td><td>Obecne logo obok propozycji odświeżonego (płaskiego) w rozmiarach favicony i nagłówka.</td>
-                <td><a class="btn btn-sm btn-ghost" href="design/logo.html" target="_blank" title="Otwórz">↗</a></td></tr>
-              <tr><td><strong>A — Transmisja</strong></td><td>Pasek jak nakładka transmisji: zakładki trybów z cyjanową linią, „lower third” z numerem planszy i licznikiem prób, ramki kamery na polach, heksy u góry i u dołu ekranu.</td>
-                <td><button class="btn btn-sm btn-ghost" data-design-preview="a" title="Podgląd">👁</button> <a class="btn btn-sm btn-ghost" href="design/frames.html?v=a" target="_blank" title="Wszystkie rozmiary">⧉</a></td></tr>
-              <tr><td><strong>B — Arena hextech</strong></td><td>Jeden „dock” z trybami i akcjami, heksagonalne tabliczki kategorii, pola ze ściętymi rogami, próby jako 9 kryształów, pierścień hextech za planszą.</td>
-                <td><button class="btn btn-sm btn-ghost" data-design-preview="b" title="Podgląd">👁</button> <a class="btn btn-sm btn-ghost" href="design/frames.html?v=b" target="_blank" title="Wszystkie rozmiary">⧉</a></td></tr>
-            </tbody>
-          </table>
         </div>
-      </div>
     </main>
   </div>
 
@@ -381,6 +445,7 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="admin-stats.js"></script>
   <script>
   /*
     Panel działa z lokalnym serwerem (scripts/admin-server.js), który zapisuje plansze Grida, graczy dnia
@@ -466,19 +531,28 @@
 
   /* ---------- Navigation ---------- */
 
-  function navigate(page) {
+  // Pages: today (start), stats, puzzles (tabs: guess / path / grid — the games' order), settings.
+  let puzzleTab = 'guess';
+  function navigate(page, tab) {
+    if (['guess', 'path', 'grid'].includes(page)) { tab = page; page = 'puzzles'; }
     document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
-    if (page === 'dashboard') { renderDashboard(); renderDbRefresh(); }
-    if (page === 'grid') renderGrid();
-    if (page === 'guess') renderGuess();
-    if (page === 'path') renderPath();
+    if (page === 'today') renderDashboard();
+    if (page === 'settings') { renderDbRefresh(); loadThreshold(); }
+    if (page === 'puzzles') showTab(tab || puzzleTab);
     window.scrollTo(0, 0);
+  }
+  function showTab(tab) {
+    puzzleTab = tab;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.querySelectorAll('.subpage').forEach(p => p.classList.toggle('hidden', p.id !== 'sub-' + tab));
+    ({ guess: renderGuess, path: renderPath, grid: renderGrid })[tab]();
   }
 
   document.querySelectorAll('.nav-item').forEach(item => {
     item.addEventListener('click', () => navigate(item.dataset.page));
   });
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
 
   /* ---------- Data ---------- */
 
@@ -532,7 +606,7 @@
       statCard('Graczy w puli', guessPool.length)
     ].join('');
     $('guessNotice').innerHTML = guessAhead < GRID_MIN_DAYS_AHEAD
-      ? `<div class="notice warn">Zapas dni Guess the Pro jest mały. Bot dolosuje je w poniedziałek o 22:00 UTC; możesz to zrobić od razu w zakładce „Gracze dnia” albo lokalnie <code>npm run generate-guess</code>.</div>`
+      ? `<div class="notice warn">Zapas dni Guess the Pro jest mały. Bot dolosuje je w poniedziałek o 22:00 UTC; możesz to zrobić od razu w „Zagadki → Guess the Pro” albo lokalnie <code>npm run generate-guess</code>.</div>`
       : '';
 
     // Career Path
@@ -546,10 +620,43 @@
       statCard('Graczy w puli', pathData.pool.length)
     ].join('');
     $('pathNotice').innerHTML = pathAhead < GRID_MIN_DAYS_AHEAD
-      ? `<div class="notice warn">Zapas dni Ścieżki kariery jest mały. Bot dolosuje je w poniedziałek o 22:00 UTC; możesz to zrobić od razu w zakładce „Ścieżki dnia” albo lokalnie <code>npm run generate-path</code>.</div>`
+      ? `<div class="notice warn">Zapas dni Ścieżki kariery jest mały. Bot dolosuje je w poniedziałek o 22:00 UTC; możesz to zrobić od razu w „Zagadki → Ścieżka kariery” albo lokalnie <code>npm run generate-path</code>.</div>`
       : '';
+
+    // Yesterday's numbers (placeholders, filled by renderYesterday) and one sentence on what needs attention.
+    for (const m of ['guess', 'path', 'grid']) $(m + 'Stats').insertAdjacentHTML('beforeend', `<div class="stat-card" id="${m}Yday"><div class="lbl">Wczoraj</div><div class="val">…</div></div>`);
+    const state = [['Guess the Pro', guessAhead, guessToday?.player], ['Ścieżka kariery', pathAhead, pathToday], ['Grid', ahead, gridToday]];
+    const missing = state.filter(([, , t]) => !t).map(([n]) => n);
+    const low = state.filter(([, a, t]) => t && a < GRID_MIN_DAYS_AHEAD).map(([n]) => n);
+    const lead = $('todayLead');
+    lead.className = 'page-lead lead-big ' + (missing.length || low.length ? 'warn' : 'ok');
+    lead.textContent = missing.length ? `⚠ Brak dzisiejszej zagadki: ${missing.join(', ')}. Gracze jej nie zobaczą!`
+      : low.length ? `⚠ Kończą się przygotowane dni: ${low.join(', ')} (mniej niż ${GRID_MIN_DAYS_AHEAD}). Szczegóły niżej.`
+      : `✓ Wszystko gra: dzisiejsze zagadki są, a kolejne przygotowane na co najmniej ${GRID_MIN_DAYS_AHEAD} dni.`;
+    renderYesterday();
   }
 
+
+  /** "Wczoraj" on the Today page: finished games, % won and shares of yesterday's puzzles (live data when the
+   *  panel has ADMIN_TOKEN, otherwise this server's sample data). */
+  /** 1 gra, 2–4 / 22–24 gry, 5+ gier. */
+  const gamesWord = n => (n === 1 ? 'gra' : new Intl.PluralRules('pl-PL').select(n) === 'few' ? 'gry' : 'gier');
+  async function renderYesterday() {
+    const y = addDays(todayKey(), -1);
+    let d = null;
+    try { d = await api(`/api/admin/events?from=${y}&to=${y}&source=live`); }
+    catch { try { d = await api(`/api/admin/events?from=${y}&to=${y}`); } catch { /* none */ } }
+    $('ydayNote').textContent = !d ? 'Liczby z wczoraj: brak połączenia ze statystykami.'
+      : d.source === 'live' ? 'Liczby z wczoraj: na żywo z lolconnect.net.' : 'Liczby z wczoraj: dane przykładowe tego panelu (na żywo po wdrożeniu nowych statystyk).';
+    for (const m of ['guess', 'path', 'grid']) {
+      const box = $(m + 'Yday');
+      if (!box) continue;
+      const b = d?.boards?.[m]?.find(x => x.date === y) || {};
+      const fin = b.finish || 0;
+      box.querySelector('.val').textContent = d ? `${fin} ${gamesWord(fin)}` : '—';
+      if (d && fin) box.insertAdjacentHTML('beforeend', `<div class="note">${Math.round((b.won || 0) / fin * 100)}% wygranych · ${b.share || 0} udostępn.</div>`);
+    }
+  }
 
   /* ---------- Publishing ---------- */
 
@@ -923,50 +1030,159 @@
     renderPath(); refreshPublishBar();
   });
 
-  /* ---------- Player counters ---------- */
+  /* ---------- Statistics (GET /api/admin/events → admin-stats.js STATS_SUMMARY.summarize) ---------- */
 
-  const statsView = { source: 'local', data: null };
+  const statsView = { source: 'auto', days: 7, mode: 'guess', sort: 'date', sum: null, liveAvailable: false };
+  const S = STATS_SUMMARY;
+  const fmtNum = n => (n ?? 0).toLocaleString('pl-PL');
+  const pctTxt = (p, low) => (p === null || p === undefined ? '—' : `<span class="${low ? 'lowdata' : ''}">${p}%</span>`);
   const pct = (a, b) => (b ? `${Math.round(a / b * 100)}%` : '—');
+  const shortDate = d => fmtDate(d, { day: 'numeric', month: 'short' });
+  const seg = (box, attr, val) => document.querySelectorAll(`#${box} .seg-btn`).forEach(b => b.classList.toggle('active', b.dataset[attr] === String(val)));
 
   async function loadStats() {
-    const q = `days=14${statsView.source === 'live' ? '&source=live' : ''}`;
+    const to = todayKey(), from = addDays(to, -(statsView.days - 1));
+    const live = statsView.source !== 'local' ? '&source=live' : '';
     $('srcNote').textContent = 'Wczytuję…';
     let d;
-    try { d = await api(`/api/admin/stats?${q}`); }
-    catch (e) { $('srcNote').textContent = e.message; return; }
-    statsView.data = d;
-    $('srcLocal').classList.toggle('btn-ghost', statsView.source !== 'local');
-    $('srcLive').classList.toggle('btn-ghost', statsView.source !== 'live');
-    if (d.source === 'local') {
-      $('srcLive').disabled = !d.liveAvailable;
-      $('srcLive').title = d.liveAvailable ? d.liveUrl : 'Dodaj ADMIN_TOKEN do .env.local (ten sam co w Vercelu) i uruchom panel ponownie';
-      $('srcNote').textContent = `dane przykładowe: ${{ none: 'brak', low: 'mało', high: 'dużo' }[d.level]}`;
-    } else {
-      $('srcNote').textContent = 'na żywo';
+    try { d = await api(`/api/admin/events?from=${from}&to=${to}${live}`); statsView.source = live ? 'live' : 'local'; }
+    catch (e) {
+      // First visit: no live data yet (not deployed, no ADMIN_TOKEN) → the sample data, clearly labelled.
+      if (statsView.source === 'auto') { statsView.source = 'local'; return loadStats(); }
+      $('srcNote').textContent = statsView.source === 'live' ? 'Na żywo niedostępne: nowe statystyki nie są jeszcze wdrożone na lolconnect.net albo brak ADMIN_TOKEN.' : e.message;
+      return;
     }
+    if (d.source === 'local') statsView.liveAvailable = d.liveAvailable; else statsView.liveAvailable = true;
+    $('srcLocal').classList.toggle('active', statsView.source === 'local');
+    $('srcLive').classList.toggle('active', statsView.source === 'live');
+    $('srcLive').disabled = !statsView.liveAvailable;
+    $('srcLive').title = statsView.liveAvailable ? 'lolconnect.net' : 'Dodaj ADMIN_TOKEN do .env.local (ten sam co w Vercelu) i uruchom panel ponownie';
+    $('srcNote').textContent = d.source === 'local'
+      ? `⚠ To NIE są prawdziwe dane — przykładowe liczby tego panelu (${{ none: 'brak', low: 'mało', high: 'dużo' }[d.level]}). Prawdziwe: „Na żywo”.`
+      : `Na żywo z lolconnect.net · ${shortDate(from)} – ${shortDate(to)}`;
     $('seedBox').classList.toggle('hidden', statsView.source !== 'local');
-    $('cfgThreshold').value = d.config.showThreshold;
-    $('statsDays').innerHTML = d.days.map(x => `<tr>
-      <td>${fmtDate(x.date)}</td><td>${x.grid.played}</td><td>${pct(x.grid.won, x.grid.played)}</td>
-      <td>${x.guess.played}</td><td>${pct(x.guess.won, x.guess.played)}</td>
-      <td>${x.path?.played ?? 0}</td><td>${pct(x.path?.won || 0, x.path?.played || 0)}</td></tr>`).join('');
+    statsView.sum = S.summarize(d);
+    renderStats();
+    loadOldCounter();
   }
+
+  function renderStats() {
+    const r = statsView.sum;
+    if (!r) return;
+    const t = r.totals;
+    $('stInsights').innerHTML = `<ul>${r.sentences.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+    $('stTotals').innerHTML = [
+      statCard('Wejścia do gier', fmtNum(t.views), t.newPct !== null ? `${t.newPct}% to nowi gracze` : ''),
+      statCard('Ukończone gry', fmtNum(t.finished), 'dzisiejsze zagadki, wszystkie gry'),
+      statCard('Udostępnienia', fmtNum(t.shares), t.sharePct !== null ? `${t.sharePct} na 100 ukończonych gier` : ''),
+      statCard('Wszystkie 3 gry jednego dnia', fmtNum(t.allDone), 'tyle razy ktoś skończył komplet')
+    ].join('');
+
+    // Funnels: one bar per step, as wide as its share of the first step.
+    $('stFunnels').innerHTML = S.ORDER.map(m => {
+      const f = r.funnel[m], top = f[0].n || 1;
+      return `<div class="funnel"><h3>${S.NAME[m]}</h3>${f.map((s, i) => `
+        <div class="f-row" title="${i === 4 ? '% ukończonych gier' : i ? '% osób z kroku wyżej' : ''}"><span class="f-lbl">${s.step}</span>
+          <span class="f-bar"><span style="width:${Math.max(2, Math.min(100, Math.round(s.n / top * 100)))}%"></span></span>
+          <span class="f-n">${fmtNum(s.n)}</span><span class="f-p">${i ? pctTxt(s.pct, f[i - 1].n < S.LOW_DATA) : ''}</span></div>`).join('')}</div>`;
+    }).join('');
+
+    renderBoards();
+
+    $('stNext').innerHTML = S.ORDER.map(m => {
+      const n = r.next[m];
+      const others = Object.entries(n.to).map(([x, v]) => `${S.NAME[x]}: <b>${pctTxt(v.pct, n.finished < S.LOW_DATA)}</b>`).join(' · ');
+      return `<div class="mini"><h3>Po ${{ guess: 'Guess the Pro', path: 'Ścieżce kariery', grid: 'Gridzie' }[m]}</h3><div class="big">${pctTxt(n.pct, n.finished < S.LOW_DATA)}</div>
+        <div class="muted">przechodzi do kolejnej gry z okienka wyniku<br>${others}</div></div>`;
+    }).join('');
+
+    const DAYS = ['1', '2-3', '4-7', '8-14', '15-30', '31-60', '61-90', '90+'];
+    $('stReturning').innerHTML = S.ORDER.map(m => {
+      const x = r.returning[m], all = x.new + x.returning;
+      const dist = DAYS.filter(k => x.days[k]).map(k => `${k}: ${pct(x.days[k], x.returning)}`).join(' · ');
+      return `<div class="mini"><h3>${S.NAME[m]}</h3><div class="big">${pctTxt(all ? Math.round(x.returning / all * 100) : null, all < S.LOW_DATA)}</div>
+        <div class="muted">wejść to osoby powracające (${fmtNum(x.returning)} z ${fmtNum(all)})${dist ? `<br>wcześniej grali (dni): ${dist}` : ''}</div></div>`;
+    }).join('');
+    const ST = ['1', '2-3', '4-7', '8-14', '15-30', '31-60', '61-90', '90+'];
+    const stTotal = ST.reduce((a, k) => a + (r.streaks[k] || 0), 0);
+    $('stStreaks').innerHTML = stTotal ? `<h3>Długość serii przy pierwszej grze dnia</h3>${ST.map(k => `
+      <div class="f-row"><span class="f-lbl">${k} ${k === '1' ? 'dzień' : 'dni'}</span><span class="f-bar"><span style="width:${Math.max(2, Math.round((r.streaks[k] || 0) / stTotal * 100))}%"></span></span>
+      <span class="f-n">${fmtNum(r.streaks[k] || 0)}</span><span class="f-p">${pct(r.streaks[k] || 0, stTotal)}</span></div>`).join('')}` : '';
+
+    const LANG = { en: 'angielski', pl: 'polski', es: 'hiszpański', fr: 'francuski' };
+    const langAll = Object.values(r.langs).reduce((a, b) => a + b, 0);
+    const langs = Object.entries(r.langs).sort((a, b) => b[1] - a[1]).map(([l, n]) => `${LANG[l] || l}: <b>${pct(n, langAll)}</b>`).join('<br>');
+    const arch = S.ORDER.map(m => `${S.NAME[m]}: <b>${fmtNum(r.archive[m].games)}</b>`).join('<br>');
+    const guide = S.ORDER.map(m => { const g = r.guide[m]; return `${S.NAME[m]}: ${fmtNum(g.shown)} otwarć, do końca <b>${pct(g.done, g.shown)}</b>`; }).join('<br>');
+    const sw = Object.entries(r.langSwitch).map(([l, n]) => `${LANG[l] || l} ${fmtNum(n)}`).join(', ');
+    $('stOther').innerHTML = `
+      <div class="mini"><h3>Języki</h3><div class="muted">wejścia według języka strony<br>${langs || '—'}${sw ? `<br>zmiany języka na: ${sw}` : ''}</div></div>
+      <div class="mini"><h3>Archiwum</h3><div class="muted">gry rozpoczęte w starszych zagadkach<br>${arch}</div></div>
+      <div class="mini"><h3>Przewodnik</h3><div class="muted">okienko „Jak grać”<br>${guide}</div></div>`;
+  }
+
+  function renderBoards() {
+    const r = statsView.sum;
+    if (!r) return;
+    const m = statsView.mode, b = r.boards[m];
+    const list = [...b.list].sort(statsView.sort === 'hard'
+      ? (x, y) => (x.lowData - y.lowData) || ((x.winPct ?? 101) - (y.winPct ?? 101))
+      : (x, y) => y.date.localeCompare(x.date));
+    const triesHead = m === 'grid' ? 'Śr. wynik /9' : 'Śr. prób';
+    $('stBoardsHead').innerHTML = `<tr><th>Zagadka</th><th>Skończyło</th><th>Wygrało</th><th>${triesHead}</th><th>Typowy czas</th><th>Udostępn.</th><th>Ocena</th></tr>`;
+    $('stBoards').innerHTML = list.length ? list.map(x => `<tr>
+      <td class="nowrap">${shortDate(x.date)}${x.archive ? ' <span class="muted">(archiwum)</span>' : ''}</td>
+      <td>${fmtNum(x.played)}</td>
+      <td><span class="win"><span class="win-bar"><span style="width:${x.winPct ?? 0}%"></span></span>${pctTxt(x.winPct, x.lowData)}</span></td>
+      <td>${(m === 'grid' ? x.avgScore : x.avgTries) ?? '—'}</td>
+      <td>${x.typicalTime ? S.TIME_TEXT[x.typicalTime] : '—'}</td>
+      <td>${fmtNum(x.shares)}</td>
+      <td>${x.label ? `<span class="pill pill-${{ trudna: 'hard', łatwa: 'easy', normalna: 'ok' }[x.label]}">${x.label}</span>` : '<span class="muted">mało danych</span>'}</td></tr>`).join('')
+      : `<tr><td colspan="7" class="empty-msg">Brak gier w tym okresie.</td></tr>`;
+    if (b.avgWinPct !== null) $('stBoards').insertAdjacentHTML('beforeend', `<tr><td colspan="7" class="muted">Średnio w tym okresie: ${b.avgWinPct}% wygranych.</td></tr>`);
+  }
+
+  /** The older "finished games" counter (api/result, since 21.11) — the same source and day range. */
+  async function loadOldCounter() {
+    try {
+      const d = await api(`/api/admin/stats?days=${Math.min(statsView.days, 60)}${statsView.source === 'live' ? '&source=live' : ''}`);
+      $('statsDays').innerHTML = d.days.map(x => `<tr>
+        <td>${fmtDate(x.date)}</td><td>${x.guess.played}</td><td>${pct(x.guess.won, x.guess.played)}</td>
+        <td>${x.path?.played ?? 0}</td><td>${pct(x.path?.won || 0, x.path?.played || 0)}</td>
+        <td>${x.grid.played}</td><td>${pct(x.grid.won, x.grid.played)}</td></tr>`).join('');
+    } catch { $('statsDays').innerHTML = ''; }
+  }
+
+  document.querySelectorAll('#periodSeg .seg-btn').forEach(b => b.addEventListener('click', () => { statsView.days = Number(b.dataset.days); seg('periodSeg', 'days', statsView.days); loadStats(); }));
+  document.querySelectorAll('#boardsMode .seg-btn').forEach(b => b.addEventListener('click', () => { statsView.mode = b.dataset.mode; seg('boardsMode', 'mode', statsView.mode); renderBoards(); }));
+  document.querySelectorAll('#boardsSort .seg-btn').forEach(b => b.addEventListener('click', () => { statsView.sort = b.dataset.sort; seg('boardsSort', 'sort', statsView.sort); renderBoards(); }));
   $('srcLocal').addEventListener('click', () => { statsView.source = 'local'; loadStats(); });
   $('srcLive').addEventListener('click', () => { statsView.source = 'live'; loadStats(); });
   document.querySelectorAll('[data-seed]').forEach(b => b.addEventListener('click', async () => {
     $('seedStatus').textContent = 'Generuję…';
-    try { await api('/api/admin/seed', { method: 'POST', body: { level: b.dataset.seed } }); $('seedStatus').textContent = 'Gotowe — odśwież grę.'; }
+    try { await api('/api/admin/seed', { method: 'POST', body: { level: b.dataset.seed } }); $('seedStatus').textContent = 'Gotowe.'; }
     catch (e) { $('seedStatus').textContent = e.message; }
     loadStats();
   }));
+  document.querySelector('[data-page="stats"]').addEventListener('click', () => loadStats());
+
+  /* ---------- Settings: the "N players played today" threshold (live when the panel has ADMIN_TOKEN) ---------- */
+
+  let cfgLive = false;
+  async function loadThreshold() {
+    let d = null;
+    try { d = await api('/api/admin/stats?days=1&source=live'); cfgLive = true; }
+    catch { try { d = await api('/api/admin/stats?days=1'); cfgLive = false; } catch { /* none */ } }
+    if (d) $('cfgThreshold').value = d.config.showThreshold;
+    $('cfgSaveStatus').textContent = cfgLive ? 'Ustawienie na lolconnect.net.' : 'Ustawienie lokalne (brak połączenia z lolconnect.net).';
+  }
   $('btnSaveCfg').addEventListener('click', async () => {
     $('cfgSaveStatus').textContent = 'Zapisuję…';
     try {
-      await api(`/api/admin/config${statsView.source === 'live' ? '?source=live' : ''}`, { method: 'PUT', body: { showThreshold: Number($('cfgThreshold').value) } });
-      $('cfgSaveStatus').textContent = statsView.source === 'live' ? 'Zapisano na lolconnect.net (strona pobierze w ciągu ~5 min).' : 'Zapisano lokalnie.';
+      await api(`/api/admin/config${cfgLive ? '?source=live' : ''}`, { method: 'PUT', body: { showThreshold: Number($('cfgThreshold').value) } });
+      $('cfgSaveStatus').textContent = cfgLive ? 'Zapisano na lolconnect.net (strona pobierze w ciągu ~5 min).' : 'Zapisano lokalnie.';
     } catch (e) { $('cfgSaveStatus').textContent = e.message; }
   });
-  document.querySelector('[data-page="stats"]').addEventListener('click', () => loadStats());
 
   /* ---------- Footer links (data/site-config.json) ---------- */
 
@@ -1037,7 +1253,6 @@
     // script reads umami.disabled from localStorage).
     try { localStorage.setItem('umami.disabled', '1'); } catch { /* storage blocked */ }
     renderDashboard();
-    renderDbRefresh();
     syncWithGitHub();
   }
 
