@@ -411,7 +411,7 @@
   "nick": "Deft",
   "name": "Kim Hyuk-kyu",
   "intl": 9,
-  "retired": true,
+  "retired": false,
   "career": [
    {
     "id": "samsung-blue",
@@ -1314,7 +1314,7 @@
   "nick": "PraY",
   "name": "Kim Jong-in",
   "intl": 6,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "najin-sword",
@@ -1602,7 +1602,7 @@
   "nick": "BeryL",
   "name": "Cho Geon-hee",
   "intl": 5,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "damwon-gaming",
@@ -2501,7 +2501,7 @@
   "nick": "Santorin",
   "name": "Lucas Tao Kilmer Larsen",
   "intl": 4,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "tsm",
@@ -3118,7 +3118,7 @@
   "nick": "Light",
   "name": "Wang Guang-Yu",
   "intl": 3,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "snake-esports",
@@ -3600,7 +3600,7 @@
   "nick": "xiye",
   "name": "Su Han-Wei",
   "intl": 3,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "team-we",
@@ -3905,7 +3905,7 @@
   "nick": "Closer",
   "name": "Can Çelik",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "golden-guardians",
@@ -4115,7 +4115,7 @@
   "nick": "Doinb",
   "name": "Kim Tae-sang",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "qiao-gu-reapers",
@@ -4660,7 +4660,7 @@
   "nick": "Life",
   "name": "Kim Jeong-min",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "geng",
@@ -4725,7 +4725,7 @@
   "nick": "Mark",
   "name": "Ling Xu",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "dominus-esports",
