@@ -1049,7 +1049,10 @@
     catch (e) {
       // First visit: no live data yet (not deployed, no ADMIN_TOKEN) → the sample data, clearly labelled.
       if (statsView.source === 'auto') { statsView.source = 'local'; return loadStats(); }
-      $('srcNote').textContent = statsView.source === 'live' ? 'Na żywo niedostępne: nowe statystyki nie są jeszcze wdrożone na lolconnect.net albo brak ADMIN_TOKEN.' : e.message;
+      $('srcNote').textContent = statsView.source !== 'live' ? e.message
+        : /404/.test(e.message) ? 'Na żywo jeszcze nie działa: nowe statystyki są tylko na tym komputerze. Zadziałają, gdy zmiany trafią na lolconnect.net (wypchnięcie na GitHub), a prawdziwe liczby pojawią się od tego momentu.'
+        : /ADMIN_TOKEN/.test(e.message) ? 'Na żywo nie działa: brak ADMIN_TOKEN w pliku .env.local (ten sam co w Vercelu).'
+        : `Na żywo nie działa: ${e.message}`;
       return;
     }
     if (d.source === 'local') statsView.liveAvailable = d.liveAvailable; else statsView.liveAvailable = true;
