@@ -59,16 +59,16 @@
 /* League logos with the league name under them: white traces on a transparent background (leagues-captioned,
    scripts/make-league-logos.js), straight on the tile. */
 .gp-league > img, .gp-league-logo { width: 100%; height: 100%; padding: 1px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
-/* A single flag: about two thirds of the tile, so the tile colour shows around it. */
-.gp-nat > img { width: 66%; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4); }
+/* A single flag: about three quarters of the tile, so the tile colour shows around it; nearly square corners. */
+.gp-nat > img { width: 76%; height: auto; border-radius: 1.5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4); }
 /* Two flags: the primary one in the top-left corner, the other in the bottom-right, slightly overlapping it. */
 .gp-flags { position: relative; width: 100%; height: 100%; }
 .gp-flags > img, .gp-flags > .emblem {
-  position: absolute; height: 56%; width: auto; max-width: 70%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px;
+  position: absolute; height: 62%; width: auto; max-width: 78%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.5px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.5);
 }
-.gp-flags > :first-child { top: 6%; left: 0; }
-.gp-flags > :last-child { bottom: 6%; right: 0; }
+.gp-flags > :first-child { top: 3%; left: 0; }
+.gp-flags > :last-child { bottom: 3%; right: 0; }
 .gp-cell .emblem { font-size: 0.6rem; border-width: 1px; }
 .gp-text { font-size: 0.68rem; font-weight: 800; text-align: center; line-height: 1.1; color: #fff; }
 .gp-none { font-weight: 600; color: rgba(255, 255, 255, 0.7); text-transform: lowercase; }
@@ -180,6 +180,10 @@
      a 360 px screen — the tile's colour still shows around them (no light plate any more). */
   .gp-nat, .gp-role, .gp-league, .gp-team { padding: 2px; }
   .gp-nat > img { width: 84%; }
+  /* Two flags on phones: a bit smaller than on desktop, so the second one covers less of the first. */
+  .gp-flags > img, .gp-flags > .emblem { height: 56%; max-width: 70%; }
+  .gp-flags > :first-child { top: 6%; }
+  .gp-flags > :last-child { bottom: 6%; }
   .gp-num { font-size: 0.85rem; }
   .gp-debut .gp-num, .gp-retired .gp-num { font-size: 0.7rem; }
   /* Short headers and bigger words in the tiles ("none", "active"): ~10.5 px instead of 8–9 px. Headers are two
