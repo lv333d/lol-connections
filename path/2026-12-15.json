@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-15",
+ "number": 24,
+ "playerId": "kellin",
+ "career": [
+  {
+   "id": "jin-air-green-wings",
+   "name": "Jin Air Green Wings",
+   "short": "JAG"
+  },
+  {
+   "id": "geng",
+   "name": "Gen.G",
+   "short": "GEN"
+  },
+  {
+   "id": "nongshim-redforce",
+   "name": "Nongshim RedForce",
+   "short": "NS"
+  },
+  {
+   "id": "dplus-kia",
+   "name": "Dplus Kia",
+   "short": "DK"
+  },
+  {
+   "id": "bnk-fearx",
+   "name": "BNK FEARX",
+   "short": "BFX"
+  }
+ ]
+}

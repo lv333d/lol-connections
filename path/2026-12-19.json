@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-19",
+ "number": 28,
+ "playerId": "knight-zhuo-ding",
+ "career": [
+  {
+   "id": "suning",
+   "name": "Suning",
+   "short": "SN",
+   "before": true
+  },
+  {
+   "id": "topsports-gaming",
+   "name": "Topsports Gaming",
+   "short": "Topsports Gaming"
+  },
+  {
+   "id": "top-esports",
+   "name": "Top Esports",
+   "short": "TES"
+  },
+  {
+   "id": "jd-gaming",
+   "name": "JD Gaming",
+   "short": "JDG"
+  },
+  {
+   "id": "bilibili-gaming",
+   "name": "Bilibili Gaming",
+   "short": "BLG"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-21",
+ "number": 30,
+ "playerId": "mikyx",
+ "career": [
+  {
+   "id": "splyce",
+   "name": "Splyce",
+   "short": "SPY",
+   "before": true
+  },
+  {
+   "id": "misfits-gaming",
+   "name": "Misfits Gaming",
+   "short": "MSF"
+  },
+  {
+   "id": "g2-esports",
+   "name": "G2 Esports",
+   "short": "G2"
+  },
+  {
+   "id": "excel-esports",
+   "name": "Excel Esports",
+   "short": "XL"
+  },
+  {
+   "id": "g2-esports",
+   "name": "G2 Esports",
+   "short": "G2"
+  },
+  {
+   "id": "fnatic",
+   "name": "Fnatic",
+   "short": "FNC"
+  },
+  {
+   "id": "sk-gaming",
+   "name": "SK Gaming",
+   "short": "SK"
+  }
+ ]
+}

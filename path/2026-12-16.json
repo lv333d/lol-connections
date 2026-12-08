@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-16",
+ "number": 25,
+ "playerId": "ryu",
+ "career": [
+  {
+   "id": "startale",
+   "name": "StarTale",
+   "short": "ST"
+  },
+  {
+   "id": "kt-rolster-bullets",
+   "name": "KT Rolster Bullets",
+   "short": "KT.B"
+  },
+  {
+   "id": "millenium",
+   "name": "Millenium",
+   "short": "MIL"
+  },
+  {
+   "id": "h2k-gaming",
+   "name": "H2k-Gaming",
+   "short": "H2K"
+  },
+  {
+   "id": "phoenix1",
+   "name": "Phoenix1",
+   "short": "P1"
+  },
+  {
+   "id": "100-thieves",
+   "name": "100 Thieves",
+   "short": "100T"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-18",
+ "number": 27,
+ "playerId": "mata",
+ "career": [
+  {
+   "id": "samsung-white",
+   "name": "Samsung White",
+   "short": "SSW",
+   "before": true
+  },
+  {
+   "id": "vici-gaming",
+   "name": "Vici Gaming",
+   "short": "VG"
+  },
+  {
+   "id": "royal-never-give-up",
+   "name": "Royal Never Give Up",
+   "short": "RNG"
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "sk-telecom-t1",
+   "name": "SK Telecom T1",
+   "short": "SKT"
+  }
+ ]
+}

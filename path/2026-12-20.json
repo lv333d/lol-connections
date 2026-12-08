@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-20",
+ "number": 29,
+ "playerId": "kiin",
+ "career": [
+  {
+   "id": "ever8-winners",
+   "name": "Ever8 Winners",
+   "short": "EEW"
+  },
+  {
+   "id": "afreeca-freecs",
+   "name": "Afreeca Freecs",
+   "short": ""
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "geng",
+   "name": "Gen.G",
+   "short": "GEN"
+  }
+ ]
+}

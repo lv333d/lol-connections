@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-17",
+ "number": 26,
+ "playerId": "trymbi",
+ "career": [
+  {
+   "id": "rogue-european-team",
+   "name": "Rogue",
+   "short": "",
+   "before": true
+  },
+  {
+   "id": "fnatic",
+   "name": "Fnatic",
+   "short": "FNC"
+  },
+  {
+   "id": "team-heretics",
+   "name": "Team Heretics",
+   "short": "TH"
+  },
+  {
+   "id": "vivo-keyd-stars",
+   "name": "Vivo Keyd Stars",
+   "short": "VKS"
+  },
+  {
+   "id": "shifters",
+   "name": "Shifters",
+   "short": "SHFT",
+   "after": true
+  }
+ ]
+}
