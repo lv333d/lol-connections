@@ -22,6 +22,11 @@
    "id": "geng",
    "name": "Gen.G",
    "short": "GEN"
+  },
+  {
+   "id": "hanwha-life-esports",
+   "name": "Hanwha Life Esports",
+   "short": "HLE"
   }
  ]
 }

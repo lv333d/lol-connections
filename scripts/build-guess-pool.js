@@ -30,6 +30,7 @@ import path from 'node:path';
 import { ROOT, slugify } from './lib/puzzles.js';
 import { cargoQuery, cargoStr } from './lib/leaguepedia.js';
 import { buildPathPool } from './build-careers.js';
+import { readTransfers, liveTransfers, dropTransfers } from './lib/transfers.js';
 
 const DATA_DIR = path.join(ROOT, 'data');
 const fresh = process.argv.includes('--fresh');
@@ -158,36 +159,22 @@ for (const batch of chunk(pool.map(p => p.wikiPage), 150)) {
     .forEach(r => { const p = byPage.get(r.OverviewPage.toLowerCase()); if (p && r.Team) currentTeam.set(p.id, r.Team); });
 }
 
-// Transfers announced but not on Leaguepedia yet (data/pending-transfers.json, kept by hand): the new team counts as
-// the current one while Leaguepedia still shows what it showed when the entry was added (`from`, '' = free agent),
-// until `until` (YYYY-MM-DD). Each run drops an entry Leaguepedia has caught up with — the player is on the new team
-// (confirmed) or on any other (the move fell through: Leaguepedia's team counts again) — and an expired one.
-const PENDING_FILE = path.join(DATA_DIR, 'pending-transfers.json');
-let pending = null;
-try { pending = JSON.parse(await readFile(PENDING_FILE, 'utf8')); } catch { /* no file: nothing pending */ }
-if (pending?.transfers?.length) {
-  const today = new Date().toISOString().slice(0, 10);
-  const nickOf = new Map(pool.map(p => [p.id, p.nick]));
-  const keep = [];
-  for (const tr of pending.transfers) {
-    const who = nickOf.get(tr.player) || tr.player;
-    const now = currentTeam.get(tr.player) || '';
-    if (!nickOf.has(tr.player)) console.log(`  ⚠ oczekujący transfer: ${tr.player} — nie ma takiego gracza w puli, pomijam`);
-    else if (now && orgKey(now) === orgKey(tr.team)) console.log(`  ✓ transfer potwierdzony na Leaguepedii: ${who} → ${tr.team} (usuwam z listy)`);
-    else if (orgKey(now || '-') !== orgKey(tr.from || '-')) console.log(`  ✗ transfer nie doszedł do skutku: ${who} → ${tr.team}; Leaguepedia: ${now || 'bez drużyny'} (usuwam z listy)`);
-    else if (tr.until && today > tr.until) console.log(`  ⌛ transfer wygasł ${tr.until}: ${who} → ${tr.team} (usuwam z listy)`);
-    else {
-      currentTeam.set(tr.player, tr.team);
-      console.log(`  ⇢ oczekujący transfer: ${who} → ${tr.team} (Leaguepedia: ${now || 'bez drużyny'})`);
-      keep.push(tr);
-      continue;
-    }
-    if (!nickOf.has(tr.player)) keep.push(tr);   // a typo stays in the file to be fixed, not silently lost
-  }
-  if (keep.length !== pending.transfers.length) {
-    await writeFile(PENDING_FILE, JSON.stringify({ ...pending, transfers: keep }, null, 2) + '\n');
-  }
+// Transfers announced but not on Leaguepedia yet (data/pending-transfers.json, scripts/lib/transfers.js): the new
+// team ('' = free agent) counts as the current one, with the entry's league and role when it gives them. Entries
+// for players outside the pool are for the other games (Grid, Career Path) and are only checked here: an expired
+// one, or one whose player Leaguepedia shows on a third team, is dropped from the file.
+const pendingFile = await readTransfers();
+const sameOrg = (a, b) => (a || '') === (b || '') || (Boolean(a) && Boolean(b) && orgKey(a) === orgKey(b));
+const lpTeams = new Map(currentTeam);
+const inPoolIds = new Set(pool.map(p => p.id));
+const { live: liveMoves, dropped } = liveTransfers(pendingFile.transfers, { lpTeamOf: id => (inPoolIds.has(id) ? lpTeams.get(id) || '' : undefined), sameOrg });
+dropped.forEach(({ tr, why }) => console.log(`  ✗ transfer ${tr.player} → ${tr.team || 'bez drużyny'}: ${why} (usuwam z listy)`));
+await dropTransfers(pendingFile, dropped);
+const moveOf = new Map(liveMoves.filter(tr => inPoolIds.has(tr.player)).map(tr => [tr.player, tr]));
+for (const [id, tr] of moveOf) {
+  if (tr.team) currentTeam.set(id, tr.team); else currentTeam.delete(id);
 }
+console.log(`  transfery z pending-transfers.json: ${moveOf.size} w puli (${[...moveOf.values()].filter(tr => sameOrg(lpTeams.get(tr.player), tr.team)).length} już na Leaguepedii)`);
 
 // The team's league: where it played last in the past CURRENT_MONTHS (official domestic leagues only — no
 // showmatches, streamer cups, EWC, Demacia Cup or cross-league events), from the rosters of the team's name.
@@ -247,14 +234,16 @@ const out = pool.map(p => {
   const current = !p.retired && currentTeam.get(p.id);
   const org = current && orgOf(current);
   const coached = new Set(p.viaCoaching?.teammates || []);
+  const move = moveOf.get(p.id);   // pending transfer: its league / role win (a team without games yet, a role swap)
+  const role = move?.role || roleOf(i.rosters);
   return {
     id: p.id, nick: p.nick, name: p.name, nat: p.nationality, ...(p.nationalities?.length > 1 ? { nats: p.nationalities } : {}),
     team: current ? { id: org?.id || slugify(current), name: org?.name || current, short: org?.short || current } : null,
-    ...leagueFields(current),
-    role: roleOf(i.rosters),
-    ...rolesField(p, roleOf(i.rosters)),
+    ...(move?.league && current ? { league: move.league } : leagueFields(current)),
+    role,
+    ...rolesField(p, role),
     orgs: [...new Set(p.teams.filter(t => !p.viaCoaching?.teams?.includes(t)).map(t => teamName.get(t)).filter(Boolean))].sort(),
-    leagues: [...new Set(i.rosters.map(r => MAJOR_OF.get(r.League)).filter(Boolean))].sort(),
+    leagues: [...new Set([...i.rosters.map(r => MAJOR_OF.get(r.League)), move?.team && move.league].filter(l => l && Object.hasOwn(MAJOR, l)))].sort(),
     titles: titles.get(p.id), debut: i.debut, intl: i.intl.size,
     // Retired: the last tier-1 year as a player (the "Retired" column); active players have none.
     ...(p.retired && i.last ? { retiredIn: i.last } : {}),

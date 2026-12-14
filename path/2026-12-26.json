@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-26",
+ "number": 35,
+ "playerId": "noah-oh-hyeon-taek",
+ "career": [
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT",
+   "before": true
+  },
+  {
+   "id": "zero-tenacity",
+   "name": "Zero Tenacity",
+   "short": "Z10",
+   "league": "UL"
+  },
+  {
+   "id": "fnatic",
+   "name": "Fnatic",
+   "short": "FNC"
+  },
+  {
+   "id": "giantx",
+   "name": "GIANTX",
+   "short": "GX",
+   "after": true
+  },
+  {
+   "id": "bnk-fearx",
+   "name": "BNK FEARX",
+   "short": "BFX"
+  }
+ ]
+}

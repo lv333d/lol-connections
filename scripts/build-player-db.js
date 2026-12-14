@@ -11,6 +11,7 @@ import { ROOT, slugify } from './lib/puzzles.js';
 import { cargoQuery, cargoStr, login } from './lib/leaguepedia.js';
 import { buildCareers } from './build-careers.js';
 import { readMergeMap, mergePlayers, playerIndex } from './lib/player-merge.js';
+import { readTransfers, liveTransfers, applyToPlayer } from './lib/transfers.js';
 
 const DATA_DIR = path.join(ROOT, 'data');
 const fresh = process.argv.includes('--fresh');
@@ -427,6 +428,22 @@ async function main() {
     .sort((a, b) => a.nick.localeCompare(b.nick, 'en', { sensitivity: 'base' }) || a.id.localeCompare(b.id));
   const { players: out, merged } = mergePlayers(built, mergeMap);
   if (merged.length) console.log(`  scalone duplikaty: ${merged.map(([d, k]) => `${d}→${k}`).join(', ')}`);
+
+  // Announced transfers (data/pending-transfers.json, scripts/lib/transfers.js): the new organization counts in the
+  // Grid before the player's first game for it.
+  const lpTeamById = new Map(kept.map(p => [idOf.get(p.wikiPage), p.prof?.Team?.trim() || '']));
+  const sameFranchise = (a, b) => (a || '') === (b || '') || (Boolean(a) && Boolean(b) && franchiseOf(a) === franchiseOf(b));
+  const { live: moves } = liveTransfers((await readTransfers()).transfers, { lpTeamOf: id => lpTeamById.get(id), sameOrg: sameFranchise });
+  const byId = new Map(out.map(p => [p.id, p]));
+  let movedIn = 0;
+  for (const tr of moves) {
+    const p = byId.get(tr.player);
+    const franchise = tr.team && franchiseOf(tr.team);
+    if (!p || !franchise || !teamUsage.has(franchise)) continue;
+    const league = [...(teamLeagues.get(franchise) || [])].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+    if (applyToPlayer(p, tr, { id: teamId(franchise), league })) movedIn++;
+  }
+  console.log(`  transfery z pending-transfers.json: ${moves.length}, zmienionych graczy: ${movedIn}`);
 
   const franchises = new Map();
   for (const name of teamUsage.keys()) {

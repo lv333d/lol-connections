@@ -148,13 +148,13 @@ const EVENTS = (() => {
 })();
 
 /* Notice under every game (the first line of the footer), in the page's language. Temporary: remove the text
-   below (NOTICE = null) after the database update it announces. */
+   below (NOTICE = null) once the off-season rosters have settled. */
 (() => {
   const NOTICE = {
-    pl: 'Aktualizacja drużyn po zakończeniu offseasonu.',
-    en: 'Teams will be updated once the off-season concludes.',
-    es: 'Actualización de equipos al concluir la pretemporada.',
-    fr: 'Mise à jour des équipes à la fin de l’intersaison.'
+    pl: 'W trakcie offseasonu dane o drużynach mogą być niekompletne (szczególnie w Chinach).',
+    en: 'During the off-season, team data may be incomplete (especially in China).',
+    es: 'Durante la pretemporada, los datos de los equipos pueden estar incompletos (sobre todo en China).',
+    fr: 'Pendant l’intersaison, les données des équipes peuvent être incomplètes (surtout en Chine).'
   };
   const footer = document.querySelector('.site-footer');
   if (!NOTICE || !footer) return;

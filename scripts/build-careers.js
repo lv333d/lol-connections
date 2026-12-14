@@ -11,6 +11,7 @@ import path from 'node:path';
 import { ROOT, slugify } from './lib/puzzles.js';
 import { cargoQuery, cargoStr } from './lib/leaguepedia.js';
 import { fetchTenures, fetchMajorRosters, fetchLeagueRosters, leagueOf, careerOf } from './lib/careers.js';
+import { readTransfers, liveTransfers, applyToCareer } from './lib/transfers.js';
 
 export const MIN_TEAMS = 4;
 export const MAX_TEAMS = 12;
@@ -83,6 +84,13 @@ export async function buildCareers({ fresh = false } = {}) {
     t.short = short === t.name ? shown(short) : short;
     t.name = shown(t.name);
   });
+  // Announced transfers (data/pending-transfers.json): a major-league organization the player signed for is the
+  // current circle before Leaguepedia's Tenures show it.
+  const { live: moves } = liveTransfers((await readTransfers()).transfers);
+  for (const tr of moves) {
+    const org = tr.team && orgOf(tr.team);
+    if (org && careers[tr.player]) careers[tr.player] = applyToCareer(careers[tr.player], tr, org);
+  }
   // The league of every non-tier-1 team kept between tier-1 ones (shown in the game: Karmine Corp · LFL).
   const pageOf = new Map(db.map(p => [p.id, p.wikiPage]));
   const lower = Object.keys(careers).filter(id => careers[id].some(t => !t.t1));

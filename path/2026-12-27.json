@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-27",
+ "number": 36,
+ "playerId": "carzzy",
+ "career": [
+  {
+   "id": "mad-lions",
+   "name": "MAD Lions",
+   "short": "",
+   "before": true
+  },
+  {
+   "id": "team-vitality",
+   "name": "Team Vitality",
+   "short": "VIT"
+  },
+  {
+   "id": "mad-lions",
+   "name": "MAD Lions",
+   "short": ""
+  },
+  {
+   "id": "team-vitality",
+   "name": "Team Vitality",
+   "short": "VIT"
+  },
+  {
+   "id": "movistar-koi",
+   "name": "Movistar KOI",
+   "short": "MKOI"
+  }
+ ]
+}

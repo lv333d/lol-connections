@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-23",
+ "number": 32,
+ "playerId": "odoamne",
+ "career": [
+  {
+   "id": "h2k-gaming",
+   "name": "H2k-Gaming",
+   "short": "H2K",
+   "before": true
+  },
+  {
+   "id": "splyce",
+   "name": "Splyce",
+   "short": "SPY"
+  },
+  {
+   "id": "fc-schalke-04-esports",
+   "name": "FC Schalke 04 Esports",
+   "short": "S04"
+  },
+  {
+   "id": "rogue-european-team",
+   "name": "Rogue",
+   "short": ""
+  },
+  {
+   "id": "excel-esports",
+   "name": "Excel Esports",
+   "short": "XL"
+  },
+  {
+   "id": "giantx",
+   "name": "GIANTX",
+   "short": "GX",
+   "after": true
+  }
+ ]
+}

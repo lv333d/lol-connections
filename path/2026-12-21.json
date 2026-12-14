@@ -38,6 +38,11 @@
    "id": "sk-gaming",
    "name": "SK Gaming",
    "short": "SK"
+  },
+  {
+   "id": "g2-esports",
+   "name": "G2 Esports",
+   "short": "G2"
   }
  ]
 }

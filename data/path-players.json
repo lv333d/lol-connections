@@ -25,76 +25,11 @@
     "id": "team-liquid",
     "name": "Team Liquid",
     "short": "TL"
-   }
-  ]
- },
- {
-  "id": "impact",
-  "nick": "Impact",
-  "name": "Jeong Eon-young",
-  "intl": 13,
-  "retired": false,
-  "career": [
-   {
-    "id": "xenics-storm",
-    "name": "Xenics Storm",
-    "short": "XS"
-   },
-   {
-    "id": "tempest",
-    "name": "Tempest",
-    "short": ""
-   },
-   {
-    "id": "xenics-storm",
-    "name": "Xenics Storm",
-    "short": "XS",
-    "league": "NLB"
-   },
-   {
-    "id": "sk-telecom-t1-k",
-    "name": "SK Telecom T1 K",
-    "short": "SKT K"
-   },
-   {
-    "id": "team-impulse",
-    "name": "Team Impulse",
-    "short": "TIP"
-   },
-   {
-    "id": "nrg-esports",
-    "name": "NRG Esports",
-    "short": "NRG Esports"
    },
    {
     "id": "cloud9",
     "name": "Cloud9",
     "short": "C9"
-   },
-   {
-    "id": "team-liquid",
-    "name": "Team Liquid",
-    "short": "TL"
-   },
-   {
-    "id": "evil-geniusesna",
-    "name": "Evil Geniuses",
-    "short": "EG"
-   },
-   {
-    "id": "flyquest",
-    "name": "FlyQuest",
-    "short": "FLY"
-   },
-   {
-    "id": "team-liquid",
-    "name": "Team Liquid",
-    "short": "TL"
-   },
-   {
-    "id": "sentinels",
-    "name": "Sentinels",
-    "short": "SEN"
    }
   ]
  },
@@ -411,7 +346,7 @@
   "nick": "Deft",
   "name": "Kim Hyuk-kyu",
   "intl": 9,
-  "retired": true,
+  "retired": false,
   "career": [
    {
     "id": "samsung-blue",
@@ -452,6 +387,11 @@
     "id": "kt-rolster",
     "name": "KT Rolster",
     "short": "KT"
+   },
+   {
+    "id": "nongshim-redforce",
+    "name": "Nongshim RedForce",
+    "short": "NS"
    }
   ]
  },
@@ -492,6 +432,11 @@
     "id": "t1",
     "name": "T1",
     "short": "T1"
+   },
+   {
+    "id": "dplus-kia",
+    "name": "Dplus Kia",
+    "short": "DK"
    }
   ]
  },
@@ -573,6 +518,11 @@
     "id": "sk-gaming",
     "name": "SK Gaming",
     "short": "SK"
+   },
+   {
+    "id": "g2-esports",
+    "name": "G2 Esports",
+    "short": "G2"
    }
   ]
  },
@@ -607,6 +557,11 @@
     "id": "bilibili-gaming",
     "name": "Bilibili Gaming",
     "short": "BLG"
+   },
+   {
+    "id": "drx",
+    "name": "DRX",
+    "short": "DRX"
    }
   ]
  },
@@ -686,6 +641,11 @@
     "id": "cloud9",
     "name": "Cloud9",
     "short": "C9"
+   },
+   {
+    "id": "optic-gaming",
+    "name": "OpTic Gaming",
+    "short": "OPT"
    }
   ]
  },
@@ -721,6 +681,11 @@
     "id": "jd-gaming",
     "name": "JD Gaming",
     "short": "JDG"
+   },
+   {
+    "id": "weibo-gaming",
+    "name": "Weibo Gaming",
+    "short": "WBG"
    }
   ]
  },
@@ -791,6 +756,36 @@
   ]
  },
  {
+  "id": "kanavi",
+  "nick": "Kanavi",
+  "name": "Seo Jin-hyeok",
+  "intl": 8,
+  "retired": false,
+  "career": [
+   {
+    "id": "jd-gaming",
+    "name": "JD Gaming",
+    "short": "JDG",
+    "before": true
+   },
+   {
+    "id": "top-esports",
+    "name": "Top Esports",
+    "short": "TES"
+   },
+   {
+    "id": "hanwha-life-esports",
+    "name": "Hanwha Life Esports",
+    "short": "HLE"
+   },
+   {
+    "id": "dplus-kia",
+    "name": "Dplus Kia",
+    "short": "DK"
+   }
+  ]
+ },
+ {
   "id": "kiin",
   "nick": "Kiin",
   "name": "Kim Gi-in",
@@ -816,6 +811,11 @@
     "id": "geng",
     "name": "Gen.G",
     "short": "GEN"
+   },
+   {
+    "id": "hanwha-life-esports",
+    "name": "Hanwha Life Esports",
+    "short": "HLE"
    }
   ]
  },
@@ -851,6 +851,35 @@
     "id": "100-thieves",
     "name": "100 Thieves",
     "short": "100T"
+   }
+  ]
+ },
+ {
+  "id": "delight",
+  "nick": "Delight",
+  "name": "Yoo Hwan-joong",
+  "intl": 7,
+  "retired": false,
+  "career": [
+   {
+    "id": "fredit-brion",
+    "name": "Fredit BRION",
+    "short": "Fredit BRION"
+   },
+   {
+    "id": "geng",
+    "name": "Gen.G",
+    "short": "GEN"
+   },
+   {
+    "id": "hanwha-life-esports",
+    "name": "Hanwha Life Esports",
+    "short": "HLE"
+   },
+   {
+    "id": "dplus-kia",
+    "name": "Dplus Kia",
+    "short": "DK"
    }
   ]
  },
@@ -969,6 +998,11 @@
     "id": "nongshim-redforce",
     "name": "Nongshim RedForce",
     "short": "NS"
+   },
+   {
+    "id": "drx",
+    "name": "DRX",
+    "short": "DRX"
    }
   ]
  },
@@ -998,6 +1032,11 @@
     "id": "anyones-legend",
     "name": "Anyone's Legend",
     "short": "AL"
+   },
+   {
+    "id": "jd-gaming",
+    "name": "JD Gaming",
+    "short": "JDG"
    }
   ]
  },
@@ -1241,6 +1280,11 @@
     "id": "weibo-gaming",
     "name": "Weibo Gaming",
     "short": "WBG"
+   },
+   {
+    "id": "invictus-gaming",
+    "name": "Invictus Gaming",
+    "short": "iG"
    }
   ]
  },
@@ -1271,6 +1315,36 @@
     "id": "dwg-kia",
     "name": "DWG KIA",
     "short": ""
+   }
+  ]
+ },
+ {
+  "id": "labrov",
+  "nick": "Labrov",
+  "name": "Lampros Papoutsakis",
+  "intl": 6,
+  "retired": false,
+  "career": [
+   {
+    "id": "team-vitality",
+    "name": "Team Vitality",
+    "short": "VIT",
+    "before": true
+   },
+   {
+    "id": "team-bds",
+    "name": "Team BDS",
+    "short": "BDS"
+   },
+   {
+    "id": "g2-esports",
+    "name": "G2 Esports",
+    "short": "G2"
+   },
+   {
+    "id": "fnatic",
+    "name": "Fnatic",
+    "short": "FNC"
    }
   ]
  },
@@ -1314,7 +1388,7 @@
   "nick": "PraY",
   "name": "Kim Jong-in",
   "intl": 6,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "najin-sword",
@@ -1485,6 +1559,11 @@
     "id": "cloud9",
     "name": "Cloud9",
     "short": "C9"
+   },
+   {
+    "id": "shopify-rebellion",
+    "name": "Shopify Rebellion",
+    "short": "SR"
    }
   ]
  },
@@ -1602,7 +1681,7 @@
   "nick": "BeryL",
   "name": "Cho Geon-hee",
   "intl": 5,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "damwon-gaming",
@@ -1684,6 +1763,11 @@
     "id": "team-vitality",
     "name": "Team Vitality",
     "short": "VIT"
+   },
+   {
+    "id": "movistar-koi",
+    "name": "Movistar KOI",
+    "short": "MKOI"
    }
   ]
  },
@@ -1728,80 +1812,6 @@
     "id": "lgd-gaming",
     "name": "LGD Gaming",
     "short": "LGD"
-   }
-  ]
- },
- {
-  "id": "dhokla",
-  "nick": "Dhokla",
-  "name": "Niship Doshi",
-  "intl": 5,
-  "retired": false,
-  "career": [
-   {
-    "id": "optic-gaming",
-    "name": "OpTic Gaming",
-    "short": "OPT",
-    "before": true
-   },
-   {
-    "id": "immortals",
-    "name": "Immortals",
-    "short": "IMT"
-   },
-   {
-    "id": "tsm-academy",
-    "name": "TSM Academy",
-    "short": "TSM.A",
-    "league": "LCS.A"
-   },
-   {
-    "id": "solafide-esports",
-    "name": "SolaFide Esports",
-    "short": "SF",
-    "league": "RCL"
-   },
-   {
-    "id": "wildcard-gaming-red",
-    "name": "Wildcard Gaming Red",
-    "short": "WCR",
-    "league": "CU"
-   },
-   {
-    "id": "team-liquid-academy",
-    "name": "Team Liquid Academy",
-    "short": "TL.A",
-    "league": "LCS.A"
-   },
-   {
-    "id": "counter-logic-gaming",
-    "name": "Counter Logic Gaming",
-    "short": "CLG"
-   },
-   {
-    "id": "nrg",
-    "name": "NRG",
-    "short": "NRG"
-   },
-   {
-    "id": "ntmr",
-    "name": "NTMR",
-    "short": "NTMR"
-   },
-   {
-    "id": "near-airport",
-    "name": "Near Airport",
-    "short": "NA"
-   },
-   {
-    "id": "100-thieves",
-    "name": "100 Thieves",
-    "short": "100T"
-   },
-   {
-    "id": "lyon-2024-american-team",
-    "name": "LYON",
-    "short": ""
    }
   ]
  },
@@ -2212,6 +2222,11 @@
     "id": "kt-rolster",
     "name": "KT Rolster",
     "short": "KT"
+   },
+   {
+    "id": "dn-freecs",
+    "name": "DN SOOPers",
+    "short": "DN SOOPers"
    }
   ]
  },
@@ -2252,6 +2267,11 @@
     "id": "dignitas",
     "name": "Dignitas",
     "short": "DIG"
+   },
+   {
+    "id": "team-liquid",
+    "name": "Team Liquid",
+    "short": "TL"
    }
   ]
  },
@@ -2501,7 +2521,7 @@
   "nick": "Santorin",
   "name": "Lucas Tao Kilmer Larsen",
   "intl": 4,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "tsm",
@@ -3002,6 +3022,11 @@
     "id": "lyon-2024-american-team",
     "name": "LYON",
     "short": ""
+   },
+   {
+    "id": "optic-gaming",
+    "name": "OpTic Gaming",
+    "short": "OPT"
    }
   ]
  },
@@ -3036,6 +3061,11 @@
     "id": "bnk-fearx",
     "name": "BNK FEARX",
     "short": "BFX"
+   },
+   {
+    "id": "kt-rolster",
+    "name": "KT Rolster",
+    "short": "KT"
    }
   ]
  },
@@ -3118,7 +3148,7 @@
   "nick": "Light",
   "name": "Wang Guang-Yu",
   "intl": 3,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "snake-esports",
@@ -3288,6 +3318,11 @@
     "name": "GIANTX",
     "short": "GX",
     "after": true
+   },
+   {
+    "id": "bnk-fearx",
+    "name": "BNK FEARX",
+    "short": "BFX"
    }
   ]
  },
@@ -3364,6 +3399,41 @@
     "id": "dn-freecs",
     "name": "DN SOOPers",
     "short": ""
+   },
+   {
+    "id": "nongshim-redforce",
+    "name": "Nongshim RedForce",
+    "short": "NS"
+   }
+  ]
+ },
+ {
+  "id": "quad",
+  "nick": "Quad",
+  "name": "Song Su-hyeong",
+  "intl": 3,
+  "retired": false,
+  "career": [
+   {
+    "id": "dragonx",
+    "name": "DragonX",
+    "short": "",
+    "before": true
+   },
+   {
+    "id": "nongshim-redforce",
+    "name": "Nongshim RedForce",
+    "short": "NS"
+   },
+   {
+    "id": "flyquest",
+    "name": "FlyQuest",
+    "short": "FLY"
+   },
+   {
+    "id": "shopify-rebellion",
+    "name": "Shopify Rebellion",
+    "short": "SR"
    }
   ]
  },
@@ -3508,6 +3578,11 @@
     "id": "cloud9",
     "name": "Cloud9",
     "short": "C9"
+   },
+   {
+    "id": "flyquest",
+    "name": "FlyQuest",
+    "short": "FLY"
    }
   ]
  },
@@ -3557,6 +3632,11 @@
     "name": "Karmine Corp",
     "short": "KC",
     "after": true
+   },
+   {
+    "id": "team-vitality",
+    "name": "Team Vitality",
+    "short": "VIT"
    }
   ]
  },
@@ -3600,7 +3680,7 @@
   "nick": "xiye",
   "name": "Su Han-Wei",
   "intl": 3,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "team-we",
@@ -3706,6 +3786,11 @@
     "name": "Natus Vincere",
     "short": "NAVI",
     "after": true
+   },
+   {
+    "id": "shifters",
+    "name": "Shifters",
+    "short": "SHFT"
    }
   ]
  },
@@ -3905,7 +3990,7 @@
   "nick": "Closer",
   "name": "Can Çelik",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "golden-guardians",
@@ -4004,6 +4089,11 @@
     "id": "shopify-rebellion",
     "name": "Shopify Rebellion",
     "short": "SR"
+   },
+   {
+    "id": "disguised",
+    "name": "Disguised",
+    "short": "DSG"
    }
   ]
  },
@@ -4115,7 +4205,7 @@
   "nick": "Doinb",
   "name": "Kim Tae-sang",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "qiao-gu-reapers",
@@ -4500,6 +4590,11 @@
     "id": "giantx",
     "name": "GIANTX",
     "short": "GX"
+   },
+   {
+    "id": "team-heretics",
+    "name": "Team Heretics",
+    "short": "TH"
    }
   ]
  },
@@ -4660,7 +4755,7 @@
   "nick": "Life",
   "name": "Kim Jeong-min",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "geng",
@@ -4725,7 +4820,7 @@
   "nick": "Mark",
   "name": "Ling Xu",
   "intl": 2,
-  "retired": false,
+  "retired": true,
   "career": [
    {
     "id": "dominus-esports",
@@ -5212,6 +5307,11 @@
     "id": "lng-esports",
     "name": "LNG Esports",
     "short": "LNG"
+   },
+   {
+    "id": "lgd-gaming",
+    "name": "LGD Gaming",
+    "short": "LGD"
    }
   ]
  },

@@ -1,37 +1,39 @@
 {
  "date": "2026-12-16",
  "number": 25,
- "playerId": "ryu",
+ "playerId": "isles",
  "career": [
   {
-   "id": "startale",
-   "name": "StarTale",
-   "short": "ST"
+   "id": "cloud9",
+   "name": "Cloud9",
+   "short": "C9",
+   "before": true
   },
   {
-   "id": "kt-rolster-bullets",
-   "name": "KT Rolster Bullets",
-   "short": "KT.B"
+   "id": "wildcard-gaming",
+   "name": "Wildcard Gaming",
+   "short": "WC"
   },
   {
-   "id": "millenium",
-   "name": "Millenium",
-   "short": "MIL"
+   "id": "peach-cats",
+   "name": "Peach Cats",
+   "short": "PC",
+   "league": "Aegis Champion League"
   },
   {
-   "id": "h2k-gaming",
-   "name": "H2k-Gaming",
-   "short": "H2K"
+   "id": "dignitas",
+   "name": "Dignitas",
+   "short": "DIG"
   },
   {
-   "id": "phoenix1",
-   "name": "Phoenix1",
-   "short": "P1"
+   "id": "lyon-2024-american-team",
+   "name": "LYON",
+   "short": ""
   },
   {
-   "id": "100-thieves",
-   "name": "100 Thieves",
-   "short": "100T"
+   "id": "optic-gaming",
+   "name": "OpTic Gaming",
+   "short": "OPT"
   }
  ]
 }

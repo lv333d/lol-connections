@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-25",
+ "number": 34,
+ "playerId": "jiejie",
+ "career": [
+  {
+   "id": "edward-gaming",
+   "name": "EDward Gaming",
+   "short": "EDG"
+  },
+  {
+   "id": "invictus-gaming",
+   "name": "Invictus Gaming",
+   "short": "iG"
+  },
+  {
+   "id": "funplus-phoenix",
+   "name": "FunPlus Phoenix",
+   "short": "FPX"
+  },
+  {
+   "id": "weibo-gaming",
+   "name": "Weibo Gaming",
+   "short": "WBG"
+  },
+  {
+   "id": "edward-gaming",
+   "name": "EDward Gaming",
+   "short": "EDG"
+  }
+ ]
+}

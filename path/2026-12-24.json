@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-24",
+ "number": 33,
+ "playerId": "santorin",
+ "career": [
+  {
+   "id": "tsm",
+   "name": "TSM",
+   "short": "TSM",
+   "before": true
+  },
+  {
+   "id": "huma",
+   "name": "Huma",
+   "short": "HMA",
+   "league": "EU CS"
+  },
+  {
+   "id": "nrg-esports",
+   "name": "NRG Esports",
+   "short": "NRG Esports"
+  },
+  {
+   "id": "gold-coin-united",
+   "name": "Gold Coin United",
+   "short": "GCU",
+   "league": "NA CS"
+  },
+  {
+   "id": "h2k-gaming",
+   "name": "H2k-Gaming",
+   "short": "H2K"
+  },
+  {
+   "id": "flyquest",
+   "name": "FlyQuest",
+   "short": "FLY"
+  },
+  {
+   "id": "team-liquid",
+   "name": "Team Liquid",
+   "short": "TL"
+  },
+  {
+   "id": "dignitas",
+   "name": "Dignitas",
+   "short": "DIG",
+   "after": true
+  }
+ ]
+}
