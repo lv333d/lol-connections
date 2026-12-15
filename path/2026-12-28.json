@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-28",
+ "number": 37,
+ "playerId": "soaz",
+ "career": [
+  {
+   "id": "fnatic",
+   "name": "Fnatic",
+   "short": "FNC",
+   "before": true
+  },
+  {
+   "id": "origen",
+   "name": "Origen",
+   "short": "OG"
+  },
+  {
+   "id": "fnatic",
+   "name": "Fnatic",
+   "short": "FNC"
+  },
+  {
+   "id": "misfits-gaming",
+   "name": "Misfits Gaming",
+   "short": "MSF"
+  },
+  {
+   "id": "immortals",
+   "name": "Immortals",
+   "short": "IMT",
+   "after": true
+  }
+ ]
+}
