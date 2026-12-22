@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-31",
+ "number": 40,
+ "playerId": "gorilla",
+ "career": [
+  {
+   "id": "najin-white-shield",
+   "name": "NaJin White Shield",
+   "short": "NJWS"
+  },
+  {
+   "id": "rox-tigers",
+   "name": "ROX Tigers",
+   "short": "ROX"
+  },
+  {
+   "id": "longzhu-gaming",
+   "name": "Longzhu Gaming",
+   "short": "LZ"
+  },
+  {
+   "id": "misfits-gaming",
+   "name": "Misfits Gaming",
+   "short": "MSF"
+  },
+  {
+   "id": "sandbox-gaming",
+   "name": "SANDBOX Gaming",
+   "short": "SANDBOX Gaming"
+  }
+ ]
+}

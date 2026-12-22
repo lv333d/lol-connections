@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-30",
+ "number": 39,
+ "playerId": "ruler",
+ "career": [
+  {
+   "id": "samsung-galaxy",
+   "name": "Samsung Galaxy",
+   "short": "SSG"
+  },
+  {
+   "id": "geng",
+   "name": "Gen.G",
+   "short": "GEN"
+  },
+  {
+   "id": "jd-gaming",
+   "name": "JD Gaming",
+   "short": "JDG"
+  },
+  {
+   "id": "geng",
+   "name": "Gen.G",
+   "short": "GEN"
+  }
+ ]
+}

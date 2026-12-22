@@ -1,0 +1,38 @@
+{
+ "date": "2027-01-01",
+ "number": 41,
+ "playerId": "teddy",
+ "career": [
+  {
+   "id": "jin-air-green-wings",
+   "name": "Jin Air Green Wings",
+   "short": "JAG",
+   "before": true
+  },
+  {
+   "id": "t1",
+   "name": "T1",
+   "short": "T1"
+  },
+  {
+   "id": "kwangdong-freecs",
+   "name": "Kwangdong Freecs",
+   "short": ""
+  },
+  {
+   "id": "liiv-sandbox",
+   "name": "Liiv SANDBOX",
+   "short": "LSB"
+  },
+  {
+   "id": "drx",
+   "name": "DRX",
+   "short": "DRX"
+  },
+  {
+   "id": "hanjin-brion",
+   "name": "HANJIN BRION",
+   "short": "BRO"
+  }
+ ]
+}

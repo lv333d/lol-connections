@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-29",
+ "number": 38,
+ "playerId": "ignar",
+ "career": [
+  {
+   "id": "incredible-miracle",
+   "name": "Incredible Miracle",
+   "short": "IM",
+   "before": true
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "misfits-gaming",
+   "name": "Misfits Gaming",
+   "short": "MSF"
+  },
+  {
+   "id": "bbq-olivers",
+   "name": "bbq Olivers",
+   "short": "bbq"
+  },
+  {
+   "id": "fc-schalke-04-esports",
+   "name": "FC Schalke 04 Esports",
+   "short": "S04"
+  },
+  {
+   "id": "flyquest",
+   "name": "FlyQuest",
+   "short": "FLY"
+  },
+  {
+   "id": "evil-geniusesna",
+   "name": "Evil Geniuses",
+   "short": "EG"
+  },
+  {
+   "id": "immortals",
+   "name": "Immortals",
+   "short": "IMT"
+  },
+  {
+   "id": "dignitas",
+   "name": "Dignitas",
+   "short": "DIG"
+  },
+  {
+   "id": "nrg",
+   "name": "NRG",
+   "short": "NRG"
+  },
+  {
+   "id": "giantx",
+   "name": "GIANTX",
+   "short": "GX"
+  },
+  {
+   "id": "dignitas",
+   "name": "Dignitas",
+   "short": "DIG"
+  }
+ ]
+}

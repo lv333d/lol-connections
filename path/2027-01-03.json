@@ -1,0 +1,38 @@
+{
+ "date": "2027-01-03",
+ "number": 43,
+ "playerId": "cuzz",
+ "career": [
+  {
+   "id": "kingzone-dragonx",
+   "name": "Kingzone DragonX",
+   "short": "KZ",
+   "before": true
+  },
+  {
+   "id": "t1",
+   "name": "T1",
+   "short": "T1"
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "kwangdong-freecs",
+   "name": "Kwangdong Freecs",
+   "short": ""
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "dn-freecs",
+   "name": "DN SOOPers",
+   "short": "DN SOOPers"
+  }
+ ]
+}

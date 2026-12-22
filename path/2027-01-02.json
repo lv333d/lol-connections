@@ -1,0 +1,28 @@
+{
+ "date": "2027-01-02",
+ "number": 42,
+ "playerId": "quad",
+ "career": [
+  {
+   "id": "dragonx",
+   "name": "DragonX",
+   "short": "",
+   "before": true
+  },
+  {
+   "id": "nongshim-redforce",
+   "name": "Nongshim RedForce",
+   "short": "NS"
+  },
+  {
+   "id": "flyquest",
+   "name": "FlyQuest",
+   "short": "FLY"
+  },
+  {
+   "id": "shopify-rebellion",
+   "name": "Shopify Rebellion",
+   "short": "SR"
+  }
+ ]
+}

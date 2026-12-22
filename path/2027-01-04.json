@@ -1,0 +1,34 @@
+{
+ "date": "2027-01-04",
+ "number": 44,
+ "playerId": "tabzz",
+ "career": [
+  {
+   "id": "lemondogs",
+   "name": "Lemondogs",
+   "short": "LD",
+   "before": true
+  },
+  {
+   "id": "alliance",
+   "name": "Alliance",
+   "short": "ALL"
+  },
+  {
+   "id": "team-roccat",
+   "name": "Team ROCCAT",
+   "short": "ROC"
+  },
+  {
+   "id": "millenium",
+   "name": "Millenium",
+   "short": "MIL",
+   "league": "EU CS"
+  },
+  {
+   "id": "origen",
+   "name": "Origen",
+   "short": "OG"
+  }
+ ]
+}
