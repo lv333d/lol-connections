@@ -1072,6 +1072,11 @@
     "id": "top-esports",
     "name": "Top Esports",
     "short": "TES"
+   },
+   {
+    "id": "anyones-legend",
+    "name": "Anyone's Legend",
+    "short": "AL"
    }
   ]
  },

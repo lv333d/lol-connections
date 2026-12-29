@@ -11,7 +11,7 @@ import { ROOT, slugify } from './lib/puzzles.js';
 import { cargoQuery, cargoStr, login } from './lib/leaguepedia.js';
 import { buildCareers } from './build-careers.js';
 import { readMergeMap, mergePlayers, playerIndex } from './lib/player-merge.js';
-import { readTransfers, liveTransfers, applyToPlayer } from './lib/transfers.js';
+import { readTransfers, liveTransfers, applyToPlayer, newPlayerOf, MAJOR_LEAGUES } from './lib/transfers.js';
 
 const DATA_DIR = path.join(ROOT, 'data');
 const fresh = process.argv.includes('--fresh');
@@ -435,15 +435,25 @@ async function main() {
   const sameFranchise = (a, b) => (a || '') === (b || '') || (Boolean(a) && Boolean(b) && franchiseOf(a) === franchiseOf(b));
   const { live: moves } = liveTransfers((await readTransfers()).transfers, { lpTeamOf: id => lpTeamById.get(id), sameOrg: sameFranchise });
   const byId = new Map(out.map(p => [p.id, p]));
-  let movedIn = 0;
+  let movedIn = 0, added = 0;
   for (const tr of moves) {
-    const p = byId.get(tr.player);
     const franchise = tr.team && franchiseOf(tr.team);
-    if (!p || !franchise || !teamUsage.has(franchise)) continue;
+    if (!franchise || !teamUsage.has(franchise)) continue;
     const league = [...(teamLeagues.get(franchise) || [])].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
-    if (applyToPlayer(p, tr, { id: teamId(franchise), league })) movedIn++;
+    let p = byId.get(tr.player);
+    if (p && tr.new && p.wikiPage.toLowerCase() !== tr.new.page.toLowerCase()) continue;   // the id is someone else's
+    // A newcomer (entry.new) joins the database once he signed for a major-league team: until his first games the
+    // rosters don't list him. Once they do, the roster-built entry is used and entry.new is ignored.
+    if (!p && tr.new && MAJOR_LEAGUES.includes(league) && !out.some(x => x.wikiPage.toLowerCase() === tr.new.page.toLowerCase())) {
+      p = newPlayerOf(tr);
+      out.push(p);
+      byId.set(p.id, p);
+      added++;
+    }
+    if (p && applyToPlayer(p, tr, { id: teamId(franchise), league })) movedIn++;
   }
-  console.log(`  transfery z pending-transfers.json: ${moves.length}, zmienionych graczy: ${movedIn}`);
+  if (added) out.sort((a, b) => a.nick.localeCompare(b.nick, 'en', { sensitivity: 'base' }) || a.id.localeCompare(b.id));
+  console.log(`  transfery z pending-transfers.json: ${moves.length}, zmienionych graczy: ${movedIn}, nowych: ${added}`);
 
   const franchises = new Map();
   for (const name of teamUsage.keys()) {

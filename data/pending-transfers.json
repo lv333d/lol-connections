@@ -3,7 +3,8 @@
     "Announced transfers Leaguepedia doesn't fully show yet — read by every game (scripts/lib/transfers.js): LoL Grid (the new organization counts as a team played for), Career Path (the current circle), Guess the Pro (current team, league, role).",
     "player: id from data/players.json; team: the new team as Leaguepedia names it ('' = free agent); from: what Leaguepedia's profile showed when the entry was added ('' = no team); until: last day the entry counts (YYYY-MM-DD); league: Guess the Pro league when the team has no recent domestic games; role: Guess the Pro position after a role swap; source: where it was reported.",
     "An entry stays while it counts, also once Leaguepedia shows the new team (the Grid needs it until the first games of the season); a refresh drops it after 'until' or when Leaguepedia shows a third team (the move fell through).",
-    "Off-season rule (2026-12): Sheep Esports' 2027 rosters; a role Sheep leaves empty keeps last season's player while his contract (Leaguepedia/GCD) runs and he has no new team."
+    "Off-season rule (2026-12): Sheep Esports' 2027 rosters; a role Sheep leaves empty keeps last season's player while his contract (Leaguepedia/GCD) runs and he has no new team.",
+    "new: { page, nick, name, nat, role } — a player not in players.json yet (first major-league season): his Leaguepedia profile and position; scripts/apply-transfers.js (off-season, no Leaguepedia rebuild) and build-player-db.js add him to the database with the new team and its league."
   ],
   "transfers": [
     {
@@ -902,10 +903,10 @@
     },
     {
       "player": "tian",
-      "team": "",
-      "from": "Top Esports",
+      "team": "Anyone's Legend",
+      "from": "Anyone's Legend",
       "until": "2027-02-15",
-      "source": "Sheep Esports transfer hubs, 2026-12-14"
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
     },
     {
       "player": "flandre",
@@ -920,6 +921,412 @@
       "from": "Eintracht Spandau",
       "until": "2027-02-15",
       "source": "Sheep Esports transfer hubs, 2026-12-14"
+    },
+    {
+      "player": "hery",
+      "team": "Xi Lai Gaming",
+      "from": "",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "climber",
+      "team": "Xi Lai Gaming",
+      "from": "",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "renard",
+      "team": "Xi Lai Gaming",
+      "from": "",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "ycx",
+      "team": "Xi Lai Gaming",
+      "from": "",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "fnb",
+      "team": "FURIA",
+      "from": "Ilha das Lendas",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "frosty-jose-eduardo",
+      "team": "FURIA",
+      "from": "RED Canids",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "howling",
+      "team": "LØS",
+      "from": "",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "fiesta-an-hyeon-seo",
+      "team": "LØS",
+      "from": "",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "jojo-gabriel-dzelme",
+      "team": "LØS",
+      "from": "",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "curty",
+      "team": "KaBuM! Ilha das Lendas",
+      "from": "LOUD",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29"
+    },
+    {
+      "player": "vincenzo-ha-seung-min",
+      "team": "BNK FEARX",
+      "from": "BNK FEARX",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Vincenzo (Ha Seung-min)",
+        "nick": "Vincenzo",
+        "name": "Ha Seung-min",
+        "nat": "kr",
+        "role": "jungle"
+      }
+    },
+    {
+      "player": "cloud-moon-hyeon-ho",
+      "team": "Gen.G",
+      "from": "Gen.G",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Cloud (Moon Hyeon-ho)",
+        "nick": "Cloud",
+        "name": "Moon Hyeon-ho",
+        "nat": "kr",
+        "role": "support"
+      }
+    },
+    {
+      "player": "haetae",
+      "team": "Kiwoom DRX",
+      "from": "Kiwoom DRX",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Haetae",
+        "nick": "Haetae",
+        "name": "Sim Su-hyeon",
+        "nat": "kr",
+        "role": "top"
+      }
+    },
+    {
+      "player": "harpoon",
+      "team": "GIANTX",
+      "from": "GIANTX",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "HARPOON",
+        "nick": "HARPOON",
+        "name": "Franciszek Gryszkiewicz",
+        "nat": "pl",
+        "role": "bot"
+      }
+    },
+    {
+      "player": "piero-kim-jung-hun",
+      "team": "GIANTX",
+      "from": "GIANTX",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Piero (Kim Jung-hun)",
+        "nick": "Piero",
+        "name": "Kim Jung-hun",
+        "nat": "kr",
+        "role": "support"
+      }
+    },
+    {
+      "player": "zicssi",
+      "team": "SK Gaming",
+      "from": "SK Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Zicssi",
+        "nick": "Zicssi",
+        "name": "Lanzo Ciajolo",
+        "nat": "fr",
+        "role": "jungle"
+      }
+    },
+    {
+      "player": "guti-moon-jeong-hwan",
+      "team": "Team Vitality",
+      "from": "Team Vitality",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Guti (Moon Jeong-hwan)",
+        "nick": "Guti",
+        "name": "Moon Jeong-hwan",
+        "nat": "kr",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "hwichan",
+      "team": "FlyQuest",
+      "from": "FlyQuest",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Hwichan",
+        "nick": "Hwichan",
+        "name": "Jeong Hwi-chan",
+        "nat": "kr",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "toasty",
+      "team": "OpTic Gaming",
+      "from": "OpTic Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Toasty",
+        "nick": "Toasty",
+        "name": "Victor Alexander Chea",
+        "nat": "us",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "phymini",
+      "team": "Disguised",
+      "from": "Disguised",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Phymini",
+        "nick": "Phymini",
+        "name": "Kolby J. Ashby",
+        "nat": "us",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "yakkey",
+      "team": "Disguised",
+      "from": "Disguised",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Yakkey",
+        "nick": "Yakkey",
+        "name": "Darius Eduard Bistrian",
+        "nat": "ro",
+        "role": "bot"
+      }
+    },
+    {
+      "player": "mixtsure",
+      "team": "Disguised",
+      "from": "Disguised",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Mixtsure",
+        "nick": "Mixtsure",
+        "name": "Eric Yin",
+        "nat": "us",
+        "role": "support"
+      }
+    },
+    {
+      "player": "liangz",
+      "team": "Anyone's Legend",
+      "from": "Anyone's Legend",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "LiangZ",
+        "nick": "LiangZ",
+        "name": "Li Guo-Liang",
+        "nat": "cn",
+        "role": "bot"
+      }
+    },
+    {
+      "player": "lingyo",
+      "team": "Bilibili Gaming",
+      "from": "Bilibili Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Lingyo",
+        "nick": "lingyo",
+        "name": "Wang Jie",
+        "nat": "cn",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "sanling",
+      "team": "Bilibili Gaming",
+      "from": "Bilibili Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Sanling",
+        "nick": "Sanling",
+        "name": "Liao Zheng-Rong",
+        "nat": "cn",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "chesterbb",
+      "team": "Invictus Gaming",
+      "from": "Invictus Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Chesterbb",
+        "nick": "chesterbb",
+        "name": "Yeung Kwan Ho",
+        "nat": "hk",
+        "role": "bot"
+      }
+    },
+    {
+      "player": "yinova",
+      "team": "JD Gaming",
+      "from": "JD Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "YiNova",
+        "nick": "YiNova",
+        "name": "Zhong Jia-Yi",
+        "nat": "cn",
+        "role": "top"
+      }
+    },
+    {
+      "player": "xlun",
+      "team": "LGD Gaming",
+      "from": "LGD Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Xlun",
+        "nick": "xlun",
+        "name": "Shi Jia-Lun",
+        "nat": "cn",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "hanghang",
+      "team": "LNG Esports",
+      "from": "LNG Esports",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Hanghang",
+        "nick": "hanghang",
+        "name": "Huang Yu-Hang",
+        "nat": "cn",
+        "role": "support"
+      }
+    },
+    {
+      "player": "yxl",
+      "team": "Team WE",
+      "from": "Team WE",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Yxl",
+        "nick": "Yxl",
+        "name": "Liu Yu-Xuan",
+        "nat": "cn",
+        "role": "mid"
+      }
+    },
+    {
+      "player": "ziye",
+      "team": "ThunderTalk Gaming",
+      "from": "ThunderTalk Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "ZiYe",
+        "nick": "ZiYe",
+        "name": "Zhang Yi-Hang",
+        "nat": "cn",
+        "role": "support"
+      }
+    },
+    {
+      "player": "coward",
+      "team": "Ultra Prime",
+      "from": "Ultra Prime",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Coward",
+        "nick": "Coward",
+        "name": "Zhu Shu-Wei",
+        "nat": "cn",
+        "role": "jungle"
+      }
+    },
+    {
+      "player": "later",
+      "team": "Weibo Gaming",
+      "from": "Weibo Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Later",
+        "nick": "Later",
+        "name": "Zhang Wen-Jian",
+        "nat": "cn",
+        "role": "bot"
+      }
+    },
+    {
+      "player": "hui-xu-da",
+      "team": "ThunderTalk Gaming",
+      "from": "ThunderTalk Gaming",
+      "until": "2027-02-15",
+      "source": "Sheep Esports transfer hubs, 2026-12-29",
+      "new": {
+        "page": "Hui (Xu Da)",
+        "nick": "hui",
+        "name": "Xu Da",
+        "nat": "cn",
+        "role": "top"
+      }
     }
   ]
 }

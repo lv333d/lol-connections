@@ -6,7 +6,9 @@
 // Entry: { player: id from players.json, team: the new team as Leaguepedia names it ('' = free agent),
 //          from: what Leaguepedia's profile showed when the entry was added ('' = no team), until: last day it counts
 //          (YYYY-MM-DD), league?: "LCK"… for Guess the Pro when the team has no recent domestic games (OpTic 2027),
-//          role?: Guess the Pro's position after a role swap (Impact: support), source }.
+//          role?: Guess the Pro's position after a role swap (Impact: support), source,
+//          new?: { page, nick, name, nat, role } for a player not in players.json yet (a debut in a major league):
+//          his Leaguepedia profile (page, real name, nationality) and position, copied in by hand when adding him }.
 // An entry stays while it counts, also once Leaguepedia's profile shows the new team: the Grid only learns the team
 // from tournament rosters, so it needs the entry until the new season's first games (`until`). It is dropped when
 // `until` has passed or when Leaguepedia shows a third team (the move fell through).
@@ -43,6 +45,19 @@ export async function dropTransfers(file, dropped) {
   if (!dropped.length) return;
   const gone = new Set(dropped.map(d => d.tr));
   await writeFile(TRANSFERS_FILE, JSON.stringify({ ...file, transfers: file.transfers.filter(t => !gone.has(t)) }, null, 2) + '\n');
+}
+
+/**
+ * players.json entry for a newcomer (entry.new), before applyToPlayer gives him the team and league; an id that is
+ * already taken (a different player) gets none — the entry is then skipped.
+ */
+export function newPlayerOf(tr) {
+  const n = tr.new;
+  return {
+    id: tr.player, nick: n.nick, name: n.name || '', wikiPage: n.page, retired: false, coach: false, nationality: n.nat || '',
+    ...(n.role ? { role: n.role, roles: [n.role] } : {}),
+    teams: [], leagues: [], trophies: [], teammates: [], tournaments: 0
+  };
 }
 
 /**
