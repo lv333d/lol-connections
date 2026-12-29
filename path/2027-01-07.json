@@ -1,0 +1,38 @@
+{
+ "date": "2027-01-07",
+ "number": 47,
+ "playerId": "weiwei",
+ "career": [
+  {
+   "id": "suning",
+   "name": "Suning",
+   "short": "SN",
+   "before": true
+  },
+  {
+   "id": "victory-five",
+   "name": "Victory Five",
+   "short": "V5"
+  },
+  {
+   "id": "bilibili-gaming",
+   "name": "Bilibili Gaming",
+   "short": "BLG"
+  },
+  {
+   "id": "weibo-gaming",
+   "name": "Weibo Gaming",
+   "short": "WBG"
+  },
+  {
+   "id": "lng-esports",
+   "name": "LNG Esports",
+   "short": "LNG"
+  },
+  {
+   "id": "lgd-gaming",
+   "name": "LGD Gaming",
+   "short": "LGD"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "date": "2027-01-08",
+ "number": 48,
+ "playerId": "beryl",
+ "career": [
+  {
+   "id": "damwon-gaming",
+   "name": "DAMWON Gaming",
+   "short": "",
+   "before": true
+  },
+  {
+   "id": "drx",
+   "name": "DRX",
+   "short": "DRX"
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "dplus-kia",
+   "name": "Dplus Kia",
+   "short": "DK"
+  }
+ ]
+}

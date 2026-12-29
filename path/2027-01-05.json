@@ -1,0 +1,38 @@
+{
+ "date": "2027-01-05",
+ "number": 45,
+ "playerId": "bang",
+ "career": [
+  {
+   "id": "najin-shield",
+   "name": "NaJin Shield",
+   "short": ""
+  },
+  {
+   "id": "xenics-blast",
+   "name": "Xenics Blast",
+   "short": "XB"
+  },
+  {
+   "id": "sk-telecom-t1",
+   "name": "SK Telecom T1",
+   "short": "SKT"
+  },
+  {
+   "id": "100-thieves",
+   "name": "100 Thieves",
+   "short": "100T"
+  },
+  {
+   "id": "evil-geniusesna",
+   "name": "Evil Geniuses",
+   "short": "EG"
+  },
+  {
+   "id": "afreeca-freecs",
+   "name": "Afreeca Freecs",
+   "short": "",
+   "after": true
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "date": "2027-01-06",
+ "number": 46,
+ "playerId": "tarzan-lee-seung-yong",
+ "career": [
+  {
+   "id": "griffin-korean-team",
+   "name": "Griffin (Korean Team)",
+   "short": "Griffin (Korean Team)"
+  },
+  {
+   "id": "lng-esports",
+   "name": "LNG Esports",
+   "short": "LNG"
+  },
+  {
+   "id": "weibo-gaming",
+   "name": "Weibo Gaming",
+   "short": "WBG"
+  },
+  {
+   "id": "anyones-legend",
+   "name": "Anyone's Legend",
+   "short": "AL"
+  },
+  {
+   "id": "jd-gaming",
+   "name": "JD Gaming",
+   "short": "JDG"
+  }
+ ]
+}

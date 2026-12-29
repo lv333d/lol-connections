@@ -1,0 +1,38 @@
+{
+ "date": "2027-01-11",
+ "number": 51,
+ "playerId": "vulcan-philippe-laflamme",
+ "career": [
+  {
+   "id": "clutch-gaming",
+   "name": "Clutch Gaming",
+   "short": "CG",
+   "before": true
+  },
+  {
+   "id": "cloud9",
+   "name": "Cloud9",
+   "short": "C9"
+  },
+  {
+   "id": "evil-geniusesna",
+   "name": "Evil Geniuses",
+   "short": "EG"
+  },
+  {
+   "id": "flyquest",
+   "name": "FlyQuest",
+   "short": "FLY"
+  },
+  {
+   "id": "cloud9",
+   "name": "Cloud9",
+   "short": "C9"
+  },
+  {
+   "id": "shopify-rebellion",
+   "name": "Shopify Rebellion",
+   "short": "SR"
+  }
+ ]
+}

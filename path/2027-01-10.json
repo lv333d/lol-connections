@@ -1,0 +1,33 @@
+{
+ "date": "2027-01-10",
+ "number": 50,
+ "playerId": "umti",
+ "career": [
+  {
+   "id": "jin-air-green-wings",
+   "name": "Jin Air Green Wings",
+   "short": "JAG"
+  },
+  {
+   "id": "kt-rolster",
+   "name": "KT Rolster",
+   "short": "KT"
+  },
+  {
+   "id": "jin-air-green-wings",
+   "name": "Jin Air Green Wings",
+   "short": "JAG",
+   "league": "CK"
+  },
+  {
+   "id": "fredit-brion",
+   "name": "Fredit BRION",
+   "short": "Fredit BRION"
+  },
+  {
+   "id": "team-liquid",
+   "name": "Team Liquid",
+   "short": "TL"
+  }
+ ]
+}
