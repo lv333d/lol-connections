@@ -1,32 +1,27 @@
 {
  "date": "2026-12-31",
  "number": 40,
- "playerId": "gorilla",
+ "playerId": "delight",
  "career": [
   {
-   "id": "najin-white-shield",
-   "name": "NaJin White Shield",
-   "short": "NJWS"
+   "id": "fredit-brion",
+   "name": "Fredit BRION",
+   "short": "Fredit BRION"
   },
   {
-   "id": "rox-tigers",
-   "name": "ROX Tigers",
-   "short": "ROX"
+   "id": "geng",
+   "name": "Gen.G",
+   "short": "GEN"
   },
   {
-   "id": "longzhu-gaming",
-   "name": "Longzhu Gaming",
-   "short": "LZ"
+   "id": "hanwha-life-esports",
+   "name": "Hanwha Life Esports",
+   "short": "HLE"
   },
   {
-   "id": "misfits-gaming",
-   "name": "Misfits Gaming",
-   "short": "MSF"
-  },
-  {
-   "id": "sandbox-gaming",
-   "name": "SANDBOX Gaming",
-   "short": "SANDBOX Gaming"
+   "id": "dplus-kia",
+   "name": "Dplus Kia",
+   "short": "DK"
   }
  ]
 }

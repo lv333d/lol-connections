@@ -1,34 +1,32 @@
 {
  "date": "2027-01-04",
  "number": 44,
- "playerId": "tabzz",
+ "playerId": "corejj",
  "career": [
   {
-   "id": "lemondogs",
-   "name": "Lemondogs",
-   "short": "LD",
-   "before": true
+   "id": "dignitas",
+   "name": "Dignitas",
+   "short": "DIG"
   },
   {
-   "id": "alliance",
-   "name": "Alliance",
-   "short": "ALL"
+   "id": "samsung-galaxy",
+   "name": "Samsung Galaxy",
+   "short": "SSG"
   },
   {
-   "id": "team-roccat",
-   "name": "Team ROCCAT",
-   "short": "ROC"
+   "id": "geng",
+   "name": "Gen.G",
+   "short": "GEN"
   },
   {
-   "id": "millenium",
-   "name": "Millenium",
-   "short": "MIL",
-   "league": "EU CS"
+   "id": "team-liquid",
+   "name": "Team Liquid",
+   "short": "TL"
   },
   {
-   "id": "origen",
-   "name": "Origen",
-   "short": "OG"
+   "id": "cloud9",
+   "name": "Cloud9",
+   "short": "C9"
   }
  ]
 }
