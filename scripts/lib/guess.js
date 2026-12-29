@@ -10,6 +10,13 @@ export const POOL_FILE = path.join(ROOT, 'data', 'guess-players.json');
 export const REPEAT_DAYS = 180;
 /** Retired players come up this many times less often than active ones with the same number of events. */
 export const RETIRED_WEIGHT = 0.3;
+/** Active players without a team (free agents) give no team or league clue: only those with at least
+ *  FREE_AGENT_MIN_INTL international events are drawn, FREE_AGENT_WEIGHT times as often. */
+export const FREE_AGENT_MIN_INTL = 5;
+export const FREE_AGENT_WEIGHT = 0.3;
+const freeAgent = p => !p.retired && !p.team;
+/** Whether the daily pick may land on this player (every pool player stays guessable). */
+export const canDraw = p => !p.noDraw && !(freeAgent(p) && (p.intl || 0) < FREE_AGENT_MIN_INTL);
 
 export const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 export const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -54,14 +61,14 @@ export async function setDay(date, playerId) {
 
 /**
  * A random pool player for `date`, weighted √(international events) so stars come up more often but not every
- * other day, retired players RETIRED_WEIGHT times as often, never a `noDraw` one, skipping anyone picked within REPEAT_DAYS of it (and `exclude`, e.g. the day's current player).
+ * other day, retired players RETIRED_WEIGHT and free agents FREE_AGENT_WEIGHT times as often, never one canDraw rejects, skipping anyone picked within REPEAT_DAYS of it (and `exclude`, e.g. the day's current player).
  */
 export function drawPlayer(pool, days, date, exclude = []) {
   const near = new Set(days.filter(d => d.date !== date && Math.abs(Date.parse(d.date) - Date.parse(date)) < REPEAT_DAYS * 864e5).map(d => d.playerId));
-  const drawable = pool.filter(p => !p.noDraw && !exclude.includes(p.id));
+  const drawable = pool.filter(p => canDraw(p) && !exclude.includes(p.id));
   let open = drawable.filter(p => !near.has(p.id));
   if (!open.length) open = drawable;
-  const weights = open.map(p => Math.sqrt(p.intl || 1) * (p.retired ? RETIRED_WEIGHT : 1));
+  const weights = open.map(p => Math.sqrt(p.intl || 1) * (p.retired ? RETIRED_WEIGHT : freeAgent(p) ? FREE_AGENT_WEIGHT : 1));
   let r = Math.random() * weights.reduce((a, b) => a + b, 0);
   return open.find((p, k) => (r -= weights[k]) <= 0) || open.at(-1);
 }
